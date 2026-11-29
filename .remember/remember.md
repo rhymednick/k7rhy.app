@@ -4,6 +4,8 @@ Updated 2026-10-25. Brief working state only; durable decisions live in the link
 
 ## Current state
 
+- **Coupeville voicing experiments: Candidate 1 approved to build first, not built.** Codex handoff processed 2026-11-28 into the [engineering record](../docs/engineering/coupeville-voicing-experiments/README.md) (all three candidates, model checked). Next: owner answers its open questions (volume switch type first), then write Candidate 1's netlist before wiring.
+
 - **RLY26002 (Torch – Production Prototype): serial reserved, unpublished.** Owner-reported as tester-validated and unchanged; GFS pickups per spec. Only the [engineering record](../docs/engineering/rly26002/README.md) exists. Note the allocator does not see engineering-record reservations (RLY26001 is held by the Harmonic Triad). Next: owner confirms wiring and supplies photos, then author the record.
 
 - **RLY26001 (prototype Relay-body guitar, "Harmonic Triad"): on hold for a wiring repair.** Serial reserved 2026-11-15; built 2026-03-19; some selector positions do not work. Only the [engineering record](../docs/engineering/rly26001/README.md) exists; no instrument record yet. Next: owner repairs and supplies lug-by-lug wiring, then author the record.
