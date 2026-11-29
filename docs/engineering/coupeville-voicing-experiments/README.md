@@ -4,22 +4,27 @@ Opened 2026-11-28 · Coupeville-body test platform carrying a variant of the Rel
 
 **Status: Candidate 1 approved to build first; not built.** Candidates 2 and 3 are retained alternatives. The numbering identifies the three proposals in the order discussed. All component choices for the new voices are provisional. Candidate 3 has an electrical simulation and a synthetic audition. No physical measurements or listening verdicts for these three candidates were supplied.
 
-**Source.** The owner's 2026-11-28 design conversation with Codex, handed off as `coupeville-voicing-record.zip` and processed into this record the same day. The handoff did not include the owner's own words, so the decisions below are as Codex reported them. It also carried copies of the [Lipstick reference](../relay-lipstick-reference.md) and the [treble-bleed netlist](../treble-bleed-switch/netlist.md), identical to the files already in this repository. [Verification of the handoff](#verification-of-the-handoff) lists what was checked; [Open questions](#open-questions) lists what was not settled.
+**Source.** The owner's 2026-11-28 design conversation with Codex, handed off as `coupeville-voicing-record.zip` and processed into this record the same day. The handoff did not include the owner's own words, so the decisions below are as Codex reported them. It also carried copies of the [Lipstick reference](../relay-lipstick-reference.md) and the [treble-bleed netlist](../treble-bleed-switch/netlist.md), identical to the files already in this repository. [Verification of the handoff](#verification-of-the-handoff) lists what was checked. The owner answered the first round of open questions the same day; those answers are in the decisions table, and [Open questions](#open-questions) lists what remains.
 
 ## Decisions
 
-| Date       | Decision                                                                                                                                                               | Status       |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| 2026-11-28 | Build Candidate 1 (Bass Cut / Full / Mid Focus) first. Keep Candidates 2 and 3 as alternatives for comparison.                                                         | Approved     |
-| 2026-11-28 | On this platform, lipstick-add does not also engage the bridge resistor split. Pickup selection, lipstick-add and voicing are independent controls.                    | Approved     |
-| 2026-11-28 | Candidate 1 is named "Bass Cut / Full / Mid Focus" for future comparison.                                                                                              | Approved     |
-| 2026-11-28 | Voice with fixed presets on a three-position switch, as Candidate 1 does, rather than a variable pot. The owner judged each branch probably has one preferred setting. | Approved     |
-| 2026-11-28 | All Candidate 1, 2 and 3 component values.                                                                                                                             | Proposed     |
-| 2026-11-28 | Custom pickup wind with a built-in coil capacitor; changes to Arc; passive diode clipping as a preset.                                                                 | Not selected |
+| Date       | Decision                                                                                                                                                                                            | Status       |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 2026-11-28 | Build Candidate 1 (Bass Cut / Full / Mid Focus) first. Keep Candidates 2 and 3 as alternatives for comparison.                                                                                      | Approved     |
+| 2026-11-28 | On this platform, lipstick-add does not also engage the bridge resistor split. Pickup selection, lipstick-add and voicing are independent controls.                                                 | Approved     |
+| 2026-11-28 | Candidate 1 is named "Bass Cut / Full / Mid Focus" for future comparison.                                                                                                                           | Approved     |
+| 2026-11-28 | Voice with fixed presets on a three-position switch, as Candidate 1 does, rather than a variable pot. The owner judged each branch probably has one preferred setting.                              | Approved     |
+| 2026-11-28 | The lipstick-add switch may be push-push (as on Lipstick Rev 1.0) or push-pull. The owner considers the type functionally irrelevant here.                                                          | Approved     |
+| 2026-11-28 | Candidate 1's netlist is not decided yet. Write it after this record is finalized.                                                                                                                  | Approved     |
+| 2026-11-28 | Candidate 2 builds on the Lipstick humbuckers: GFS Vintage ’59 bridge and GFS Professional Alnico II neck. The owner allowed any GFS pickups that fit the intent; Claude recommended keeping these. | Approved     |
+| 2026-11-28 | Candidate 3 chokes: two Bourns 5900-104-RC, with the shielded Bourns 8250-104K-RC as the fallback if they hum. Chosen by Claude at the owner's request; see [Choke selection](#choke-selection).    | Approved     |
+| 2026-11-28 | Candidate 3's pickup.                                                                                                                                                                               | Not decided  |
+| 2026-11-28 | All other Candidate 1, 2 and 3 component values.                                                                                                                                                    | Proposed     |
+| 2026-11-28 | Custom pickup wind with a built-in coil capacitor; changes to Arc; passive diode clipping as a preset.                                                                                              | Not selected |
 
 ## Design brief
 
-The owner wanted a voice a player would reach for in a part, with enough contrast to justify the control. The test platform is a Coupeville body carrying a variant of the Relay Lipstick electronics. The [Lipstick Rev 1.0 baseline](../relay-lipstick-reference.md) specifies a GFS Vintage ’59 bridge humbucker, Pro-Tube middle lipstick and Professional Alnico II neck humbucker. The three-way pickup selector chooses bridge, both humbuckers in parallel, or neck. The volume pot's switch adds the middle lipstick in parallel to any selection (the handoff called it a push-pull; Rev 1.0 specifies a DPDT push-push, see [Open questions](#open-questions)). The owner explicitly dropped the simultaneous bridge resistor split that accompanies lipstick-add on the reference harness. Pickup selection, lipstick-add and voicing are independent decisions.
+The owner wanted a voice a player would reach for in a part, with enough contrast to justify the control. The test platform is a Coupeville body carrying a variant of the Relay Lipstick electronics. The [Lipstick Rev 1.0 baseline](../relay-lipstick-reference.md) specifies a GFS Vintage ’59 bridge humbucker, Pro-Tube middle lipstick and Professional Alnico II neck humbucker. The three-way pickup selector chooses bridge, both humbuckers in parallel, or neck. The volume pot's switch adds the middle lipstick in parallel to any selection. Rev 1.0 uses a DPDT push-push; a push-pull does the same job here. The owner explicitly dropped the simultaneous bridge resistor split that accompanies lipstick-add on the reference harness. Pickup selection, lipstick-add and voicing are independent decisions.
 
 Master volume and master tone are both 500 kΩ audio taper, with a 22 nF tone cap. The separate [Direct / Off / Reactive treble-bleed control](../treble-bleed-switch/netlist.md) uses the established 1 nF and 150 kΩ series network for a 500 kΩ volume. Direct provides the conventional bleed, Off disconnects it and Reactive lets the tone setting govern how much bleed is available as the volume comes down. This matters when comparing presets at reduced volume. These are the full-instrument controls discussed for Candidate 1. The owner allowed a two-humbucker or single-pickup experiment when exploring coil voicing.
 
@@ -39,7 +44,9 @@ The original two-pole switch idea assigned one isolated pole to each humbucker j
 
 ## Candidate 2 — Inner coils / Full series / Outer-coil emphasis
 
-**Proposed, retained for comparison, 2026-11-28.** Two four-conductor humbuckers, bridge / both / neck selection, one voicing-switch pole per pickup. The first audition omits the lipstick. Inner coils bypasses each outer coil. Full series leaves the coil junctions unloaded. Outer-coil emphasis places a proposed 10 nF across each inner coil. Audition the inner coils together for clean rhythm and the outer emphasis on bridge alone for attack and body. No component values or sounds have been validated.
+**Proposed, retained for comparison, 2026-11-28.** The Lipstick humbuckers (GFS Vintage ’59 bridge, GFS Professional Alnico II neck), bridge / both / neck selection, one voicing-switch pole per pickup. The first audition omits the lipstick. Inner coils bypasses each outer coil. Full series leaves the coil junctions unloaded. Outer-coil emphasis places a proposed 10 nF across each inner coil. Audition the inner coils together for clean rhythm and the outer emphasis on bridge alone for attack and body. No component values or sounds have been validated.
+
+**Why the Lipstick humbuckers.** They keep the pickups the same as the Lipstick baseline and Candidate 1, so the voicing switch is the only thing that changes between comparisons, and they need no new parts. Four-conductor leads are not required. Each switch pole needs only the pickup's series junction and its two output ends, and the [Lipstick harness](../relay-lipstick-reference.md) already brings out the junction on both pickups: the bridge's split junction and the neck's split lead. Before wiring, identify which coil of each pickup is on the hot lead and which is on the return, by the pole-tap method in the [terminal schedule](#terminal-schedule-for-the-bridge-only-module). That tells you which lead the "outer coil" short and the "inner coil" capacitor land on.
 
 ## Candidate 3 — Resonant loading across one coil
 
@@ -52,6 +59,34 @@ The [matched audition](candidate-3/comparison.wav) plays Full at 0:00, parallel 
 ### Candidate 3 technical data
 
 The nominal [model](candidate-3/model.py) uses 100 Ω choke DCR, 470 pF cable, 1 MΩ amplifier input and 500 kΩ volume and tone at maximum. At 400 Hz, parallel / series LC are −6.5 / −3.7 dB relative to Full; at 1500 Hz, −5.8 / −8.8 dB; at 2000 Hz, −11.0 / −9.3 dB; at 3000 Hz, −10.7 / −9.7 dB. The 16 corner cases combined coupling 0.10 / 0.35, cable 300 / 700 pF, choke DCR 50 / 300 Ω and coil source ratio 0.8 / 1.2. At 100 Hz the resulting ranges were −6.7 to −4.5 dB for parallel LC and +0.1 to +0.2 dB for series LC. The rendering omits amp and speaker coloration. Individual WAVs: [Full](candidate-3/full.wav), [parallel LC](candidate-3/parallel-lc.wav), [series LC](candidate-3/series-lc.wav).
+
+### Choke selection
+
+**Approved 2026-11-28; chosen by Claude at the owner's request. Not bought or measured.** The design fixes the inductance: 100 mH with 100 nF sets the 1.59 kHz resonance. Real 100 mH parts differ in:
+
+- **DC resistance.** The winding's copper resistance sets how sharp the LC effect is. The model assumes 100 Ω.
+- **Shielding.** An open drum core picks up hum like a small single coil, and the humbucker does not cancel it. A shielded core picks up less. In Parallel LC the choke sits straight across N at hum frequencies, so its hum reaches the output almost undiminished. In Series LC the 100 nF capacitor's high reactance at 60 Hz attenuates it.
+- **Size.** Two must fit in the cavity, clear of the pickup magnets.
+
+Current rating does not matter, because guitar signal currents are far below any of these ratings.
+
+| Part                                                                                              | Use                            | Construction                        | DCR                                     | Rated current |
+| ------------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------- | --------------------------------------- | ------------- |
+| [Bourns 5900-104-RC](https://www.digikey.com/en/products/detail/bourns-inc/5900-104-RC/774877)    | Chosen, two pieces (Lp and Ls) | Unshielded ferrite drum core, axial | 82 Ω max (Digi-Key); 89.7 Ω (element14) | 65–70 mA      |
+| [Bourns 8250-104K-RC](https://www.digikey.com/en/products/detail/bourns-inc/8250-104K-RC/3779624) | Fallback if the 5900s hum      | Shielded drum core, axial           | 484 Ω max                               | 22 mA         |
+
+Both are 100 mH ±10%. These values come from distributor listings; the Bourns datasheets could not be read when this was written. One distributor gives the 5900 series body as about 11.5 mm × 22.9 mm. Bench step 1 measures resistance and inductance on arrival.
+
+The 5900 was chosen because its resistance is close to the model's 100 Ω, so bench results can be read against the modeled curves. Re-running the model with only the choke resistance changed gives these differences from Full, in dB:
+
+| Frequency | Parallel LC, 90 Ω | Parallel LC, 484 Ω | Series LC, 90 Ω | Series LC, 484 Ω |
+| --------- | ----------------: | -----------------: | --------------: | ---------------: |
+| 100 Hz    |              −5.8 |               −5.1 |            +0.2 |             +0.1 |
+| 800 Hz    |              −7.0 |               −6.9 |            −9.4 |             −8.9 |
+| 1.59 kHz  |              −5.4 |               −9.0 |            −8.8 |             −8.8 |
+| 2 kHz     |             −11.0 |              −10.5 |            −9.3 |             −9.3 |
+
+The 484 Ω part removes Parallel LC's local peak near 1.59 kHz, the feature that sets it apart, and leaves Series LC almost unchanged. The cost of the 5900 is hum, because it is unshielded. Run the muted-string noise check in Parallel LC first. If it hums, rotate and move the chokes before falling back to the shielded part.
 
 ## Terminal schedule for the bridge-only module
 
@@ -114,14 +149,18 @@ Checked 2026-11-28 while processing the handoff.
 - **Audio.** Not re-rendered, because NumPy was not installed where the handoff was processed. The WAVs are as Codex rendered them.
 - **Reference pickup.** Fender's ShawBucker 2 product page lists 7.8 kΩ DC resistance, 4.5 H inductance and Alnico 2 magnets, the values the model uses (read 2026-11-28).
 - **Arithmetic.** 1.875 H per winding with 0.375 H mutual at coupling 0.2 gives 4.5 H series-aiding. 100 mH with 100 nF resonates at 1.59 kHz. 3.9 kΩ + (3.9 kΩ ∥ 100 Ω) is about 4.0 kΩ.
-- **Baseline.** The pickups, three-way selection, A500k volume and tone, 22 nF tone cap and 1 nF / 150 kΩ series bleed match the [Lipstick reference](../relay-lipstick-reference.md) and the [treble-bleed netlist](../treble-bleed-switch/netlist.md). The volume switch type does not; see question 1.
+- **Baseline.** The pickups, three-way selection, A500k volume and tone, 22 nF tone cap and 1 nF / 150 kΩ series bleed match the [Lipstick reference](../relay-lipstick-reference.md) and the [treble-bleed netlist](../treble-bleed-switch/netlist.md). The handoff said push-pull where Rev 1.0 has a push-push; the owner considers the difference functionally irrelevant.
+- **Choke data.** Taken from Digi-Key and element14 listings, because the Bourns datasheets could not be read. The resistance comparison in [Choke selection](#choke-selection) re-runs `model.py` with only the choke DCR changed.
 - **Terminal schedule.** Each lever state's contact and expected DC reading follows from the net table. Parallel LC puts Lp ∥ Cp across N, with a DC path through Lp. Full leaves N unloaded. Series LC puts Ls and Cs in series across N, with no DC path.
 - **Not checked.** The dual-load pot video, and the owner's decisions as stated in conversation. The handoff included neither.
 
 ## Open questions
 
-1. **Volume switch type.** The handoff calls the lipstick-add switch a push-pull. Lipstick Rev 1.0 specifies a DPDT push-push. Which does the Coupeville test body use? With the bridge split dropped, lipstick-add needs only one pole.
-2. **Candidate 1 netlist.** The voice switch sits between the pickup mix and the master controls, so Lipstick's single `BUS` net becomes two: the pickup mix (selector common and the lipstick-add throw) and the control input (volume input, tone and the bleed's Direct throw). No netlist or operating-state table exists yet. Write one before wiring, and follow [the wiring workflow](../wiring-diagrams.md) for any builder-facing diagram.
-3. **Candidate 3 pickup.** The model uses the ShawBucker 2's published values as a stand-in. Which bridge humbucker will carry the module? The Lipstick bridge (GFS Vintage ’59) has an accessible series junction, so it can take it, but its per-coil resistance and inductance are not measured. Re-run the model with measured values before reading bench results against it.
-4. **Candidate 3 chokes.** No 100 mH choke has been chosen. The model assumes 100 Ω DCR; real DCR and hum pickup depend on the part.
-5. **Candidate 2 pickups.** Not chosen. Each humbucker needs its series junction and both coil ends identified, as in the bridge-only terminal schedule, before the inner and outer coils can be switched.
+Answered by the owner on 2026-11-28: the volume switch type, when to write Candidate 1's netlist, the Candidate 3 chokes, and the Candidate 2 pickups. See the decisions table. Still open:
+
+1. **Candidate 3 pickup.** Not decided. The model uses the ShawBucker 2's published values as a stand-in. The Lipstick bridge (GFS Vintage ’59) has an accessible series junction, so it could carry the module, but its per-coil resistance and inductance are not measured. Re-run the model with measured values before reading bench results against it.
+2. **Choke hum.** Whether the unshielded 5900-104-RC chokes are quiet enough in Parallel LC. The bench noise check settles it.
+
+## Next step
+
+Write Candidate 1's netlist and operating-state table now that this record is final. A starting point, not a decision: the voice switch sits between the pickup mix and the master controls, so Lipstick's single `BUS` net becomes two. One is the pickup mix (selector common and the lipstick-add throw). The other is the control input (volume input, tone and the bleed's Direct throw). Follow [the wiring workflow](../wiring-diagrams.md) for any builder-facing diagram.
