@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1480" viewBox="0 0 2400 1480" role="img" aria-labelledby="title description">
+<title id="title">Coupeville voicing Candidate 1 schematic, Rev 0.2 (Upper Focus / Full / Mid Focus)</title>
+<desc id="description">Review schematic. Neck and bridge humbuckers feed a three-way selector (SEL). Push switch pole A either joins SEL straight to the control bus (BUS) or routes it through the middle lipstick in series; pole B partially splits the bridge through 2.2 kilohms when pushed. A DPDT on-off-on voice switch, one pole used, adds 1 nF (Upper Focus) or 4.7 nF (Mid Focus) from BUS to ground, or nothing in its center. BUS feeds an A500k volume, an A500k tone with 22 nF, and a Direct / Off / Reactive treble bleed, then the output jack.</desc>
+<rect width="2400" height="1480" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="1200" y="56" fill="#25303b" font-size="42" font-weight="800" text-anchor="middle">COUPEVILLE VOICING • CANDIDATE 1 • UPPER FOCUS / FULL / MID FOCUS</text>
+<text x="1200" y="94" fill="#25303b" font-size="22" font-weight="700" text-anchor="middle">SCHEMATIC • SHOWN: SELECTOR BOTH • LIPSTICK ADDED • VOICE FULL • BLEED DIRECT</text>
+<text x="2370" y="37" fill="#4c5b68" font-size="20" font-weight="500" text-anchor="end">Rev 0.2 • approved 2026-11-28</text>
+<rect x="25" y="120" width="1015" height="640" rx="6" fill="white" stroke="#465c70" stroke-width="2" />
+<rect x="27" y="122" width="1011" height="54" rx="4" fill="#eef7fb" stroke="none" stroke-width="2" />
+<text x="47" y="159" fill="#25303b" font-size="28" font-weight="750" text-anchor="start">1. PICKUPS &amp; SELECTOR → SEL</text>
+<text x="1020" y="157" fill="#4c5b68" font-size="17" font-weight="500" text-anchor="end">Dot = connection • crossing without a dot is not connected</text>
+<rect x="1060" y="120" width="1315" height="640" rx="6" fill="white" stroke="#465c70" stroke-width="2" />
+<rect x="1062" y="122" width="1311" height="54" rx="4" fill="#eef7fb" stroke="none" stroke-width="2" />
+<text x="1082" y="159" fill="#25303b" font-size="28" font-weight="750" text-anchor="start">2. LIPSTICK ADD &amp; VOICE SWITCH → BUS</text>
+<text x="2355" y="157" fill="#4c5b68" font-size="17" font-weight="500" text-anchor="end">shown: lipstick added • voice Full</text>
+<rect x="1015" y="780" width="1360" height="640" rx="6" fill="white" stroke="#465c70" stroke-width="2" />
+<rect x="1017" y="782" width="1356" height="54" rx="4" fill="#eef7fb" stroke="none" stroke-width="2" />
+<text x="1037" y="819" fill="#25303b" font-size="28" font-weight="750" text-anchor="start">3. CONTROLS &amp; OUTPUT • BUS → OUT</text>
+<text x="2355" y="817" fill="#4c5b68" font-size="17" font-weight="500" text-anchor="end">A500K volume and tone • mono jack</text>
+<rect x="25" y="780" width="970" height="640" rx="6" fill="white" stroke="#465c70" stroke-width="2" />
+<rect x="27" y="782" width="966" height="54" rx="4" fill="#eef7fb" stroke="none" stroke-width="2" />
+<text x="47" y="819" fill="#25303b" font-size="28" font-weight="750" text-anchor="start">SHOWN STATE &amp; CONVENTIONS</text>
+<rect x="130" y="350" width="90" height="235" rx="8" fill="none" stroke="#9aa7b2" stroke-width="1.6" stroke-dasharray="7 6"/>
+<circle data-term="NK.HOT" cx="170" cy="330" r="7" fill="white" stroke="#2373a2" stroke-width="3"/>
+<line x1="170" y1="337" x2="170" y2="370" stroke="#2373a2" stroke-width="3" stroke-linecap="round" />
+<path d="M170,370 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20" fill="none" stroke="#2373a2" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="170" y1="450" x2="170" y2="470" stroke="#2373a2" stroke-width="3" stroke-linecap="round" />
+<circle cx="170" cy="460" r="4" fill="#2373a2"/>
+<path d="M170,470 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20" fill="none" stroke="#2373a2" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="170" y1="550" x2="170" y2="603" stroke="#2373a2" stroke-width="3" stroke-linecap="round" />
+<circle data-term="NK.RET" cx="170" cy="610" r="7" fill="white" stroke="#2373a2" stroke-width="3"/>
+<line x1="210" y1="585" x2="210" y2="603" stroke="#7d8a96" stroke-width="2.5" stroke-linecap="round" />
+<circle data-term="NK.SH" cx="210" cy="610" r="7" fill="white" stroke="#445464" stroke-width="3"/>
+<text x="158" y="336" fill="#4c5b68" font-size="14" font-weight="700" text-anchor="end">HOT</text>
+<text x="158" y="616" fill="#4c5b68" font-size="14" font-weight="700" text-anchor="end">RET</text>
+<text x="222" y="616" fill="#4c5b68" font-size="14" font-weight="700" text-anchor="start">SHIELD</text>
+<line x1="170" y1="460" x2="115" y2="460" stroke="#7d8a96" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle data-term="NK.J" cx="108" cy="460" r="7" fill="white" stroke="#7d8a96" stroke-width="3"/>
+<text x="96" y="466" fill="#4c5b68" font-size="16" font-weight="800" text-anchor="end">J</text>
+<text x="96" y="486" fill="#4c5b68" font-size="14" font-weight="600" text-anchor="end">insulate</text>
+<rect x="410" y="350" width="90" height="235" rx="8" fill="none" stroke="#9aa7b2" stroke-width="1.6" stroke-dasharray="7 6"/>
+<circle data-term="BR.HOT" cx="450" cy="330" r="7" fill="white" stroke="#b94a2e" stroke-width="3"/>
+<line x1="450" y1="337" x2="450" y2="370" stroke="#b94a2e" stroke-width="3" stroke-linecap="round" />
+<path d="M450,370 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20" fill="none" stroke="#b94a2e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="450" y1="450" x2="450" y2="470" stroke="#b94a2e" stroke-width="3" stroke-linecap="round" />
+<circle cx="450" cy="460" r="4" fill="#b94a2e"/>
+<path d="M450,470 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20" fill="none" stroke="#b94a2e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="450" y1="550" x2="450" y2="603" stroke="#b94a2e" stroke-width="3" stroke-linecap="round" />
+<circle data-term="BR.RET" cx="450" cy="610" r="7" fill="white" stroke="#b94a2e" stroke-width="3"/>
+<line x1="490" y1="585" x2="490" y2="603" stroke="#7d8a96" stroke-width="2.5" stroke-linecap="round" />
+<circle data-term="BR.SH" cx="490" cy="610" r="7" fill="white" stroke="#445464" stroke-width="3"/>
+<text x="438" y="336" fill="#4c5b68" font-size="14" font-weight="700" text-anchor="end">HOT</text>
+<text x="438" y="616" fill="#4c5b68" font-size="14" font-weight="700" text-anchor="end">RET</text>
+<text x="502" y="616" fill="#4c5b68" font-size="14" font-weight="700" text-anchor="start">SHIELD</text>
+<line x1="450" y1="460" x2="505" y2="460" stroke="#7d8a96" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle data-term="BR.J" cx="512" cy="460" r="7" fill="white" stroke="#9a4a1e" stroke-width="3"/>
+<text x="512" y="442" fill="#4c5b68" font-size="16" font-weight="800" text-anchor="middle">J</text>
+<text x="170" y="738" fill="#2373a2" font-size="17" font-weight="800" text-anchor="middle">NECK • GFS PRO ALNICO II</text>
+<text x="450" y="738" fill="#b94a2e" font-size="17" font-weight="800" text-anchor="middle">BRIDGE • GFS VINTAGE ’59</text>
+<rect x="700" y="205" width="160" height="115" rx="8" fill="none" stroke="#9aa7b2" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="700" y="197" fill="#25303b" font-size="17" font-weight="800" text-anchor="start">SEL • 3-WAY SELECTOR</text>
+<circle data-term="SEL.N" cx="720" cy="230" r="7" fill="white" stroke="#2373a2" stroke-width="3"/>
+<circle data-term="SEL.B" cx="720" cy="290" r="7" fill="white" stroke="#b94a2e" stroke-width="3"/>
+<circle data-term="SEL.C" cx="840" cy="260" r="6" fill="#25303b"/>
+<line data-blade="1" x1="840" y1="260" x2="727" y2="233" stroke="#25303b" stroke-width="4.5" stroke-linecap="round"/>
+<line data-blade="1" x1="840" y1="260" x2="727" y2="287" stroke="#25303b" stroke-width="4.5" stroke-linecap="round"/>
+<text x="700" y="346" fill="#4c5b68" font-size="15" font-weight="700" text-anchor="start">BRIDGE: C–B • BOTH: C–B + C–N</text>
+<text x="700" y="366" fill="#4c5b68" font-size="15" font-weight="700" text-anchor="start">NECK: C–N</text>
+<polyline data-wire="1" data-net="N" points="170,330 170,230 720,230" fill="none" stroke="#2373a2" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline data-wire="1" data-net="B" points="450,330 450,290 720,290" fill="none" stroke="#b94a2e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect data-netlabel="N" data-cx="310" data-cy="230" x="282" y="213" width="56" height="34" rx="4" fill="white" stroke="#2373a2" stroke-width="2.2"/>
+<text x="310" y="237" fill="#2373a2" font-size="19" font-weight="700" text-anchor="middle">N</text>
+<rect data-netlabel="B" data-cx="600" data-cy="290" x="572" y="273" width="56" height="34" rx="4" fill="white" stroke="#b94a2e" stroke-width="2.2"/>
+<text x="600" y="297" fill="#b94a2e" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<polyline data-wire="1" data-net="GND" points="140,690 900,690" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline data-wire="1" data-net="GND" points="170,610 170,690" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-dot="1" cx="170" cy="690" r="6" fill="#445464"/>
+<polyline data-wire="1" data-net="GND" points="210,610 210,690" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-dot="1" cx="210" cy="690" r="6" fill="#445464"/>
+<polyline data-wire="1" data-net="GND" points="450,610 450,690" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-dot="1" cx="450" cy="690" r="6" fill="#445464"/>
+<polyline data-wire="1" data-net="GND" points="490,610 490,690" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-dot="1" cx="490" cy="690" r="6" fill="#445464"/>
+<circle data-term="GND.SYM" cx="900" cy="690" r="0.5" fill="none"/>
+<line x1="900" y1="690" x2="900" y2="712" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="881" y1="712" x2="919" y2="712" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="887" y1="720" x2="913" y2="720" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="893" y1="728" x2="907" y2="728" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<rect data-netlabel="GND" data-cx="780" data-cy="690" x="749.5" y="673" width="61" height="34" rx="4" fill="white" stroke="#445464" stroke-width="2.2"/>
+<text x="780" y="697" fill="#445464" font-size="19" font-weight="700" text-anchor="middle">GND</text>
+<polyline data-wire="1" data-net="SEL" points="840,260 1150,260" fill="none" stroke="#5b3fa8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect data-netlabel="SEL" data-cx="960" data-cy="260" x="929.5" y="243" width="61" height="34" rx="4" fill="white" stroke="#5b3fa8" stroke-width="2.2"/>
+<text x="960" y="267" fill="#5b3fa8" font-size="19" font-weight="700" text-anchor="middle">SEL</text>
+<polyline data-wire="1" data-net="B-LINK" points="512,460 1150,460" fill="none" stroke="#9a4a1e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect data-netlabel="B-LINK" data-cx="800" data-cy="460" x="750" y="443" width="100" height="34" rx="4" fill="white" stroke="#9a4a1e" stroke-width="2.2"/>
+<text x="800" y="467" fill="#9a4a1e" font-size="19" font-weight="700" text-anchor="middle">B-LINK</text>
+<text x="1130" y="192" fill="#25303b" font-size="17" font-weight="800" text-anchor="start">PP • VOLUME PUSH SWITCH (DPDT)</text>
+<rect x="1130" y="200" width="170" height="135" rx="8" fill="none" stroke="#9aa7b2" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="1140" y="226" fill="#25303b" font-size="15" font-weight="800" text-anchor="start">POLE A</text>
+<circle data-term="PP.A2" cx="1150" cy="260" r="6" fill="#25303b"/>
+<circle data-term="PP.A3" cx="1280" cy="225" r="7" fill="white" stroke="#ae731b" stroke-width="3"/>
+<circle data-term="PP.A1" cx="1280" cy="300" r="7" fill="white" stroke="#246c58" stroke-width="3"/>
+<line data-blade="1" x1="1150" y1="260" x2="1273" y2="227" stroke="#25303b" stroke-width="4.5" stroke-linecap="round"/>
+<text x="1280" y="211" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="middle">ON</text>
+<text x="1280" y="323" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="middle">OFF</text>
+<rect x="1130" y="400" width="170" height="115" rx="8" fill="none" stroke="#9aa7b2" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="1140" y="426" fill="#25303b" font-size="15" font-weight="800" text-anchor="start">POLE B</text>
+<circle data-term="PP.B2" cx="1150" cy="460" r="6" fill="#25303b"/>
+<circle data-term="PP.B1" cx="1280" cy="425" r="7" fill="white" stroke="#7d8a96" stroke-width="3"/>
+<circle data-term="PP.B3" cx="1280" cy="495" r="7" fill="white" stroke="#9a4a1e" stroke-width="3"/>
+<line data-blade="1" x1="1150" y1="460" x2="1273" y2="493" stroke="#25303b" stroke-width="4.5" stroke-linecap="round"/>
+<text x="1266" y="430" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="end">OFF</text>
+<text x="1262" y="512" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="end">ON</text>
+<line x1="1212" y1="248" x2="1212" y2="472" stroke="#25303b" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<polyline data-wire="1" data-net="L-RET" points="1280,225 1400,225 1400,255" fill="none" stroke="#ae731b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect data-netlabel="L-RET" data-cx="1345" data-cy="225" x="1301.5" y="208" width="87" height="34" rx="4" fill="white" stroke="#ae731b" stroke-width="2.2"/>
+<text x="1345" y="232" fill="#ae731b" font-size="19" font-weight="700" text-anchor="middle">L-RET</text>
+<rect x="1360" y="270" width="90" height="175" rx="8" fill="none" stroke="#9aa7b2" stroke-width="1.6" stroke-dasharray="7 6"/>
+<circle data-term="LS.RET" cx="1400" cy="255" r="7" fill="white" stroke="#ae731b" stroke-width="3"/>
+<line x1="1400" y1="262" x2="1400" y2="300" stroke="#ae731b" stroke-width="3" stroke-linecap="round" />
+<path d="M1400,300 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20" fill="none" stroke="#ae731b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1400" y1="380" x2="1400" y2="463" stroke="#ae731b" stroke-width="3" stroke-linecap="round" />
+<circle data-term="LS.HOT" cx="1400" cy="470" r="7" fill="white" stroke="#ae731b" stroke-width="3"/>
+<line x1="1450" y1="360" x2="1463" y2="360" stroke="#7d8a96" stroke-width="2.5" stroke-linecap="round" />
+<circle data-term="LS.CASE" cx="1470" cy="360" r="7" fill="white" stroke="#445464" stroke-width="3"/>
+<text x="1412" y="251" fill="#4c5b68" font-size="14" font-weight="700" text-anchor="start">RET</text>
+<text x="1412" y="486" fill="#4c5b68" font-size="14" font-weight="700" text-anchor="start">HOT</text>
+<text x="1478" y="350" fill="#4c5b68" font-size="14" font-weight="700" text-anchor="start">CASE</text>
+<polyline data-wire="1" data-net="GND" points="1470,360 1500,360 1500,380" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="GND.SYM" cx="1500" cy="380" r="0.5" fill="none"/>
+<line x1="1500" y1="380" x2="1500" y2="402" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1481" y1="402" x2="1519" y2="402" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1487" y1="410" x2="1513" y2="410" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1493" y1="418" x2="1507" y2="418" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<text x="1540" y="300" fill="#ae731b" font-size="17" font-weight="800" text-anchor="start">MIDDLE • GFS PRO-TUBE LIPSTICK</text>
+<text x="1540" y="322" fill="#4c5b68" font-size="15" font-weight="700" text-anchor="start">in series when the volume is pushed</text>
+<polyline data-wire="1" data-net="R-SPLIT" points="1280,495 1280,520" fill="none" stroke="#9a4a1e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="RS.1" cx="1280" cy="520" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<circle data-term="RS.2" cx="1280" cy="600" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<polyline points="1280,527 1280,538 1270,541.6666666666666 1290,549 1270,556.3333333333334 1290,563.6666666666666 1270,571 1290,578.3333333333334 1280,582 1280,593" fill="none" stroke="#25303b" stroke-width="3" stroke-linejoin="round"/>
+<text x="1296" y="575" fill="#25303b" font-size="15" font-weight="800" text-anchor="start">RS 2.2 kΩ</text>
+<polyline data-wire="1" data-net="GND" points="1280,600 1280,620" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="GND.SYM" cx="1280" cy="620" r="0.5" fill="none"/>
+<line x1="1280" y1="620" x2="1280" y2="642" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1261" y1="642" x2="1299" y2="642" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1267" y1="650" x2="1293" y2="650" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1273" y1="658" x2="1287" y2="658" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<polyline data-wire="1" data-net="BUS" points="1280,300 1320,300 1320,540 1980,540 1980,880 1330,880" fill="none" stroke="#246c58" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline data-wire="1" data-net="BUS" points="1400,470 1400,540" fill="none" stroke="#246c58" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-dot="1" cx="1400" cy="540" r="6" fill="#246c58"/>
+<rect data-netlabel="BUS" data-cx="1800" data-cy="540" x="1769.5" y="523" width="61" height="34" rx="4" fill="white" stroke="#246c58" stroke-width="2.2"/>
+<text x="1800" y="547" fill="#246c58" font-size="19" font-weight="700" text-anchor="middle">BUS</text>
+<rect data-netlabel="BUS" data-cx="1980" data-cy="640" x="1949.5" y="623" width="61" height="34" rx="4" fill="white" stroke="#246c58" stroke-width="2.2"/>
+<text x="1980" y="647" fill="#246c58" font-size="19" font-weight="700" text-anchor="middle">BUS</text>
+<polyline data-wire="1" data-net="BUS" points="1620,540 1620,650" fill="none" stroke="#246c58" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-dot="1" cx="1620" cy="540" r="6" fill="#246c58"/>
+<text x="1640" y="582" fill="#25303b" font-size="16" font-weight="800" text-anchor="start">VS • DPDT ON-OFF-ON, ONE POLE</text>
+<rect x="1600" y="592" width="175" height="123" rx="8" fill="none" stroke="#9aa7b2" stroke-width="1.6" stroke-dasharray="7 6"/>
+<circle data-term="VS.C" cx="1620" cy="650" r="6" fill="#25303b"/>
+<circle data-term="VS.UF" cx="1750" cy="610" r="7" fill="white" stroke="#7a5ab8" stroke-width="3"/>
+<circle data-term="VS.OFF" cx="1750" cy="650" r="8" fill="none" stroke="#4c5b68" stroke-width="2" stroke-dasharray="4 3"/>
+<circle data-term="VS.MF" cx="1750" cy="690" r="7" fill="white" stroke="#c0397a" stroke-width="3"/>
+<line data-blade="1" x1="1620" y1="650" x2="1742" y2="650" stroke="#25303b" stroke-width="4.5" stroke-linecap="round"/>
+<text x="1736" y="615" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="end">UPPER FOCUS</text>
+<text x="1762" y="655" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="start">FULL</text>
+<text x="1736" y="705" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="end">MID FOCUS</text>
+<polyline data-wire="1" data-net="UF-CAP" points="1750,610 1800,610" fill="none" stroke="#7a5ab8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="CU.1" cx="1800" cy="610" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<circle data-term="CU.2" cx="1880" cy="610" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<line x1="1807" y1="610" x2="1833" y2="610" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1847" y1="610" x2="1873" y2="610" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1833" y1="590" x2="1833" y2="630" stroke="#25303b" stroke-width="4" stroke-linecap="round" />
+<line x1="1847" y1="590" x2="1847" y2="630" stroke="#25303b" stroke-width="4" stroke-linecap="round" />
+<text x="1840" y="648" fill="#25303b" font-size="15" font-weight="800" text-anchor="middle">1 nF</text>
+<polyline data-wire="1" data-net="GND" points="1880,610 1910,610 1910,625" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="GND.SYM" cx="1910" cy="625" r="0.5" fill="none"/>
+<line x1="1910" y1="625" x2="1910" y2="647" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1891" y1="647" x2="1929" y2="647" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1897" y1="655" x2="1923" y2="655" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1903" y1="663" x2="1917" y2="663" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<polyline data-wire="1" data-net="MF-CAP" points="1750,690 1800,690" fill="none" stroke="#c0397a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="CM.1" cx="1800" cy="690" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<circle data-term="CM.2" cx="1880" cy="690" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<line x1="1807" y1="690" x2="1833" y2="690" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1847" y1="690" x2="1873" y2="690" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1833" y1="670" x2="1833" y2="710" stroke="#25303b" stroke-width="4" stroke-linecap="round" />
+<line x1="1847" y1="670" x2="1847" y2="710" stroke="#25303b" stroke-width="4" stroke-linecap="round" />
+<text x="1840" y="728" fill="#25303b" font-size="15" font-weight="800" text-anchor="middle">4.7 nF</text>
+<polyline data-wire="1" data-net="GND" points="1880,690 1910,690 1910,700" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="GND.SYM" cx="1910" cy="700" r="0.5" fill="none"/>
+<line x1="1910" y1="700" x2="1910" y2="722" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1891" y1="722" x2="1929" y2="722" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1897" y1="730" x2="1923" y2="730" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1903" y1="738" x2="1917" y2="738" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<text x="2030" y="226" fill="#25303b" font-size="18" font-weight="800" text-anchor="start">VOICE SWITCH</text>
+<text x="2030" y="260" fill="#25303b" font-size="17" font-weight="800" text-anchor="start">UPPER FOCUS</text>
+<text x="2030" y="284" fill="#25303b" font-size="16" font-weight="600" text-anchor="start">1 nF from BUS to ground</text>
+<text x="2030" y="308" fill="#25303b" font-size="16" font-weight="600" text-anchor="start">Peak near 1.8 kHz (model)</text>
+<text x="2030" y="346" fill="#25303b" font-size="17" font-weight="800" text-anchor="start">FULL (center)</text>
+<text x="2030" y="370" fill="#25303b" font-size="16" font-weight="600" text-anchor="start">Nothing added: stock circuit</text>
+<text x="2030" y="408" fill="#25303b" font-size="17" font-weight="800" text-anchor="start">MID FOCUS</text>
+<text x="2030" y="432" fill="#25303b" font-size="16" font-weight="600" text-anchor="start">4.7 nF from BUS to ground</text>
+<text x="2030" y="456" fill="#25303b" font-size="16" font-weight="600" text-anchor="start">Peak near 1.0 kHz (model)</text>
+<text x="2030" y="600" fill="#4c5b68" font-size="15" font-weight="700" text-anchor="start">No position drops the level.</text>
+<text x="2030" y="622" fill="#4c5b68" font-size="15" font-weight="700" text-anchor="start">Second pole unused.</text>
+<circle data-term="TONE.CW" cx="1250" cy="960" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<circle data-term="TONE.CCW" cx="1250" cy="1160" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<line x1="1250" y1="967" x2="1250" y2="978" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1250" y1="1142" x2="1250" y2="1153" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<rect x="1239" y="978" width="22" height="164" rx="3" fill="#fbfdfe" stroke="#25303b" stroke-width="3" />
+<circle data-term="TONE.W" cx="1290" cy="1060" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<line x1="1283" y1="1060" x2="1266" y2="1060" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<polygon points="1262,1060 1274,1053 1274,1067" fill="#25303b"/>
+<text x="1266" y="956" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="start">CW</text>
+<text x="1236" y="1182" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="end">CCW</text>
+<text x="1095" y="1050" fill="#25303b" font-size="18" font-weight="800" text-anchor="middle">TONE</text>
+<text x="1095" y="1074" fill="#4c5b68" font-size="15" font-weight="700" text-anchor="middle">A500K AUDIO</text>
+<polyline data-wire="1" data-net="BUS" points="1290,1060 1330,1060 1330,880" fill="none" stroke="#246c58" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline data-wire="1" data-net="TONE-CAP" points="1250,1160 1300,1160 1300,1180" fill="none" stroke="#5d7f99" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="C22.1" cx="1300" cy="1180" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<circle data-term="C22.2" cx="1300" cy="1260" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<line x1="1300" y1="1187" x2="1300" y2="1213" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1300" y1="1227" x2="1300" y2="1253" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1280" y1="1213" x2="1320" y2="1213" stroke="#25303b" stroke-width="4" stroke-linecap="round" />
+<line x1="1280" y1="1227" x2="1320" y2="1227" stroke="#25303b" stroke-width="4" stroke-linecap="round" />
+<text x="1326" y="1226" fill="#25303b" font-size="16" font-weight="800" text-anchor="start">22 nF</text>
+<polyline data-wire="1" data-net="GND" points="1300,1260 1300,1280" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="GND.SYM" cx="1300" cy="1280" r="0.5" fill="none"/>
+<line x1="1300" y1="1280" x2="1300" y2="1302" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1281" y1="1302" x2="1319" y2="1302" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1287" y1="1310" x2="1313" y2="1310" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1293" y1="1318" x2="1307" y2="1318" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<polyline data-wire="1" data-net="REACT" points="1250,960 1170,960 1170,1360 1400,1360 1400,1260 1460,1260" fill="none" stroke="#8a6508" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect data-netlabel="REACT" data-cx="1170" data-cy="1290" x="1126.5" y="1273" width="87" height="34" rx="4" fill="white" stroke="#8a6508" stroke-width="2.2"/>
+<text x="1170" y="1297" fill="#8a6508" font-size="19" font-weight="700" text-anchor="middle">REACT</text>
+<text x="1440" y="1086" fill="#25303b" font-size="17" font-weight="800" text-anchor="start">TB • BLEED SWITCH</text>
+<text x="1440" y="1106" fill="#4c5b68" font-size="15" font-weight="700" text-anchor="start">SPDT ON-OFF-ON</text>
+<circle data-term="TB.DIRECT" cx="1460" cy="1140" r="7" fill="white" stroke="#246c58" stroke-width="3"/>
+<circle data-term="TB.OFF" cx="1460" cy="1200" r="8" fill="none" stroke="#4c5b68" stroke-width="2" stroke-dasharray="4 3"/>
+<circle data-term="TB.REACTIVE" cx="1460" cy="1260" r="7" fill="white" stroke="#8a6508" stroke-width="3"/>
+<circle data-term="TB.C" cx="1560" cy="1200" r="6" fill="#25303b"/>
+<line data-blade="1" x1="1560" y1="1200" x2="1467" y2="1143" stroke="#25303b" stroke-width="4.5" stroke-linecap="round"/>
+<text x="1478" y="1130" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="start">DIRECT</text>
+<text x="1476" y="1206" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="start">OFF</text>
+<text x="1476" y="1290" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="start">REACTIVE</text>
+<polyline data-wire="1" data-net="BUS" points="1460,1140 1380,1140 1380,880" fill="none" stroke="#246c58" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-dot="1" cx="1380" cy="880" r="6" fill="#246c58"/>
+<polyline data-wire="1" data-net="TB-SW" points="1560,1200 1600,1200 1600,1330 1620,1330" fill="none" stroke="#6d6d1f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect data-netlabel="TB-SW" data-cx="1600" data-cy="1265" x="1556.5" y="1248" width="87" height="34" rx="4" fill="white" stroke="#6d6d1f" stroke-width="2.2"/>
+<text x="1600" y="1272" fill="#6d6d1f" font-size="19" font-weight="700" text-anchor="middle">TB-SW</text>
+<circle data-term="CB.2" cx="1620" cy="1330" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<circle data-term="CB.1" cx="1700" cy="1330" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<line x1="1627" y1="1330" x2="1653" y2="1330" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1667" y1="1330" x2="1693" y2="1330" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1653" y1="1310" x2="1653" y2="1350" stroke="#25303b" stroke-width="4" stroke-linecap="round" />
+<line x1="1667" y1="1310" x2="1667" y2="1350" stroke="#25303b" stroke-width="4" stroke-linecap="round" />
+<text x="1660" y="1298" fill="#25303b" font-size="16" font-weight="800" text-anchor="middle">CB 1 nF</text>
+<polyline data-wire="1" data-net="TB-MID" points="1700,1330 1760,1330" fill="none" stroke="#6d6d1f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="RB.2" cx="1760" cy="1330" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<circle data-term="RB.1" cx="1860" cy="1330" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<polyline points="1767,1330 1778,1330 1783.3333333333333,1320 1794,1340 1804.6666666666667,1320 1815.3333333333333,1340 1826,1320 1836.6666666666667,1340 1842,1330 1853,1330" fill="none" stroke="#25303b" stroke-width="3" stroke-linejoin="round"/>
+<text x="1810" y="1298" fill="#25303b" font-size="16" font-weight="800" text-anchor="middle">RB 150 kΩ</text>
+<polyline data-wire="1" data-net="OUT" points="1860,1330 1880,1330 1880,1060" fill="none" stroke="#187b80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-dot="1" cx="1880" cy="1060" r="6" fill="#187b80"/>
+<circle data-term="VOL.IN" cx="1700" cy="960" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<circle data-term="VOL.GND" cx="1700" cy="1160" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<line x1="1700" y1="967" x2="1700" y2="978" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<line x1="1700" y1="1142" x2="1700" y2="1153" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<rect x="1689" y="978" width="22" height="164" rx="3" fill="#fbfdfe" stroke="#25303b" stroke-width="3" />
+<circle data-term="VOL.W" cx="1740" cy="1060" r="7" fill="white" stroke="#25303b" stroke-width="3"/>
+<line x1="1733" y1="1060" x2="1716" y2="1060" stroke="#25303b" stroke-width="3" stroke-linecap="round" />
+<polygon points="1712,1060 1724,1053 1724,1067" fill="#25303b"/>
+<text x="1686" y="966" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="end">CW</text>
+<text x="1686" y="1166" fill="#4c5b68" font-size="14" font-weight="800" text-anchor="end">CCW</text>
+<text x="1760" y="992" fill="#25303b" font-size="18" font-weight="800" text-anchor="start">VOLUME</text>
+<text x="1760" y="1016" fill="#4c5b68" font-size="15" font-weight="700" text-anchor="start">A500K AUDIO + PP</text>
+<polyline data-wire="1" data-net="BUS" points="1700,960 1700,880" fill="none" stroke="#246c58" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-dot="1" cx="1700" cy="880" r="6" fill="#246c58"/>
+<rect data-netlabel="BUS" data-cx="1540" data-cy="880" x="1509.5" y="863" width="61" height="34" rx="4" fill="white" stroke="#246c58" stroke-width="2.2"/>
+<text x="1540" y="887" fill="#246c58" font-size="19" font-weight="700" text-anchor="middle">BUS</text>
+<polyline data-wire="1" data-net="GND" points="1700,1160 1700,1190" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="GND.SYM" cx="1700" cy="1190" r="0.5" fill="none"/>
+<line x1="1700" y1="1190" x2="1700" y2="1212" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1681" y1="1212" x2="1719" y2="1212" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1687" y1="1220" x2="1713" y2="1220" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="1693" y1="1228" x2="1707" y2="1228" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<polyline data-wire="1" data-net="OUT" points="1740,1060 2150,1060" fill="none" stroke="#187b80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect data-netlabel="OUT" data-cx="2030" data-cy="1060" x="1999.5" y="1043" width="61" height="34" rx="4" fill="white" stroke="#187b80" stroke-width="2.2"/>
+<text x="2030" y="1067" fill="#187b80" font-size="19" font-weight="700" text-anchor="middle">OUT</text>
+<rect x="2150" y="1000" width="180" height="180" rx="8" fill="#fbfdfe" stroke="#25303b" stroke-width="2.5" />
+<text x="2240" y="1032" fill="#25303b" font-size="17" font-weight="800" text-anchor="middle">OUTPUT JACK</text>
+<circle data-term="JACK.TIP" cx="2150" cy="1060" r="7" fill="white" stroke="#187b80" stroke-width="3"/>
+<circle data-term="JACK.SLV" cx="2150" cy="1130" r="7" fill="white" stroke="#445464" stroke-width="3"/>
+<text x="2166" y="1066" fill="#187b80" font-size="16" font-weight="800" text-anchor="start">TIP</text>
+<text x="2166" y="1136" fill="#445464" font-size="16" font-weight="800" text-anchor="start">SLEEVE</text>
+<polyline data-wire="1" data-net="GND" points="2150,1130 2100,1130 2100,1170" fill="none" stroke="#445464" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle data-term="GND.SYM" cx="2100" cy="1170" r="0.5" fill="none"/>
+<line x1="2100" y1="1170" x2="2100" y2="1192" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="2081" y1="1192" x2="2119" y2="1192" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="2087" y1="1200" x2="2113" y2="1200" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<line x1="2093" y1="1208" x2="2107" y2="1208" stroke="#445464" stroke-width="3" stroke-linecap="round" />
+<text x="50" y="872" fill="#25303b" font-size="19" font-weight="800" text-anchor="start">Shown: selector BOTH • lipstick ADDED (volume pushed) • voice FULL • bleed DIRECT</text>
+<text x="50" y="900" fill="#4c5b68" font-size="16" font-weight="600" text-anchor="start">Netlist check: 1472 checks across all 54 switch states passed when this sheet was generated.</text>
+<text x="50" y="944" fill="#25303b" font-size="18" font-weight="800" text-anchor="start">VOICE SWITCH (VS) • one pole of a DPDT on-off-on, acting on BUS</text>
+<text x="50" y="972" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">Upper Focus: CU 1 nF from BUS to ground. Full (center): nothing added, the stock circuit.</text>
+<text x="50" y="998" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">Mid Focus: CM 4.7 nF from BUS to ground. The model shows no position dropping the level.</text>
+<text x="50" y="1042" fill="#25303b" font-size="18" font-weight="800" text-anchor="start">LIPSTICK ADD (PP, volume pushed)</text>
+<text x="50" y="1070" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">Pole A puts the lipstick in series: SEL → its return → coil → its hot → BUS.</text>
+<text x="50" y="1096" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">Unpushed, pole A joins SEL straight to BUS and the lipstick’s return is left open.</text>
+<text x="50" y="1122" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">Pole B splits the bridge through RS 2.2 kΩ, as on Rev 1.0. Only the lipstick case is grounded.</text>
+<text x="50" y="1166" fill="#25303b" font-size="18" font-weight="800" text-anchor="start">CONVENTIONS</text>
+<text x="50" y="1194" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">Switch drawings are functional contact maps, not lug numbers: identify every lug by continuity.</text>
+<text x="50" y="1220" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">Pots: CW is the end the wiper reaches at 10. Tone CW end feeds Reactive; CCW end goes to 22 nF.</text>
+<text x="50" y="1246" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">Neck J: insulate, never ground. A dashed circle is a center rest position with no lug.</text>
+<text x="50" y="1272" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">All ground symbols are one network, which also takes both pot cases, the selector chassis,</text>
+<text x="50" y="1298" fill="#25303b" font-size="17" font-weight="600" text-anchor="start">bridge and string ground, and the cavity shielding.</text>
+<text x="50" y="1342" fill="#4c5b68" font-size="16" font-weight="700" text-anchor="start">Lipstick leads: red hot, white return, black case. If adding it lowers the level, swap red and white.</text>
+<text x="50" y="1368" fill="#4c5b68" font-size="16" font-weight="700" text-anchor="start">Approved design, 2026-11-28. Values are untested starting points; nothing here is built or measured.</text>
+<text x="50" y="1394" fill="#4c5b68" font-size="16" font-weight="700" text-anchor="start">Net names match netlist.md (Rev 0.2) in this folder.</text>
+</g></svg>
