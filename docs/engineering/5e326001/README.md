@@ -142,3 +142,23 @@ message receipt (`1572145012316176504`) and the owner. See
 [the launch receipt](../discord-announcement-launch-receipt.json). Page 2 remains
 the only missing inspection-sheet page; this does not undo the recorded facts
 or imply measurements that have not been supplied.
+
+
+## Engineering handoff processed (2026-11-29)
+
+The owner's engineering handoff (dated 2026-08-16) arrived on 2026-11-29, after
+this record, the listing, and the announcement were already live. The
+[reconciliation](handoff-reconciliation.md) maps each public section of the handoff to where it
+now lives, lists what was adopted and what was not, and gathers the open items. The handoff's
+internal-only sections are kept out of this public repository; they live in the private
+`rhymednick/k7rhy-private` repository ([decision](../../decisions/2026-11-29-private-engineering-records.md)).
+
+Logged: the speaker model (Electro-Harmonix 12VR8, also written as "EH-12VR8" on BVR
+page 1) and the owner's unconfirmed recollection that the Standby plate's ON position is
+play. The serial record itself is unchanged; candidate record updates (speaker model,
+independence statement, Tone direction, Standby use) are listed in the reconciliation
+and applied only on request.
+Not adopted: the handoff's STANDBY/PLAY startup sequence, because the panel's Standby switch
+plate reads ON/OFF, and its proposed `/amps` section, which conflicts with
+[site organization](../../architecture/site-organization.md). The
+[packing checklist](packing-checklist.md) covers shipment.
