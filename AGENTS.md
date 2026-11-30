@@ -15,6 +15,10 @@ Shared guidance for coding agents working in this repository. Update this file f
 - For decisions extracted from older conversations, follow `docs/engineering/extraction/README.md`: keep candidates and source evidence in the extraction ledger until they are reviewed and promoted to a canonical document.
 - Separate source facts from plans and assumptions. For technical claims, use owner-provided evidence, verified product information, or the current implementation; label unknowns and experimental results explicitly. Earlier AI-generated copy and provisional plans are leads to verify, not evidence.
 
+## Private engineering records
+
+This repository is public. Internal engineering and service history (troubleshooting chronology, measurement corrections, disproven hypotheses, raw readings, internal photos, supplier or order details) goes in the private `rhymednick/k7rhy-private` repository, never here. Do not copy its contents into this repository, not even in tests or code comments. See `docs/decisions/2026-11-29-private-engineering-records.md`.
+
 ## Canonical site organization
 
 Before changing navigation, routes, publishing, commerce boundaries, or serialized instruments, read and follow `docs/architecture/site-organization.md`.

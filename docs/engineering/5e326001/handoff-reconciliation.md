@@ -12,7 +12,7 @@ The handoff identifies this unit by its separate Power and Standby switches and 
 
 The handoff marks some sections public and others internal only, and asks that internal material never be placed in a public repository. This repository is public (`rhymednick/k7rhy.app`), so:
 
-- The handoff's internal sections are not reproduced, summarized, or quoted here or anywhere else in this repository. The original file stays outside the repository; its private home is an open item.
+- The handoff's internal sections are not reproduced, summarized, or quoted here or anywhere else in this repository. The original file and the private engineering record built from those sections live in the private `rhymednick/k7rhy-private` repository (owner decision, 2026-11-29; see [the decision record](../../decisions/2026-11-29-private-engineering-records.md)).
 - Nothing in this document goes beyond the handoff's public sections and evidence already in this repository.
 - Tests and checks for this serial must not list internal details either, even as forbidden strings, because the test files are public too.
 
@@ -112,7 +112,7 @@ The handoff lists six files: Quick Start and Controls R3 (HTML, PDF), Safety Gui
 
 Only the owner can supply or decide these:
 
-1. **Private home for the handoff's internal sections.** It must be somewhere other than this public repository.
+1. ~~**Private home for the handoff's internal sections.**~~ Resolved 2026-11-29: `rhymednick/k7rhy-private` ([decision](../../decisions/2026-11-29-private-engineering-records.md)).
 2. **Standby switch orientation.** Which plate position (ON or OFF) is play? Then the Quick Start R3 can match the panel and the record can give the sequence.
 3. **Public BVR image.** The serial record links the full page-1 photograph. It shows the supplier entry and the handwritten model description "Tweed Deluxe Clone". The handoff (§14, §22) asks for a redacted customer copy online, with supplier details kept private. Keep the current image, or replace it with a redacted copy?
 4. **Listing title and handle.** The live title is "Hand-Built 5E3 Tweed Deluxe-Style 12W 1x12 Tube Combo Amp", with handle `newly-built-5e3-tweed-deluxe-clone-2026`. The handoff recommends "K7RHY Resonance Lab Hand-Built 5E3 Tweed-Style Tube Combo — Approx. 12W", without the Fender model name. This matters only if the listing is reused.

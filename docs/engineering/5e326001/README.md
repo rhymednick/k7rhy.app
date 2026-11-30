@@ -150,7 +150,8 @@ The owner's engineering handoff (dated 2026-08-16) arrived on 2026-11-29, after
 this record, the listing, and the announcement were already live. The
 [reconciliation](handoff-reconciliation.md) maps each public section of the handoff to where it
 now lives, lists what was adopted and what was not, and gathers the open items. The handoff's
-internal-only sections are kept out of this public repository.
+internal-only sections are kept out of this public repository; they live in the private
+`rhymednick/k7rhy-private` repository ([decision](../../decisions/2026-11-29-private-engineering-records.md)).
 
 Adopted into the record: the speaker model (Electro-Harmonix 12VR8, also written as
 "EH-12VR8" on BVR page 1), the independence statement, Tone direction, and Standby use.
