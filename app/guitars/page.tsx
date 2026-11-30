@@ -27,6 +27,7 @@ export default function GuitarsPage() {
                     { title: 'Coupeville', href: '/guitars/coupeville', description: 'Hand-built instruments organized around distinct voices and playing styles.', type: DocIndexItemType.Internal },
                 ]}
             />
+            <DocIndexCard title="Amplifiers" description="Guitar amplifier designs and controls." icon={Zap} items={[{ title: 'Loom', href: '/guitars/amplifiers/loom', description: 'A 5E3-inspired tube amplifier head with a six-position Response switch and switchable cascade.', type: DocIndexItemType.Internal }]} />
             <DocIndexCard title="Pedals" description="Build guides for guitar effects pedals on stripboard." icon={Zap} items={pedalGuides} />
         </main>
     );
