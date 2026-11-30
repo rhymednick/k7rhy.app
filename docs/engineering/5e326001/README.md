@@ -153,8 +153,11 @@ now lives, lists what was adopted and what was not, and gathers the open items. 
 internal-only sections are kept out of this public repository; they live in the private
 `rhymednick/k7rhy-private` repository ([decision](../../decisions/2026-11-29-private-engineering-records.md)).
 
-Adopted into the record: the speaker model (Electro-Harmonix 12VR8, also written as
-"EH-12VR8" on BVR page 1), the independence statement, Tone direction, and Standby use.
+Logged: the speaker model (Electro-Harmonix 12VR8, also written as "EH-12VR8" on BVR
+page 1) and the owner's unconfirmed recollection that the Standby plate's ON position is
+play. The serial record itself is unchanged; candidate record updates (speaker model,
+independence statement, Tone direction, Standby use) are listed in the reconciliation
+and applied only on request.
 Not adopted: the handoff's STANDBY/PLAY startup sequence, because the panel's Standby switch
 plate reads ON/OFF, and its proposed `/amps` section, which conflicts with
 [site organization](../../architecture/site-organization.md). The
