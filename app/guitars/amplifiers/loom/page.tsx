@@ -87,7 +87,7 @@ export default function LoomPage() {
             <section className={styles.section} aria-labelledby="availability">
                 <h2 id="availability">Availability</h2>
                 <p>
-                    The first Loom build is in preparation. <Link href="/contact">Contact us about Loom</Link> for inquiries about the head or optional attenuator.
+                    The first Loom build is in preparation. <Link href="/contact">Contact me about Loom</Link> for inquiries about the head or optional attenuator.
                 </p>
             </section>
         </main>

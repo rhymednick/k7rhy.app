@@ -11,3 +11,5 @@ The page describes the model as coming soon and links to contact; Shopify remain
 The owner specified exposed natural wood for the concept illustration. This supersedes the tweed-covered cabinet shown in the first concept. The platform specification covers the head format, and the cabinet finish remains open. The page identifies Loom as a tube amplifier head at the top and omits the Guitars breadcrumb. The Amplifiers section on the Guitars landing page links to it. The Response illustration labels each detent directly, with six positions at 30° intervals over a 150° sweep.
 
 The owner chose a technical overview in the site's documentation voice for readers comparing Loom with the 5E3. This supersedes the advertising-style presentation. The overview uses sentence case and a comparison table for the three circuit upgrades. The cabinet and optional attenuator have separate sections. Control plate artwork remains illustrative.
+
+K7RHY is a one-person business. The Loom page invites readers to contact the owner directly in the first person.
