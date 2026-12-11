@@ -5,7 +5,7 @@
  * appears on the site; see docs/decisions/2026-11-13-shopify-driven-shop.md.
  */
 
-export const SHOPIFY_CATEGORIES = ['guitars', 'amplifiers', 'ham-radio-kits'] as const;
+export const SHOPIFY_CATEGORIES = ['guitars', 'amplifiers', 'ham-radio-kits', 'tools-test-equipment'] as const;
 export type ShopifyCategorySlug = (typeof SHOPIFY_CATEGORIES)[number];
 
 /** Coupeville is special-order only, so it has a shop page but no Shopify listings. */
@@ -38,6 +38,12 @@ export const shopCategories: Record<ShopCategorySlug, ShopCategoryInfo> = {
         title: 'Ham Radio Kits',
         description: 'Electronics kits for amateur radio operators.',
         emptyMessage: 'No ham radio kits are available right now.',
+    },
+    'tools-test-equipment': {
+        slug: 'tools-test-equipment',
+        title: 'Tools & Test Equipment',
+        description: 'Measurement and troubleshooting tools for guitar electronics.',
+        emptyMessage: 'No tools are available to order right now.',
     },
     coupeville: {
         slug: 'coupeville',

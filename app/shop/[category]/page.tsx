@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import { CoupevilleSpecialOrderCta } from '@/components/coupeville/coupeville-special-order-cta';
+import { guitarToolsPath } from '@/config/guitar-tools';
 import { ShopProductGrid } from '@/components/shop/shop-product-grid';
 import { getAvailableProducts } from '@/lib/shop/catalog';
 import { isShopCategorySlug, SHOP_CATEGORY_SLUGS, shopCategories, type ShopifyCategorySlug } from '@/lib/shop/categories';
@@ -48,6 +49,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 <p className="mt-2 max-w-2xl text-muted-foreground">{info.description}</p>
             </header>
 
+            {category === 'tools-test-equipment' && (
+                <Link href={guitarToolsPath} className="w-fit text-sm font-medium underline underline-offset-4">
+                    Explore the tools and measurement guides
+                </Link>
+            )}
             {category === 'coupeville' ? <CoupevilleSpecialOrderCta /> : <CategoryProducts category={category} emptyMessage={info.emptyMessage} />}
         </main>
     );

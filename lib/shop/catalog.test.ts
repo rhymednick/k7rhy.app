@@ -37,6 +37,11 @@ describe('classifyProduct', () => {
         expect(classifyProduct({ category: electronicsCategory, tags: ['Amateur radio', 'Ham radio'] })).toBe('ham-radio-kits');
     });
 
+    it('places tagged test tools in the tools category and still honors the hide tag', () => {
+        expect(classifyProduct({ category: guitarCategory, tags: ['tools-test-equipment'] })).toBe('tools-test-equipment');
+        expect(classifyProduct({ category: guitarCategory, tags: ['tools-test-equipment', HIDE_FROM_SITE_TAG] })).toBeNull();
+    });
+
     it('falls back to tags when the product has no category', () => {
         expect(classifyProduct({ category: null, tags: ['amplifier'] })).toBe('amplifiers');
         expect(classifyProduct({ category: null, tags: ['electric guitar'] })).toBe('guitars');

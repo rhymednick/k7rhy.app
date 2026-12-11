@@ -96,6 +96,10 @@ export function classifyProduct(node: Pick<ShopifyProductNode, 'category' | 'tag
         return null;
     }
 
+    if (tags.includes('tools-test-equipment')) {
+        return 'tools-test-equipment';
+    }
+
     const names = node.category ? [node.category.name, ...node.category.ancestors.map((ancestor) => ancestor.name)].map((name) => name.toLowerCase()) : [];
 
     if (names.includes('musical instrument amplifiers') || names.includes('guitar amplifiers')) {
@@ -211,6 +215,11 @@ export async function getAvailableProducts(category?: ShopifyCategorySlug): Prom
         console.error('[shop] Could not load products from Shopify:', error instanceof Error ? error.message : error);
         return { products: [], unavailable: true };
     }
+}
+
+export async function getShopProductsByHandle(handles: string[]): Promise<Map<string, ShopProduct>> {
+    const products = await Promise.allSettled(handles.map(getShopProduct));
+    return new Map(products.flatMap((result) => (result.status === 'fulfilled' && result.value ? [[result.value.handle, result.value]] : [])));
 }
 
 export async function getShopProduct(handle: string): Promise<ShopProduct | null> {
