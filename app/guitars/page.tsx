@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { DocIndexCard, DocIndexItemType } from '@/components/doc/doc-index-card';
 import { PageHero } from '@/components/shared/page-hero';
-import { Guitar, Zap } from 'lucide-react';
+import { Guitar, Gauge, Zap } from 'lucide-react';
+import { guitarToolsDescription, guitarToolsPath, guitarToolsTitle } from '@/config/guitar-tools';
 import { pedalGuides } from '@/config/pedal-guides';
 
 export default function GuitarsPage() {
@@ -28,6 +29,7 @@ export default function GuitarsPage() {
                 ]}
             />
             <DocIndexCard title="Amplifiers" description="Guitar amplifier designs and controls." icon={Zap} items={[{ title: 'Loom', href: '/guitars/amplifiers/loom', description: 'A 5E3-inspired tube amplifier head with a six-position Response switch and switchable cascade.', type: DocIndexItemType.Internal }]} />
+            <DocIndexCard title={guitarToolsTitle} icon={Gauge} items={[{ title: 'Browse tools', href: guitarToolsPath, description: guitarToolsDescription, type: DocIndexItemType.Internal }]} />
             <DocIndexCard title="Pedals" description="Build guides for guitar effects pedals on stripboard." icon={Zap} items={pedalGuides} />
         </main>
     );

@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import type { ShopImage } from '@/lib/shop/catalog';
 
-export function ShopGallery({ images }: { images: ShopImage[] }) {
+export function ShopGallery({ images, aspect = 'portrait' }: { images: ShopImage[]; aspect?: 'portrait' | 'landscape' }) {
     const [selected, setSelected] = useState(0);
 
     if (images.length === 0) {
@@ -16,7 +16,7 @@ export function ShopGallery({ images }: { images: ShopImage[] }) {
 
     return (
         <div className="space-y-3">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border/60 bg-slate-100 dark:bg-slate-900">
+            <div className={cn('relative overflow-hidden rounded-2xl border border-border/60 bg-slate-100 dark:bg-slate-900', aspect === 'landscape' ? 'aspect-[1600/819]' : 'aspect-[4/5]')}>
                 <Image src={current.url} alt={current.alt} fill priority className="object-contain" sizes="(min-width: 1024px) 50vw, 100vw" />
             </div>
             {images.length > 1 && (

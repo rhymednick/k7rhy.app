@@ -12,7 +12,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
     title: 'Shop',
-    description: 'Guitars, amplifiers, and ham radio kits from K7RHY Resonance Lab, with live prices and availability from my Shopify store.',
+    description: 'Guitars, amplifiers, test equipment, and ham radio kits from K7RHY Resonance Lab, with live prices and availability from my Shopify store.',
 };
 
 function CategoryHeading({ slug, count }: { slug: ShopifyCategorySlug; count: number }) {
@@ -41,11 +41,12 @@ export default async function ShopPage() {
     const { products, unavailable } = await getAvailableProducts();
     const guitars = inCategory(products, 'guitars');
     const amplifiers = inCategory(products, 'amplifiers');
+    const tools = inCategory(products, 'tools-test-equipment');
     const kits = inCategory(products, 'ham-radio-kits');
 
     return (
         <main className="flex min-h-screen flex-col gap-12 px-4 pb-24 pt-8 md:px-12 lg:px-20">
-            <PageHero badge="Shop" title="Kits and instruments ready for builders and players." description="Everything here comes straight from my Shopify store, so prices and availability are always current. Checkout happens at shop.k7rhy.app." />
+            <PageHero badge="Shop" title="Instruments, kits, and tools for builders and players." description="Everything here comes straight from my Shopify store, so prices and availability are always current. Checkout happens at shop.k7rhy.app." />
 
             <section aria-labelledby="available-instruments" className="mx-auto w-full max-w-6xl space-y-8">
                 <h2 id="available-instruments" className="text-2xl font-bold tracking-tight">
@@ -68,6 +69,16 @@ export default async function ShopPage() {
                     Ham radio kits
                 </h2>
                 <ShopProductGrid products={kits} unavailable={unavailable} emptyMessage={shopCategories['ham-radio-kits'].emptyMessage} />
+            </section>
+
+            <section aria-labelledby="tools-test-equipment" className="mx-auto w-full max-w-6xl space-y-4">
+                <h2 id="tools-test-equipment" className="text-2xl font-bold tracking-tight">
+                    {shopCategories['tools-test-equipment'].title}
+                </h2>
+                <ShopProductGrid products={tools} unavailable={unavailable} emptyMessage={shopCategories['tools-test-equipment'].emptyMessage} />
+                <Button asChild variant="outline" size="sm">
+                    <Link href="/shop/tools-test-equipment">Explore tools and test equipment</Link>
+                </Button>
             </section>
 
             <section aria-labelledby="coupeville" className="mx-auto w-full max-w-6xl space-y-3">

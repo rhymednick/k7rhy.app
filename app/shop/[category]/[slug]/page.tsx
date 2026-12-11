@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
+import { guitarTools } from '@/config/guitar-tools';
 import { ShopProductPage } from '@/components/shop/shop-product-page';
 import { fetchCatalog, getShopProduct, type ShopProduct } from '@/lib/shop/catalog';
 import { isShopifyCategorySlug } from '@/lib/shop/categories';
@@ -53,5 +54,9 @@ export default async function ProductRoute({ params }: ProductRouteProps) {
         permanentRedirect(`/shop/${product.category}/${product.handle}`);
     }
 
+    const tool = product.category === 'tools-test-equipment' && guitarTools.find((entry) => entry.handle === product.handle);
+    if (tool) {
+        permanentRedirect(tool.path);
+    }
     return <ShopProductPage product={product} />;
 }
