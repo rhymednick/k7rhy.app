@@ -70,7 +70,7 @@ export default async function PickupResistanceLeadPage() {
                     ) : (
                         <p className="text-sm font-medium">{tool.prelaunchStatus}</p>
                     )}
-                    {product?.available && <ShopBuyButton handle={product.handle} url={product.url} categoryHref="/shop/tools-test-equipment" label="Order on Shopify" />}
+                    {product?.available && <ShopBuyButton handle={product.handle} url={product.url} categoryHref="/shop/tools-test-equipment" />}
                     {product && !product.available && (
                         <Button asChild variant="outline">
                             <Link href={product.url}>View on Shopify</Link>
