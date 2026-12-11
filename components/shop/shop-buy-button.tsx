@@ -12,7 +12,7 @@ const CHECK_TIMEOUT_MS = 4000;
  * Buy button that first asks the server whether the item already sold on
  * Reverb. If the check is slow or fails, the button turns on anyway.
  */
-export function ShopBuyButton({ handle, url, categoryHref, label = 'Buy on my Shopify store' }: { handle: string; url: string; categoryHref: string; label?: string }) {
+export function ShopBuyButton({ handle, url, categoryHref }: { handle: string; url: string; categoryHref: string }) {
     const [status, setStatus] = useState<Status>('checking');
 
     useEffect(() => {
@@ -51,7 +51,7 @@ export function ShopBuyButton({ handle, url, categoryHref, label = 'Buy on my Sh
                 </button>
             ) : (
                 <a href={url} className={`${buttonClass} bg-sky-600 hover:bg-sky-700`}>
-                    {label}
+                    Order on Shopify
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
             )}
