@@ -4,16 +4,10 @@ import { useState } from 'react';
 import styles from './loom.module.css';
 
 const responses = [
-    { name: 'Stock', description: 'Uses the original 5E3 gain setting in the shared stage, with feedback off. The lead voicing and channel switch still apply.' },
-    { name: 'Clean', description: 'Switches out the shared stage’s cathode bypass capacitor to lower its gain. This drives the later stages less hard at the same volume settings. Feedback stays off.' },
-    { name: 'Edge', description: 'Keeps the lower-gain setting and adds the first step of negative feedback. It is the mildest change from Clean.' },
-    { name: 'Tight', description: 'Adds a step of feedback over Edge. The intended result is less breakup at the same knob settings.' },
-    { name: 'Firm', description: 'Adds more feedback than Tight, for a more controlled response as the amp is driven.' },
-    { name: 'Max', description: 'Applies the most negative feedback. Start here if you want the greatest reduction in gain from the Response switch.' },
+    { name: 'Stock', description: 'Keeps the shared stage at its original 5E3 gain, with feedback off. Try it for earlier breakup and a looser feel.' },
+    { name: 'Clean', description: 'Lowers gain in the shared preamp stage. At the same knob settings, less signal reaches the later stages, so they take more input to break up.' },
+    { name: 'Tight', description: 'Adds negative feedback to the Clean setting for a firmer feel and more controlled low end.' },
 ];
-
-const firstDetent = -75;
-const detentSpacing = 30;
 
 export function ControlPlate() {
     const [selected, setSelected] = useState(0);
@@ -28,31 +22,17 @@ export function ControlPlate() {
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Focus lets keyboard users scroll the full plate. */}
             <div className={styles.plateViewport} role="region" aria-label="Loom control plate" aria-describedby="loom-plate-help" tabIndex={0}>
                 <div className={styles.plate}>
-                    <div className={styles.responseDial} role="group" aria-label="Response settings">
-                        <div className={styles.responseKnob} aria-hidden="true" style={{ transform: `rotate(${firstDetent + selected * detentSpacing}deg)` }}>
+                    <div className={styles.responseSwitch} role="group" aria-label="Response settings">
+                        <span className={`${styles.toggle} ${styles.responseLever}`} data-position={response.name} aria-hidden="true">
                             <span />
+                        </span>
+                        <div className={styles.responseOptions}>
+                            {responses.map(({ name }, index) => (
+                                <button key={name} type="button" className={styles.responseOption} aria-pressed={selected === index} onClick={() => setSelected(index)}>
+                                    {name}
+                                </button>
+                            ))}
                         </div>
-                        {responses.map(({ name }, index) => {
-                            const angle = firstDetent + index * detentSpacing;
-                            const radians = (angle * Math.PI) / 180;
-                            return (
-                                <div key={name}>
-                                    <span aria-hidden="true" className={styles.detentMark} style={{ transform: `translateX(-50%) rotate(${angle}deg)` }} />
-                                    <button
-                                        type="button"
-                                        className={styles.detentLabel}
-                                        aria-pressed={selected === index}
-                                        onClick={() => setSelected(index)}
-                                        style={{
-                                            left: 119 + 91 * Math.sin(radians),
-                                            top: 120 - 91 * Math.cos(radians),
-                                        }}
-                                    >
-                                        {name}
-                                    </button>
-                                </div>
-                            );
-                        })}
                         <span className={styles.responseName}>Response</span>
                     </div>
                     <div className={styles.control} aria-label="Fuse">

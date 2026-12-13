@@ -6,7 +6,7 @@ import styles from './loom.module.css';
 
 export const metadata: Metadata = {
     title: 'Loom tube amplifier head | K7RHY Resonance Lab',
-    description: 'The K7RHY Loom tube amplifier head adapts the 5E3 Deluxe with a six-position Response switch, lead voicing, and switchable cascade.',
+    description: 'The K7RHY Loom tube amplifier head adapts the 5E3 Deluxe with a Stock / Clean / Tight Response switch, lead voicing, and Parallel / Cascade switching.',
 };
 
 export default function LoomPage() {
@@ -36,9 +36,9 @@ export default function LoomPage() {
                         </thead>
                         <tbody>
                             <tr>
-                                <th scope="row">Six-position Response switch</th>
+                                <th scope="row">Three-position Response switch</th>
                                 <td>The shared preamp stage has a fixed gain circuit. The 5E3 uses no negative feedback from the speaker output.</td>
-                                <td>Fits in the chassis’s standby switch position. Stock retains the shared stage’s original gain. Clean lowers that gain and sends a smaller signal to the later stages. Edge, Tight, Firm, and Max add progressively more negative feedback to the Clean setting.</td>
+                                <td>The toggle takes the place of the standby switch. Stock keeps the shared stage at its original gain, Clean lowers it, and Tight adds negative feedback for a firmer response.</td>
                             </tr>
                             <tr>
                                 <th scope="row">Lead voicing for Normal</th>
@@ -46,7 +46,7 @@ export default function LoomPage() {
                                 <td>The Normal channel is revoiced to pass less bass into the later stages, where excess low end can make overdrive sound loose.</td>
                             </tr>
                             <tr>
-                                <th scope="row">Switchable cascade</th>
+                                <th scope="row">Parallel / Cascade switch</th>
                                 <td>One first gain stage per channel, arranged in parallel.</td>
                                 <td>The Parallel / Cascade toggle replaces Normal 2, the lower-sensitivity Normal input. In Cascade, the signal from Normal 1 passes through both input gain stages in series for more preamp overdrive.</td>
                             </tr>
@@ -57,20 +57,26 @@ export default function LoomPage() {
 
             <section className={styles.section} aria-labelledby="controls">
                 <h2 id="controls">Controls and inputs</h2>
-                <p>Compared with Stock, Clean reduces gain in the shared preamp stage. At the same volume settings, less signal reaches the later stages, so they take more input to break up. Both positions keep negative feedback off. The other four settings send a small part of the signal from the speaker output back to the shared stage to reduce gain and distortion further.</p>
+                <figure className={styles.prototype}>
+                    <a href="/images/loom/prototype-control-panel.webp" aria-label="Open full-size photo of the Loom prototype controls">
+                        <Image src="/images/loom/prototype-control-panel.webp" alt="Loom prototype control panel with the Stock, Clean, and Tight toggle at left and the Parallel and Cascade toggle at right" width={2048} height={1536} sizes="(max-width: 1064px) calc(100vw - 40px), 1024px" />
+                    </a>
+                    <figcaption className={styles.caption}>Loom prototype control panel</figcaption>
+                </figure>
                 <ControlPlate />
                 <p>
-                    <strong>Parallel.</strong> Normal and Bright use separate input stages that feed a shared preamp stage. The volume controls interact, so turning the unused channel’s volume knob can still change the sound.
+                    <strong>Parallel.</strong> Plug into Normal 1 or Bright 1 for the full-sensitivity input, or Bright 2 for a lower-sensitivity Bright input. Normal and Bright use separate input stages. Use the volume for the input you chose. The other volume control can still affect the sound.
                 </p>
                 <p>
-                    <strong>Cascade.</strong> Plug into Normal 1. Use <strong>Normal / gain</strong> to set how hard the first stage drives the second. Use <strong>Bright volume</strong> to set the level feeding the rest of the amp.
+                    <strong>Cascade.</strong> Plug into Normal 1 and leave both Bright jacks empty. Use <strong>Normal / Gain</strong> to set how hard the first stage drives the second, then use <strong>Bright Volume</strong> to set how much signal reaches the rest of the amp.
                 </p>
+                <p>Tone is shared in both modes. The production build uses a 12AX7 in each of its two preamp positions.</p>
             </section>
 
             <section className={styles.section} aria-labelledby="cabinet">
                 <h2 id="cabinet">Cabinet and speaker</h2>
                 <div className={styles.cabinet}>
-                    <p>The original Deluxe was a combo with a built-in speaker. Loom is an amplifier head that connects to a separate speaker cabinet of matching impedance.</p>
+                    <p>The original Deluxe was a combo with a built-in speaker. Loom is an amplifier head with an 8-ohm speaker output for a separate 8-ohm cabinet.</p>
                     <figure className={styles.head}>
                         <Image src="/images/loom/head-concept.webp" alt="Concept illustration of a standalone Loom amplifier head" width={1280} height={853} sizes="(max-width: 767px) 100vw, 480px" />
                         <figcaption>Amplifier head concept</figcaption>
@@ -87,7 +93,7 @@ export default function LoomPage() {
             <section className={styles.section} aria-labelledby="availability">
                 <h2 id="availability">Availability</h2>
                 <p>
-                    The first Loom build is in preparation. <Link href="/contact">Contact me about Loom</Link> for inquiries about the head or optional attenuator.
+                    <Link href="/contact">Contact me about Loom</Link> for inquiries about the head or optional attenuator.
                 </p>
             </section>
         </main>
