@@ -102,6 +102,24 @@
     outline-offset: 3px;
 }
 
+.prototype {
+    margin-block: 1rem 1.5rem;
+}
+
+.prototype a {
+    display: block;
+    border-radius: 0.4rem;
+}
+
+.prototype img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 2;
+    border-radius: inherit;
+    object-fit: cover;
+    object-position: center 64%;
+}
+
 .controlFigure {
     margin-block: 1rem 1.75rem;
 }
@@ -142,13 +160,51 @@
     letter-spacing: 0.045em;
 }
 
-.responseDial {
-    position: relative;
-    width: 238px;
-    height: 198px;
+.responseSwitch {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    column-gap: 1rem;
+    row-gap: 0.65rem;
 }
 
-.responseKnob,
+.responseOptions {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.responseOption {
+    min-width: 64px;
+    min-height: 36px;
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.2rem;
+    color: #292018;
+    font-size: 13px;
+    line-height: 1;
+    text-align: left;
+    cursor: pointer;
+}
+
+.responseOption:hover {
+    background: #fff4dc;
+}
+
+.responseOption[aria-pressed='true'] {
+    background: #39251a;
+    color: #fff3d9;
+}
+
+.responseOption:focus-visible {
+    outline: 2px solid #533827;
+    outline-offset: 2px;
+}
+
+.responseName {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
 .knob {
     position: relative;
     display: block;
@@ -163,16 +219,6 @@
         1px 4px 6px #20150c73;
 }
 
-.responseKnob {
-    position: absolute;
-    top: 80px;
-    left: 79px;
-    width: 80px;
-    height: 80px;
-    transition: transform 180ms ease-out;
-}
-
-.responseKnob span,
 .knob::before {
     position: absolute;
     top: 5px;
@@ -183,55 +229,6 @@
     border-radius: 1px;
     background: #f9edd4;
     content: '';
-}
-
-.responseKnob span {
-    height: 24px;
-}
-
-.detentMark {
-    position: absolute;
-    top: 57px;
-    left: 119px;
-    width: 2px;
-    height: 10px;
-    background: #4b3424;
-    transform-origin: 50% 63px;
-}
-
-.detentLabel {
-    position: absolute;
-    min-width: 44px;
-    min-height: 27px;
-    padding: 0.15rem 0.25rem;
-    transform: translate(-50%, -50%);
-    border-radius: 0.2rem;
-    color: #292018;
-    font-size: 12px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.detentLabel:hover {
-    background: #fff4dc;
-}
-
-.detentLabel[aria-pressed='true'] {
-    background: #39251a;
-    color: #fff3d9;
-}
-
-.detentLabel:focus-visible {
-    outline: 2px solid #533827;
-    outline-offset: 2px;
-}
-
-.responseName {
-    position: absolute;
-    top: 167px;
-    left: 0;
-    right: 0;
-    text-align: center;
 }
 
 .control,
@@ -325,6 +322,18 @@
     content: '';
 }
 
+.responseLever[data-position='Stock']::after {
+    transform: rotate(28deg);
+}
+
+.responseLever[data-position='Clean']::after {
+    transform: scaleY(0.45);
+}
+
+.responseLever[data-position='Tight']::after {
+    transform: rotate(152deg);
+}
+
 .inputs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -378,11 +387,5 @@
 
     .responseReadout {
         min-height: 7.5rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .responseKnob {
-        transition: none;
     }
 }

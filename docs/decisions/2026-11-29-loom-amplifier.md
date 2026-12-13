@@ -2,7 +2,7 @@
 
 Date: 2026-11-29
 
-Status: approved model and presentation direction, implemented in the local preview
+Status: approved model and production control specification
 
 K7RHY Loom is the name for a planned 5E3-inspired amplifier head. Its player-facing presentation starts with the tweed Deluxe's musical character, then explains Loom's Response control, lead voicing, and switchable cascade. It identifies the head format and the controls and input changed from the original. A separate optional 8-ohm speaker attenuator is planned. The owner chose this direction to make the amplifier understandable to prospective players and invite inquiries before it is offered for sale.
 
@@ -13,3 +13,7 @@ The owner specified exposed natural wood for the concept illustration. This supe
 The owner chose a technical overview in the site's documentation voice for readers comparing Loom with the 5E3. This supersedes the advertising-style presentation. The overview uses sentence case and a comparison table for the three circuit upgrades. The cabinet and optional attenuator have separate sections. Control plate artwork remains illustrative.
 
 K7RHY is a one-person business. The Loom page invites readers to contact the owner directly in the first person.
+
+## Production controls · 2026-12-12
+
+The owner approved a Parallel / Cascade toggle, a three-position Stock / Clean / Tight Response toggle, and 12AX7 tubes in both preamp positions for production. This supersedes the six-position Response rotary in the original presentation and gives the production amp three distinct response choices. The website presents the approved controls and the owner-approved public photograph of the prototype control panel. Availability remains open, and Shopify owns listings and orders.
