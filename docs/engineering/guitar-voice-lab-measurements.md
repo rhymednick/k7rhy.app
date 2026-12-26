@@ -1,7 +1,7 @@
 # Guitar Voice Lab pickup measurements
 
 **Date:** 2026-12-26  
-**Status:** Proposed bench procedure. The model still uses illustrative electrical values. The owner identified an FNIRSI LC102E LCR meter for bench measurements.
+**Status:** Proposed bench procedure. The model still uses illustrative electrical values. The owner identified an FNIRSI LC102E LCR meter, a NanoVNA-H with a listed 10 kHz lower limit, and a TinySA Ultra with a listed 100 kHz lower limit. Use the LC102E and a multimeter for the first readings. The listed RF instruments miss most of the pickup band.
 
 ## Start with three Relay Lipstick pickups
 
@@ -19,12 +19,13 @@ Use one row per pickup or isolated coil and frequency. A photo of the meter disp
 | ----------------------- | ------------------ | ---: | -----------------: | ---- | ----: | ----------- | ---------------------------- |
 |                         |                    |      |                    |      |       |             |                              |
 
-## Coverage after Lipstick
+## Configuration coverage and follow-up measurements
 
 - [Relay Arc](relay-arc-reference.md) needs the Liverpool, Dream 180 and Vintage ’59 variants. Its switch controls which pickups split and whether the Liverpool has a series capacitor, so the checked contact map and per-coil measurements matter.
 - [Relay Torch](relay-torch-reference.md) needs VEH, Mean 90 and Professional Series Alnico II. Model the switchable Edge Contour and confirm the actual lead variants.
 - [Relay Velvet](relay-velvet-reference.md) needs Professional Series Alnico II bridge and neck variants plus Retrotron Nashville. Keep the reserved focus contour separate from the base harness.
 - [Relay Reef](relay-reef-reference.md) and [Reef Plus](relay-reef-plus-reference.md) can reuse validated Vintage ’59 and Pro-Tube models when the variants match. Their independent branch-volume circuits need their own simulations and checks. Keep their `lab` status visible.
-- Relay Current and Hammer and each Coupeville submodel need an identified wiring revision, actual pickup variants and a confirmed switch-state map before the simulator lists them as stock models. Related Relay and Coupeville names can have different harnesses.
+- Coupeville Reef is modeled from the rewired prototype reference, with measured DCR and 1 kHz inductance for its unnamed bridge pickup. The lipstick identities and other equivalent parameters are still estimated.
+- Relay Current and Hammer and the remaining Coupeville submodels need an identified wiring revision, actual pickup variants and a confirmed switch-state map before the simulator lists them as stock models. Related Relay and Coupeville names can have different harnesses.
 
 Model records should distinguish nominal values from measurements, identify the exact pickup variant and terminal access, and link the authoritative wiring revision. Validate each selector and switch state against its netlist and compare loaded responses as complete harness measurements become available.

@@ -39,7 +39,7 @@ describe('Relay Lipstick Rev 1.0', () => {
         expect(trackFraction(5, 'linear')).toBe(0.5);
         const hardware = { ...factoryRequest.hardware, pickups: { ...factoryRequest.hardware.pickups, middle: null } };
         const player = { ...factoryRequest.player, middleAdd: true };
-        expect(operatingState(hardware, player, 'coherent')).toEqual({ active: ['bridge', 'neck'], bridgeSplit: true, silence: null });
+        expect(operatingState(hardware, player, 'coherent')).toEqual({ active: ['bridge', 'neck'], bridgeSplit: true, splitSlots: ['bridge'], silence: null });
         expect(compileComparison({ ...factoryRequest, hardware, player }).netlist).not.toContain('Vmod_middle');
     });
 
@@ -127,7 +127,7 @@ describe.runIf(process.env.VOICE_LAB_INTEGRATION === '1')('real ngspice AC integ
             hardware: { ...factoryRequest.hardware, pickups: { bridge: 'gfs-bridge-pickup', middle: null, neck: null } },
             player: { ...factoryRequest.player, selector: 'bridge', middleAdd: true },
         });
-        expect(retainedSplit.modified).toMatchObject({ active: ['bridge'], bridgeSplit: true, silence: null });
+        expect(retainedSplit.modified).toMatchObject({ active: ['bridge'], bridgeSplit: true, splitSlots: ['bridge'], silence: null });
     });
 
     it('keeps unexcited connected pickups as electrical loads', async () => {

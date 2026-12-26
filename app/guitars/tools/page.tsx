@@ -33,7 +33,7 @@ export default async function GuitarToolsPage() {
                             Guitar Voice Lab
                         </Link>
                     </h2>
-                    <p className="mt-1 text-sm text-muted-foreground">Simulate pickup and component changes against the Relay Lipstick reference circuit.</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Simulate pickup and component changes against documented Relay and Coupeville circuits.</p>
                 </section>
             )}
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

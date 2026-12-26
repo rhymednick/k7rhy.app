@@ -9,6 +9,9 @@ import { DocPage, MyBreadcrumbs } from '@/components/doc/doc-page';
 import { coupevilleModels, getCoupevilleModel } from '@/config/coupeville-models';
 import { loadCoupevilleModelPage, type CoupevillePageFrontmatter } from '@/lib/coupeville';
 
+import { circuitIds, voiceLabPath } from '@/lib/voice-lab/model';
+import { voiceLabEnabled } from '@/lib/voice-lab/preview';
+
 type Props = { params: Promise<{ slug: string }> };
 
 // Only registry models are routable.
@@ -45,15 +48,19 @@ export default async function CoupevilleModelPage({ params }: Props) {
         notFound();
     }
 
-    const breadcrumbs = [
-        { label: 'Guitars', href: '/guitars' },
-        { label: 'Coupeville', href: '/guitars/coupeville' },
-        { label: model!.name },
-    ];
+    const breadcrumbs = [{ label: 'Guitars', href: '/guitars' }, { label: 'Coupeville', href: '/guitars/coupeville' }, { label: model!.name }];
+    const voiceLabCircuit = circuitIds.find((id) => id === `coupeville-${slug}`);
     return (
         <DocPage title={frontmatter!.title} breadcrumbs={<MyBreadcrumbs items={breadcrumbs} />}>
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{model!.tagline}</p>
             <p className="mt-1 text-sm text-muted-foreground/70">{model!.genres}</p>
+            {voiceLabCircuit && voiceLabEnabled() && (
+                <p className="mt-4 text-sm">
+                    <Link className="font-medium underline underline-offset-4" href={`${voiceLabPath}?circuit=${voiceLabCircuit}`}>
+                        Simulate {model.name} in Guitar Voice Lab
+                    </Link>
+                </p>
+            )}
             <div className="mt-6">
                 <MDXRemote source={content!} components={components} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
             </div>

@@ -7,7 +7,7 @@ import { slots, type LabRequest, type LabResult } from './model';
 import { getNgspiceVersion, simulate, SolverError, type Simulator } from './ngspice';
 
 // Advance when the compiler or response calculation changes without a model revision.
-const cacheRevision = 1;
+const cacheRevision = 2;
 const memoryLimit = 64;
 const diskSlots = 1024;
 const entryByteLimit = 64 * 1024;
@@ -16,7 +16,7 @@ const lookupLimit = 16;
 
 const finiteNumber = z.number().finite();
 const complex = z.object({ real: finiteNumber, imaginary: finiteNumber, db: finiteNumber.nullable(), phase: finiteNumber.nullable() });
-const trace = z.object({ active: z.array(z.enum(slots)).max(slots.length), bridgeSplit: z.boolean(), silence: z.string().nullable(), peakHz: finiteNumber.nullable() });
+const trace = z.object({ active: z.array(z.enum(slots)).max(slots.length), bridgeSplit: z.boolean(), splitSlots: z.array(z.enum(slots)).max(slots.length).optional(), silence: z.string().nullable(), peakHz: finiteNumber.nullable() });
 const diskEntry = z.object({
     key: z.string(),
     result: z.object({

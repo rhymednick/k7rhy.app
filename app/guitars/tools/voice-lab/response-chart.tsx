@@ -91,7 +91,7 @@ function draw(canvas: HTMLCanvasElement, samples: Sample[], cursor: number) {
     }
 }
 
-export function ResponseChart({ result, pending, error }: { result: LabResult | null; pending: boolean; error: string | null }) {
+export function ResponseChart({ result, pending, error, referenceLabel }: { referenceLabel: string; result: LabResult | null; pending: boolean; error: string | null }) {
     const canvas = useRef<HTMLCanvasElement>(null);
     const [cursor, setCursor] = useState(102);
     const samples = result?.samples;
@@ -121,7 +121,7 @@ export function ResponseChart({ result, pending, error }: { result: LabResult | 
                     {[...traces].reverse().map(({ key, label, color }) => (
                         <span key={key} className="flex items-center gap-2">
                             <span className={`w-5 border-t-2 ${key === 'reference' ? 'border-dashed' : ''}`} style={{ borderColor: color }} />
-                            {label}
+                            {key === 'reference' ? referenceLabel : label}
                         </span>
                     ))}
                 </div>
@@ -155,7 +155,7 @@ export function ResponseChart({ result, pending, error }: { result: LabResult | 
                 <div className="grid grid-cols-2 gap-3">
                     {(['reference', 'modified'] as const).map((key) => (
                         <div key={key} className="rounded-lg border border-[#33464a] bg-[#1b2b2f] p-3">
-                            <div className="text-xs text-[#b7c9c9]">{key === 'reference' ? 'Stock' : 'Modified'}</div>
+                            <div className="text-xs text-[#b7c9c9]">{key === 'reference' ? referenceLabel : 'Modified'}</div>
                             <div className="mt-1 font-mono text-base">{selected ? formatDb(selected[key].db) : '—'}</div>
                             {result && <div className="mt-1 text-xs text-[#b7c9c9]">{result[key].silence ?? (result[key].peakHz ? `Peak at ${formatHz(result[key].peakHz)}` : 'No single interior peak')}</div>}
                         </div>
@@ -165,7 +165,7 @@ export function ResponseChart({ result, pending, error }: { result: LabResult | 
                     <span>Illustrative pickup models</span>
                     {delta !== null && (
                         <span>
-                            Modified − stock:{' '}
+                            Modified − {referenceLabel.toLowerCase()}:{' '}
                             <span className="font-mono">
                                 {delta >= 0 ? '+' : '−'}
                                 {Math.abs(delta).toFixed(1)} dB
