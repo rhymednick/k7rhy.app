@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { sweep } from './compiler';
 import { slots, type LabRequest, type LabResult } from './model';
 import { getNgspiceVersion, simulate, SolverError, type Simulator } from './ngspice';
+import { getWasmVersion, simulateWasm } from './wasm';
 
 // Advance when the compiler or response calculation changes without a model revision.
 const cacheRevision = 2;
@@ -110,4 +111,11 @@ export function createSimulationCache(directory: string, solver: Simulator, getV
     };
 }
 
-export const cachedSimulation = createSimulationCache(process.env.VOICE_LAB_CACHE_DIR ?? join(process.cwd(), '.next', 'cache', 'voice-lab'), simulate, getNgspiceVersion);
+// WebAssembly is the default solver. VOICE_LAB_SOLVER=native uses the ngspice executable instead.
+const native = () => process.env.VOICE_LAB_SOLVER === 'native';
+
+export const cachedSimulation = createSimulationCache(
+    process.env.VOICE_LAB_CACHE_DIR ?? join(process.cwd(), '.next', 'cache', 'voice-lab'),
+    (request) => (native() ? simulate(request) : simulateWasm(request)),
+    () => (native() ? getNgspiceVersion() : getWasmVersion())
+);

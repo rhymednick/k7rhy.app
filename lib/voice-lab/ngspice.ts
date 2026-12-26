@@ -56,13 +56,12 @@ function response(real: number, imaginary: number): ComplexResponse {
     return { real, imaginary, db: 20 * Math.log10(magnitude), phase: (180 * Math.atan2(imaginary, real)) / Math.PI };
 }
 
-export function parseResponse(data: string): Sample[] {
-    const [header, ...rows] = data.trim().split(/\r?\n/);
-    if (!/^frequency\s+v\(ref_report\)\s+v\(ref_report\)\s+v\(mod_report\)\s+v\(mod_report\)$/i.test(header.trim()) || rows.length !== sweep.count) {
-        throw new SolverError('ngspice returned an incomplete frequency sweep.');
-    }
-    return rows.map((row, index) => {
-        const values = row.trim().split(/\s+/).map(Number);
+export type ResponseRow = readonly [hz: number, refRe: number, refIm: number, modRe: number, modIm: number];
+
+// Checks a solved sweep against the fixed comparison grid, whichever solver produced it.
+export function samplesFromRows(rows: readonly ResponseRow[]): Sample[] {
+    if (rows.length !== sweep.count) throw new SolverError('ngspice returned an incomplete frequency sweep.');
+    return rows.map((values, index) => {
         const [hz, refRe, refIm, modRe, modIm] = values;
         const expected = sweep.start * 10 ** (index / sweep.pointsPerDecade);
         if (values.length !== 5 || !values.every(Number.isFinite) || Math.abs(hz / expected - 1) > 1e-7) {
@@ -70,6 +69,14 @@ export function parseResponse(data: string): Sample[] {
         }
         return { hz, reference: response(refRe, refIm), modified: response(modRe, modIm) };
     });
+}
+
+export function parseResponse(data: string): Sample[] {
+    const [header, ...rows] = data.trim().split(/\r?\n/);
+    if (!/^frequency\s+v\(ref_report\)\s+v\(ref_report\)\s+v\(mod_report\)\s+v\(mod_report\)$/i.test(header.trim()) || rows.length !== sweep.count) {
+        throw new SolverError('ngspice returned an incomplete frequency sweep.');
+    }
+    return samplesFromRows(rows.map((row) => row.trim().split(/\s+/).map(Number) as unknown as ResponseRow));
 }
 
 function peakFrequency(samples: Sample[], key: 'reference' | 'modified') {
@@ -81,6 +88,15 @@ function peakFrequency(samples: Sample[], key: 'reference' | 'modified') {
 }
 
 export type Simulator = (request: LabRequest) => Promise<LabResult>;
+
+export function labResult(compiled: ReturnType<typeof compileComparison>, engine: string, samples: Sample[]): LabResult {
+    return {
+        engine,
+        samples,
+        reference: { ...compiled.reference, peakHz: compiled.reference.silence ? null : peakFrequency(samples, 'reference') },
+        modified: { ...compiled.modified, peakHz: compiled.modified.silence ? null : peakFrequency(samples, 'modified') },
+    };
+}
 
 // Fixed arguments, an isolated directory, no inherited application secrets and no shell.
 export const simulate: Simulator = async (request) => {
@@ -95,13 +111,7 @@ export const simulate: Simulator = async (request) => {
         }
         const responseFile = join(cwd, 'response.dat');
         if ((await stat(responseFile)).size > 64 * 1024) throw new SolverError('ngspice returned too much data.');
-        const samples = parseResponse(await readFile(responseFile, 'utf8'));
-        return {
-            engine,
-            samples,
-            reference: { ...compiled.reference, peakHz: compiled.reference.silence ? null : peakFrequency(samples, 'reference') },
-            modified: { ...compiled.modified, peakHz: compiled.modified.silence ? null : peakFrequency(samples, 'modified') },
-        };
+        return labResult(compiled, engine, parseResponse(await readFile(responseFile, 'utf8')));
     } catch (error) {
         if (error instanceof SolverError) throw error;
         if (typeof error === 'object' && error !== null) {

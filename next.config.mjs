@@ -45,6 +45,13 @@ export const nextConfig = {
     // Configure `pageExtensions` to include MDX files
     pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx', 'md'],
 
+    // Load the WebAssembly ngspice package from node_modules at runtime rather than bundling its 20 MB module.
+    serverExternalPackages: ['eecircuit-engine'],
+    // The Voice Lab solver starts this worker by path, so file tracing cannot follow it to the engine.
+    outputFileTracingIncludes: {
+        '/api/voice-lab': ['./lib/voice-lab/wasm-worker.mjs', './node_modules/eecircuit-engine/package.json', './node_modules/eecircuit-engine/dist/eecircuit-engine.mjs'],
+    },
+
     // Configure the image remote patterns (Next.js 15+ requires remotePatterns instead of domains)
     images: {
         remotePatterns: [

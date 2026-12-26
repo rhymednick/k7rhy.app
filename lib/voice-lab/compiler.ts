@@ -155,6 +155,11 @@ function compileVoice(prefix: 'ref' | 'mod', hardware: Hardware, player: Player,
 export function compileComparison(request: LabRequest) {
     const reference = compileVoice('ref', circuitRegistry[request.model].factory, { ...request.player, bleedMode: null }, request.load, request.model);
     const modified = compileVoice('mod', request.hardware, request.player, request.load, request.model);
-    const netlist = ['Guitar Voice Lab AC comparison', ...reference.lines, ...modified.lines, '.control', 'set wr_singlescale', 'set wr_vecnames', 'set numdgt=15', 'version', `ac dec ${sweep.pointsPerDecade} ${sweep.start} ${sweep.stop}`, 'wrdata response.dat v(ref_report) v(mod_report)', 'quit', '.endc', '.end', ''].join('\n');
-    return { netlist, reference: reference.state, modified: modified.state };
+    const circuit = ['Guitar Voice Lab AC comparison', ...reference.lines, ...modified.lines];
+    const analysis = `ac dec ${sweep.pointsPerDecade} ${sweep.start} ${sweep.stop}`;
+    // The native executable writes a text table from its own control block.
+    const netlist = [...circuit, '.control', 'set wr_singlescale', 'set wr_vecnames', 'set numdgt=15', 'version', analysis, 'wrdata response.dat v(ref_report) v(mod_report)', 'quit', '.endc', '.end', ''].join('\n');
+    // The WebAssembly engine runs the deck's own analysis and returns the binary vectors.
+    const deck = [...circuit, `.${analysis}`, '.end', ''].join('\n');
+    return { netlist, deck, reference: reference.state, modified: modified.state };
 }

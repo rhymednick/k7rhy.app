@@ -41,7 +41,7 @@ Verification under Node 20 with the real-solver tests enabled passed all 557 tes
 
 ## Hosting feasibility
 
-Local Next.js and native ngspice form the verified path. The [Node adapter](../../lib/voice-lab/ngspice.ts) uses fixed batch arguments, an isolated working directory, a 2.5-second process timeout and bounded output. The API limits JSON to 4 KiB, accepts one fixed 181-point comparison and runs at most two solver jobs per process. Development enables the feature automatically. To review a production-mode instance privately, set `VOICE_LAB_PREVIEW=1` at build time and runtime on a host that has ngspice. The flag enables access for visitors who can reach the host. Use an access-controlled preview host for owner review.
+Local Next.js and native ngspice form the verified path. The [Node adapter](../../lib/voice-lab/ngspice.ts) uses fixed batch arguments, an isolated working directory, a 2.5-second process timeout and bounded output. The API limits JSON to 4 KiB, accepts one fixed 181-point comparison and runs at most two solver jobs per process. Development enables the feature automatically. To review a production-mode instance privately, set `VOICE_LAB_PREVIEW=1` at build time and runtime. Since the WebAssembly solver change below, the host no longer needs an ngspice executable. The flag enables access for visitors who can reach the host. Use an access-controlled preview host for owner review.
 
 ### Comparison cache
 
@@ -63,7 +63,7 @@ This preview requires no new paid hosting. Netlify remains the existing site hos
 
 The existing Netlify configuration installs no ngspice executable. The locally tested Debian ngspice 44.2 binary requires glibc 2.38 and desktop libraries. In the Node 20 AWS Lambda base image with glibc 2.34 it failed to start because `libXaw.so.7` was unavailable. That binary cannot be used as the current deploy artifact.
 
-A local ngspice 46 WebAssembly probe matched the native ngspice 44.2 complex outputs exactly in six Lipstick setups across all 181 points per trace. Cases covered stock, zero volume, a silent unpopulated selection, and the three Enhanced modes. This exercised a candidate package in Node with an Emscripten virtual filesystem. Browser worker integration, dependency and redistribution review, and device testing are outstanding. The current app and deployment flag still use the native solver.
+A local ngspice 46 WebAssembly probe matched the native ngspice 44.2 complex outputs exactly in six Lipstick setups across all 181 points per trace. Cases covered stock, zero volume, a silent unpopulated selection, and the three Enhanced modes. This exercised a candidate package in Node with an Emscripten virtual filesystem. Browser worker integration, dependency and redistribution review, and device testing are outstanding. The app now uses a WebAssembly solver by default. See the next section.
 
 Before enabling the public route, exercise a deployed solver on the real Netlify preview, confirm cache and solve limits on the selected runtime, and run a public smoke test after the owner merges. See the [pickup measurement worksheet](guitar-voice-lab-measurements.md) for bench data and the order of submodel coverage.
 
@@ -72,3 +72,17 @@ Before enabling the public route, exercise a deployed solver on the real Netlify
 Added six documented comparisons with model-specific selectors, switches, pickup compatibility, and master or branch controls. Existing Relay Lipstick setup files remain valid. The announced minimum frequencies of the available NanoVNA-H (10 kHz) and TinySA Ultra (100 kHz) do not cover most of the pickup band. Use the LC102E for spot inductance readings and the multimeter for isolated DC resistance. No new bench measurements were required to add the documented wiring.
 
 The Netlify solver remains a release gate. An isolated Chromium worker ran the WebAssembly RC fixture twice with identical results, and the earlier Node probe matched the native Lipstick fixture sweeps. A browser release still needs a reproducible ngspice build with suitable notices and source availability, integration with the circuit compiler and result cache, and parity and browser testing for the expanded registry. A native Netlify Function instead needs a headless executable built for the site's runtime, bundled and exercised in a deploy preview, with usage limits and shared cache behavior verified.
+
+## Server-side WebAssembly solver (2026-12-26)
+
+**Status:** Implemented on the preview branch at the owner's request. Verified locally. Not yet exercised on a Netlify deploy with the flag on.
+
+The API now solves with ngspice compiled to WebAssembly by default, through the MIT-licensed [`eecircuit-engine`](https://github.com/eelab-dev/EEcircuit-engine) package (1.9.0, pinned). It reports `ngspice-45.2-wasm`. The engine runs on the server only, so visitors download nothing extra. This keeps the existing API, request limits and cache. Set `VOICE_LAB_SOLVER=native` to use an ngspice executable instead, as before.
+
+- **Worker thread.** The [adapter](../../lib/voice-lab/wasm.ts) runs the engine in [its own thread](../../lib/voice-lab/wasm-worker.mjs). The engine defines a global `window` for its input hook. In the server's own thread, that global broke Next.js rendering after the first solve. The thread also lets the 2.5-second limit stop a run. A stopped or failed worker is replaced on the next request. One worker solves one deck at a time.
+- **Deck.** The [compiler](../../lib/voice-lab/compiler.ts) emits the same circuit with a `.ac` card in place of the native control block. The engine returns the binary vectors, so no text table is parsed. The native netlist is unchanged.
+- **Packaging.** The worker is started by path from the app's root directory, which the existing MDX loaders already rely on. `next.config.mjs` keeps the package out of the server bundle and adds the worker and engine files to the API route's file trace. `VOICE_LAB_WASM_WORKER` overrides the worker path.
+
+**Verification.** With the real-solver tests enabled, all 585 tests passed, including a new check that compares WebAssembly and native ngspice 42 for every selector and mode of all seven circuits. The worst relative difference was 5×10⁻¹⁶, which is rounding. A standalone production build, the output mode the Netlify plugin uses, ran under Node 20 with no ngspice executable installed. The first comparison took about 0.57 s, including engine start. Later comparisons took about 20 ms, and the cache reported hit, miss and shared correctly. Site pages kept rendering after solves.
+
+**Still open.** Confirm a comparison on a Netlify deploy preview with `VOICE_LAB_PREVIEW=1`, including cold-start time and memory in the function. The engine package adds about 20 MB to the API function. The API still has no per-visitor rate limit. Pickup values remain illustrative.
