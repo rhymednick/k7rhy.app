@@ -1,0 +1,66 @@
+# Guitar Voice Lab · Milestone A
+
+**Date:** 2026-12-26  
+**Status:** Implemented for development and owner preview. Public placement and hosting are proposed. This record supersedes no wiring decisions.
+
+## Reference inventory
+
+- The [Relay Lipstick Rev 1.0 reference](relay-lipstick-reference.md) is the authority for stock wiring: 3-way outer-pickup selector, DPDT middle add and simultaneous bridge partial split, full-series neck, A500k pots, 22 nF tone capacitor, 2.2 kΩ nominal split resistor and 150 kΩ + 1 nF series bleed.
+- The [switchable bleed netlist](treble-bleed-switch/netlist.md) and its [terminal model](treble-bleed-switch/netlist.mjs) provide the Enhanced contacts, endpoint merges and host wiring. The reported physical validation is the stock-value Lipstick retrofit. The model retains the host's taper in both schemes, as specified by the written reference. The linear helper in the terminal model expresses a track fraction for that model's checks.
+- The [Relay parts catalog](../../content/relay/components/items) supplies the component IDs and variant information. The historical [Coupeville bass-cut study](coupeville-voicing-experiments/candidate-1-focus-switch/bass-cut-model.md) documents illustrative impedance inputs that inform the pickup dataset. Its alternative wiring is outside the reference registry.
+- Existing Relay and Coupeville page registries describe different lines. Additional circuit models require separate authoritative transcriptions and verification. Arc, Torch, Velvet, Reef, Reef Plus and Coupeville voices are outside this milestone.
+
+The lab uses **Stock** for the original Relay Lipstick configuration, per owner feedback. The label applies to the chart, restore action, change summary and CSV columns.
+
+## Simulation and assumptions
+
+The [versioned request and pickup dataset](../../lib/voice-lab/model.ts) use SI units and a bounded set of component choices. The [compiler](../../lib/voice-lab/compiler.ts) emits a single AC comparison deck with separate stock and modified networks. Both use the same selector, knob settings, push-push state, excitation and load. The stock side always uses Standard wiring. Open branches retain the published switching behavior, including the bridge split when the middle slot is empty. The compiler merges zero-resistance pot contacts at endpoints. Grounded outputs have zero magnitude, with undefined phase and dB.
+
+Each excited pickup contributes a nominal 1 V in-phase AC source summed across its coils. Single-slot excitation disables the other sources while preserving their loading. Dual coils are approximated as equal, uncoupled series halves. Terminal capacitance, unmeasured DCR and inductance are illustrative. The audio-taper curve has 10% CCW-to-wiper resistance at knob 5, with linear interpolation on each side. The test environment defaults to a 470 pF cable and 1 MΩ amplifier input. Responses are absolute dB relative to 1 V over 20 Hz–20 kHz. A frequency is reported as a peak only when the sampled sweep contains one interior local maximum. The CSV includes magnitude and phase, leaving undefined readings blank.
+
+Source topology, ngspice verification and pickup calibration have separate confidence levels. Pending measurements include isolated coil DCR, frequency-dependent impedance and losses, winding asymmetry and coupling, actual pot curves, and loaded response at the jack. The resulting curves describe electrical loading under the declared excitation. The JSON setup export embeds schema, circuit and pickup dataset revisions and reproduces both traces from the registry.
+
+## Development and review
+
+Use the repository's Node 20 runtime and install the locked dependencies with `npm ci`. The tested solver is **ngspice 44.2** (Debian 13 package `44.2+ds-1`). Install that package through the system package manager or point to an unpacked executable. An absolute executable path can be supplied as `VOICE_LAB_NGSPICE`. With no override, the adapter resolves `ngspice` on the host's PATH.
+
+```sh
+ngspice --version
+npm run dev
+# Open /guitars/tools/voice-lab on the local dev server.
+VOICE_LAB_INTEGRATION=1 npx vitest run lib/voice-lab/voice-lab.test.ts
+node docs/engineering/treble-bleed-switch/check-netlist.mjs
+npm run build
+```
+
+The layout puts the A/B chart and player controls together, with hardware settings alongside on desktop and below on phones. The platform-neutral route `/guitars/tools/voice-lab` is listed under Tools & Test Equipment on the Guitars landing page, on the Guitar Tools index, and on the Relay Lipstick voice page when the preview is enabled. Above the chart, the lab links to the specific stock wiring and Reactive treble bleed Rev 1.0 circuit references and the Lipstick parts list. Enhanced build settings also link to the retrofit guide, and the bleed switch links to the Direct, Off, and Reactive explainer. Documentation opens in a separate tab so visitors can return to the current comparison. The existing Tools catalog remains the source of commerce cards. The preview is marked noindex and excluded from the sitemap.
+
+Verification under Node 20 with the real-solver tests enabled passed all 557 tests and the production build. The original Enhanced contact checker passed 96 checks. Chromium checks covered the development and production-mode previews, desktop and mobile dark mode, keyboard controls, omissions, substitutions, setup round-trip and stale responses. With the flag disabled, the production-mode page and API both returned HTTP 404.
+
+## Hosting feasibility
+
+Local Next.js and native ngspice form the verified path. The [Node adapter](../../lib/voice-lab/ngspice.ts) uses fixed batch arguments, an isolated working directory, a 2.5-second process timeout and bounded output. The API limits JSON to 4 KiB, accepts one fixed 181-point comparison and runs at most two solver jobs per process. Development enables the feature automatically. To review a production-mode instance privately, set `VOICE_LAB_PREVIEW=1` at build time and runtime on a host that has ngspice. The flag enables access for visitors who can reach the host. Use an access-controlled preview host for owner review.
+
+### Comparison cache
+
+The [simulation cache](../../lib/voice-lab/cache.ts) stores successful responses keyed by the complete validated configuration, ngspice version and cache revision. The key includes the circuit and pickup dataset revisions, exact knob and component values, load, and excitation. Advance the cache revision when a compiler or response calculation changes under the same model revisions. A process probes the installed solver version on first use.
+
+Identical requests share a single in-flight solve within each Node process. Memory holds 64 recently used results. The disk cache holds up to 1,024 response slots of at most 64 KiB each, with atomic writes and full key verification on reads. A rerun after a process restart can reuse the disk data if the directory persists. The default is `.next/cache/voice-lab`. Set `VOICE_LAB_CACHE_DIR` to a service-owned writable volume for persistence across deployments. Read-only or unavailable disk storage leaves memory caching available. Independent workers have separate memory and in-flight limits, and reuse disk entries only if their cache directory is shared.
+
+HTTP responses carry `Cache-Control: no-store`. Reuse happens in the application cache. The `X-Voice-Lab-Cache` header reports `hit`, `miss`, or `shared` for verification. Results populate on demand, including the default stock comparison. Audio processing is reserved for a future release.
+
+The cache build passed all 562 tests with native ngspice enabled. In the local production-mode API, six simultaneous identical cold requests produced one miss and five shared responses. A changed knob position produced a new result, and restarting the server with the same disk directory returned the original payload as a cache hit.
+
+### Runtime measurement and open decisions
+
+In the Cloud development instance, 19 warm sequential HTTP comparisons had a median latency of 35.4 ms and a maximum of 98.2 ms. This measurement includes the local HTTP loop and excludes chart rendering, the UI debounce and network transit.
+
+This preview requires no new paid hosting. Netlify remains the existing site host. Native executable packaging on Netlify and browser/WASM ngspice remain unverified. Test WASM parity, redistribution terms, download size, and Safari/iPad behavior before choosing it for launch. A small bounded native worker behind a same-origin route is the fallback if browser deployment proves unsuitable. Production cost remains open until there is a tested runtime, traffic assumption and rate-limit design. Owner review covers route placement and layout, public launch, calibrated pickup values and any new infrastructure.
+
+## Release investigation (2026-12-26)
+
+The existing Netlify configuration installs no ngspice executable. The locally tested Debian ngspice 44.2 binary requires glibc 2.38 and desktop libraries. In the Node 20 AWS Lambda base image with glibc 2.34 it failed to start because `libXaw.so.7` was unavailable. That binary cannot be used as the current deploy artifact.
+
+A local ngspice 46 WebAssembly probe matched the native ngspice 44.2 complex outputs exactly in six Lipstick setups across all 181 points per trace. Cases covered stock, zero volume, a silent unpopulated selection, and the three Enhanced modes. This exercised a candidate package in Node with an Emscripten virtual filesystem. Browser worker integration, dependency and redistribution review, and device testing are outstanding. The current app and deployment flag still use the native solver.
+
+Before enabling the public route, exercise a deployed solver on the real Netlify preview, confirm cache and solve limits on the selected runtime, and run a public smoke test after the owner merges. See the [pickup measurement worksheet](guitar-voice-lab-measurements.md) for bench data and the order of submodel coverage.

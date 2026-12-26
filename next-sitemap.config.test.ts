@@ -19,4 +19,8 @@ describe('sitemap visibility', () => {
         expect(await config.transform!(config, '/community')).toMatchObject({ loc: '/community' });
         expect(await config.transform!(config, '/shop')).toMatchObject({ loc: '/shop' });
     });
+
+    it('excludes the Guitar Voice Lab preview', async () => {
+        expect(await config.transform!(config, '/guitars/tools/voice-lab')).toBeNull();
+    });
 });

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { MyBreadcrumbs } from '@/components/doc/doc-page';
 import { guitarTools, guitarToolsDescription, guitarToolsPath, guitarToolsTitle } from '@/config/guitar-tools';
 import { formatPriceRange, getShopProductsByHandle } from '@/lib/shop/catalog';
+import { voiceLabPath } from '@/lib/voice-lab/model';
+import { voiceLabEnabled } from '@/lib/voice-lab/preview';
 
 const canonical = `https://k7rhy.app${guitarToolsPath}`;
 export const revalidate = 300;
@@ -24,6 +26,16 @@ export default async function GuitarToolsPage() {
                 <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{guitarToolsTitle}</h1>
                 <p className="max-w-xl text-muted-foreground">{guitarToolsDescription}</p>
             </header>
+            {voiceLabEnabled() && (
+                <section className="rounded-xl border bg-card p-5" aria-labelledby="voice-lab">
+                    <h2 id="voice-lab" className="text-lg font-semibold">
+                        <Link className="underline underline-offset-4" href={voiceLabPath}>
+                            Guitar Voice Lab
+                        </Link>
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground">Simulate pickup and component changes against the Relay Lipstick reference circuit.</p>
+                </section>
+            )}
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {guitarTools.map((tool) => {
                     const product = products.get(tool.handle);
