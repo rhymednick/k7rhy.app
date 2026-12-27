@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseVoltage, powerFromVoltage } from './power';
+import { parseReading, powerFromVoltage, voltageFromPower } from './power';
 
 describe('powerFromVoltage', () => {
     it('applies the diode drop and band resistance', () => {
@@ -12,15 +12,25 @@ describe('powerFromVoltage', () => {
     });
 });
 
-describe('parseVoltage', () => {
+describe('voltageFromPower', () => {
+    it('reverses powerFromVoltage', () => {
+        expect(powerFromVoltage(voltageFromPower(5, '2m'), '2m')).toBeCloseTo(5);
+    });
+
+    it('never goes below zero', () => {
+        expect(voltageFromPower(0, '160-10m')).toBe(0);
+    });
+});
+
+describe('parseReading', () => {
     it('accepts a decimal point or comma', () => {
-        expect(parseVoltage(' 12.5 ')).toBe(12.5);
-        expect(parseVoltage('12,5')).toBe(12.5);
+        expect(parseReading(' 12.5 ')).toBe(12.5);
+        expect(parseReading('12,5')).toBe(12.5);
     });
 
     it('rejects anything that is not a number', () => {
         for (const input of ['', 'abc', '12V', '1,2,3', 'Infinity']) {
-            expect(parseVoltage(input)).toBeNull();
+            expect(parseReading(input)).toBeNull();
         }
     });
 });
