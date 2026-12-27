@@ -37,8 +37,8 @@ const Page = () => {
                 <MdxDocProcedureStep text="Connect the multimeter">Connect the multimeter probes to the test pads, TP1 and TP2, on the dummy load. They can be held in place by hand if you don't have alligator clips. The polarity of the probes does not matter. The mathematical conversion will always return a positive power value whether the measured voltage is positive or negative.</MdxDocProcedureStep>
                 <MdxDocProcedureStep text="Transmit a signal and measure the voltage">
                     Transmit a signal from your radio and measure the voltage on the multimeter. The voltage may take a few seconds to stabilize.
-                    <DocAlert title="Do not exceed 20W" level={Level.Critical}>
-                        The dummy load can handle momentary loads above 20W, but the diode which allows you to measure power as a voltage cannot handle arbitrary large voltages. While there is a large buffer zone factored into the design, you will damage the diode if you go to far. The failure point varies based on the RF frequency. Keep the power below 20W and you won't risk damaging your equipment.
+                    <DocAlert title="Do not exceed 20 W" level={Level.Critical}>
+                        This dummy load is rated for 20 W. Keep transmissions short. Above 20 W, parts will eventually overheat and burn out, creating a fire and burn hazard. The load gets hot in normal use, so don't touch it while transmitting, and let it cool before handling.
                     </DocAlert>
                 </MdxDocProcedureStep>
                 <MdxDocProcedureStep text="Convert the voltage to power">
