@@ -7,7 +7,7 @@ import { BlockMath } from 'react-katex';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Separator } from '@/components/ui/separator';
 import Image from 'next/image';
-import PowerCalculatorSheet from '@/components/features/power-calculator-sheet';
+import PowerCalculator from '@/components/features/power-calculator';
 import { DocSection } from '@/components/doc/doc-section';
 import DocAlert, { Level } from '@/components/doc/doc-alert';
 import Markdown from '@/components/markdown';
@@ -43,7 +43,7 @@ const Page = () => {
                 </MdxDocProcedureStep>
                 <MdxDocProcedureStep text="Convert the voltage to power">
                     <div className="-mt-2">
-                        Using the <PowerCalculatorSheet />, enter the voltage you measured and your transmission band, and the tool will calculate the power in watts.
+                        Using the <PowerCalculator />, enter the voltage you measured and your transmission band, and the tool will calculate the power in watts.
                     </div>
                 </MdxDocProcedureStep>
             </MdxDocProcedure>
@@ -122,7 +122,7 @@ const Page = () => {
                     <BlockMath math="P = \frac{(V+0.3)^2}{25}" />
                 </div>
                 <div>
-                    This is the equation used by the <PowerCalculatorSheet /> for HF frequencies. When you select a different band, it adjusts the resistance variable based on lab-measured averages for this dummy load kit.
+                    This is the equation used by the <PowerCalculator /> for HF frequencies. When you select a different band, it adjusts the resistance variable based on lab-measured averages for this dummy load kit.
                 </div>
                 <div className="mt-2 md:mt-4">
                     <DocAlert title="About the use of approximations" level={Level.Important}>

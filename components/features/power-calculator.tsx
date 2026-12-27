@@ -1,80 +1,108 @@
 'use client';
-import { useState } from 'react';
-import React from 'react';
+import React, { useId, useState } from 'react';
 
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Band, BAND_RESISTANCE, parseVoltage, powerFromVoltage } from '@/lib/power';
 
+/** Inline link that opens the voltage-to-power calculator in a flyout. */
 const PowerCalculator = () => {
+    const id = useId();
     const [voltage, setVoltage] = useState('');
-    const [power, setPower] = useState<number | null>(null);
-    const [band, setBand] = useState('180-10m');
+    const [band, setBand] = useState<Band>('160-10m');
+    const [result, setResult] = useState('');
+    const [error, setError] = useState('');
 
-    const handleCalculate = () => {
-        const resistanceValues: { [key: string]: number } = {
-            '180-10m': 25,
-            '6m': 29,
-            '2m': 60,
-            '70cm': 32,
-        };
+    const clearResult = () => {
+        setResult('');
+        setError('');
+    };
 
-        const resistance = resistanceValues[band];
-        const voltageDrop = 0.3;
-        const voltageNum = parseFloat(voltage);
-        if (!isNaN(voltageNum)) {
-            const powerCalc = (voltageNum + voltageDrop) ** 2 / resistance;
-            setPower(powerCalc);
-        } else {
-            setPower(null);
-        }
+    const handleSubmit = (event: React.FormEvent) => {
+        event.preventDefault();
+        const volts = parseVoltage(voltage);
+        setResult(volts === null ? '' : powerFromVoltage(volts, band).toFixed(1));
+        setError(volts === null ? 'Enter the voltage as a number, such as 12.5.' : '');
     };
 
     return (
-        <Card className="max-w-96">
-            <CardContent>
-                <div className="flex flex-col space-y-4">
-                    <div className="flex space-x-4 items-start mt-4">
-                        <div className="flex flex-col w-1/2">
-                            <label htmlFor="voltage" className="font-bold mb-2">
-                                Voltage (V):
-                            </label>
-                            <Input id="voltage" name="voltage" type="text" placeholder="Voltage (V)" value={voltage} onChange={(e) => setVoltage(e.target.value)} />
-                        </div>
-                        <div className="flex flex-col w-1/2">
-                            <label htmlFor="rf-band" className="font-bold mb-2">
-                                <span className="hidden md:inline">Frequency</span> Band:
-                            </label>
+        <Sheet>
+            <SheetTrigger asChild>
+                <button type="button" className="inline font-bold hover:underline">
+                    Power Calculator Tool
+                </button>
+            </SheetTrigger>
+            <SheetContent>
+                <SheetHeader>
+                    <SheetTitle>Power Calculator Tool</SheetTitle>
+                    <SheetDescription>Enter your measured voltage and frequency band to calculate the output power.</SheetDescription>
+                </SheetHeader>
+
+                <form onSubmit={handleSubmit} className="grid gap-4 mt-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor={`${id}-voltage`} className="col-span-2 font-bold text-right">
+                            Voltage (V):
+                        </Label>
+                        <Input
+                            id={`${id}-voltage`}
+                            inputMode="decimal"
+                            placeholder="Voltage (V)"
+                            className="col-span-2"
+                            value={voltage}
+                            onChange={(e) => {
+                                setVoltage(e.target.value);
+                                clearResult();
+                            }}
+                        />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor={`${id}-band`} className="col-span-2 font-bold text-right">
+                            Band:
+                        </Label>
+                        <div className="col-span-2">
                             <Select
                                 value={band}
                                 onValueChange={(value) => {
-                                    setBand(value);
+                                    setBand(value as Band);
+                                    clearResult();
                                 }}
                             >
-                                <SelectTrigger id="rf-band" name="rf-band">
-                                    <SelectValue placeholder="Select Band">{band}</SelectValue>
+                                <SelectTrigger id={`${id}-band`}>
+                                    <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="180-10m">180-10m</SelectItem>
-                                    <SelectItem value="6m">6m</SelectItem>
-                                    <SelectItem value="2m">2m</SelectItem>
-                                    <SelectItem value="70cm">70cm</SelectItem>
+                                    {Object.keys(BAND_RESISTANCE).map((name) => (
+                                        <SelectItem key={name} value={name}>
+                                            {name}
+                                        </SelectItem>
+                                    ))}
                                 </SelectContent>
                             </Select>
                         </div>
                     </div>
-                    <Button onClick={handleCalculate}>Calculate Power</Button>
-                    {power !== null && (
-                        <div className="mt-4">
-                            <p>
-                                <b>Power Output:</b> {power.toFixed(2)} Watts
-                            </p>
-                        </div>
+
+                    <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor={`${id}-power`} className="col-span-2 font-bold text-right">
+                            Power (W):
+                        </Label>
+                        <output id={`${id}-power`} className="col-span-2 min-h-11 rounded-lg bg-blue-200 p-3 font-bold text-black">
+                            {result}
+                        </output>
+                    </div>
+
+                    {error && (
+                        <p role="alert" className="text-sm text-destructive">
+                            {error}
+                        </p>
                     )}
-                </div>
-            </CardContent>
-        </Card>
+
+                    <Button type="submit">Calculate Power</Button>
+                </form>
+            </SheetContent>
+        </Sheet>
     );
 };
 
