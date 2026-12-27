@@ -85,4 +85,12 @@ The API now solves with ngspice compiled to WebAssembly by default, through the 
 
 **Verification.** With the real-solver tests enabled, all 585 tests passed, including a new check that compares WebAssembly and native ngspice 42 for every selector and mode of all seven circuits. The worst relative difference was 5×10⁻¹⁶, which is rounding. A standalone production build, the output mode the Netlify plugin uses, ran under Node 20 with no ngspice executable installed. The first comparison took about 0.57 s, including engine start. Later comparisons took about 20 ms, and the cache reported hit, miss and shared correctly. Site pages kept rendering after solves.
 
-**Still open.** Confirm a comparison on a Netlify deploy preview with `VOICE_LAB_PREVIEW=1`, including cold-start time and memory in the function. The engine package adds about 20 MB to the API function. The API still has no per-visitor rate limit. Pickup values remain illustrative.
+**Netlify.** On 2026-12-27 the owner turned on `VOICE_LAB_PREVIEW=1` for deploy previews, and the rebuilt PR 171 preview drew the comparison chart. Cold-start time and memory in the function have not been measured. The engine package adds about 20 MB to the API function.
+
+## Rate limit (2026-12-27)
+
+**Status:** Implemented at the owner's request before the public engineering preview.
+
+The API applies a per-visitor [token bucket](../../lib/voice-lab/rate-limit.ts) before it reads the request body. A visitor can make a burst of 30 requests, which then refill at 2 per second. A refused request gets HTTP 429 with `Retry-After`. Visitors are identified by Netlify's `x-nf-client-connection-ip` header, then the first `X-Forwarded-For` address. Requests with neither share one bucket. Each server instance keeps its own buckets for up to 10,000 visitors, so the limit is per instance and resets when an instance restarts. It bounds a single visitor's load. It is not a global cap on traffic or cost.
+
+Pickup values remain illustrative.

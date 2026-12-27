@@ -2,10 +2,12 @@ import { cachedSimulation } from '@/lib/voice-lab/cache';
 import { requestSchema } from '@/lib/voice-lab/model';
 import { SolverError } from '@/lib/voice-lab/ngspice';
 import { voiceLabEnabled } from '@/lib/voice-lab/preview';
+import { createRateLimiter, visitorKey, voiceLabRateLimit } from '@/lib/voice-lab/rate-limit';
 
 export const runtime = 'nodejs';
 
 const bodyLimit = 4096;
+const rateLimit = createRateLimiter(voiceLabRateLimit);
 
 function errorResponse(error: string, status: number) {
     return Response.json({ error }, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -36,6 +38,10 @@ async function readBody(request: Request) {
 
 export async function POST(request: Request) {
     if (!voiceLabEnabled()) return errorResponse('Voice Lab preview is disabled.', 404);
+    const decision = rateLimit(visitorKey(request.headers));
+    if (!decision.allowed) {
+        return Response.json({ error: 'Too many simulations. Try again in a moment.' }, { status: 429, headers: { 'Cache-Control': 'no-store', 'Retry-After': String(decision.retryAfterSeconds) } });
+    }
     if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
         return errorResponse('Send a JSON configuration.', 415);
     }
