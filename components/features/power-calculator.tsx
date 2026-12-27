@@ -1,80 +1,135 @@
 'use client';
-import { useState } from 'react';
-import React from 'react';
+import React, { useId, useState } from 'react';
 
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Band, BAND_RESISTANCE, MAX_WATTS, parseReading, powerFormula, powerFromVoltage, voltageFormula, voltageFromPower } from '@/lib/power';
 
+const MODES = {
+    power: { tab: 'Find power', input: 'Voltage (V):', output: 'Power (W):', unit: 'W', invalid: 'Enter the voltage as a number, such as 12.5.' },
+    voltage: { tab: 'Find voltage', input: 'Power (W):', output: 'Voltage (V):', unit: 'V', invalid: 'Enter the power as a positive number, such as 5.' },
+} as const;
+
+type Mode = keyof typeof MODES;
+
+function calculate(mode: Mode, input: string, band: Band) {
+    const value = parseReading(input);
+    // A lone minus sign or decimal point is a number still being typed.
+    if (['', '-', '.', ','].includes(input.trim())) return null;
+    if (value === null || (mode === 'voltage' && value < 0)) return { error: MODES[mode].invalid };
+
+    const watts = mode === 'power' ? powerFromVoltage(value, band) : value;
+    const answer = (mode === 'power' ? watts : voltageFromPower(value, band)).toFixed(1);
+    const formula = mode === 'power' ? powerFormula(value, band) : voltageFormula(value, band);
+    return { answer, formula, total: `= ${answer} ${MODES[mode].unit}`, atLimit: watts >= MAX_WATTS };
+}
+
+/** Inline link that opens the voltage-to-power calculator in a flyout. */
 const PowerCalculator = () => {
-    const [voltage, setVoltage] = useState('');
-    const [power, setPower] = useState<number | null>(null);
-    const [band, setBand] = useState('180-10m');
-
-    const handleCalculate = () => {
-        const resistanceValues: { [key: string]: number } = {
-            '180-10m': 25,
-            '6m': 29,
-            '2m': 60,
-            '70cm': 32,
-        };
-
-        const resistance = resistanceValues[band];
-        const voltageDrop = 0.3;
-        const voltageNum = parseFloat(voltage);
-        if (!isNaN(voltageNum)) {
-            const powerCalc = (voltageNum + voltageDrop) ** 2 / resistance;
-            setPower(powerCalc);
-        } else {
-            setPower(null);
-        }
-    };
+    const id = useId();
+    const [mode, setMode] = useState<Mode>('power');
+    const [input, setInput] = useState('');
+    const [band, setBand] = useState<Band>('160-10m');
+    const result = calculate(mode, input, band);
+    const labels = MODES[mode];
 
     return (
-        <Card className="max-w-96">
-            <CardContent>
-                <div className="flex flex-col space-y-4">
-                    <div className="flex space-x-4 items-start mt-4">
-                        <div className="flex flex-col w-1/2">
-                            <label htmlFor="voltage" className="font-bold mb-2">
-                                Voltage (V):
-                            </label>
-                            <Input id="voltage" name="voltage" type="text" placeholder="Voltage (V)" value={voltage} onChange={(e) => setVoltage(e.target.value)} />
+        <Sheet>
+            <SheetTrigger asChild>
+                {/* A span, not a button, so the link wraps with its sentence. */}
+                <span
+                    role="button"
+                    tabIndex={0}
+                    className="cursor-pointer font-bold hover:underline"
+                    onKeyDown={(event) => {
+                        if (event.key !== 'Enter' && event.key !== ' ') return;
+                        event.preventDefault();
+                        event.currentTarget.click();
+                    }}
+                >
+                    Power Calculator Tool
+                </span>
+            </SheetTrigger>
+            <SheetContent className="w-[85%] overflow-y-auto">
+                <SheetHeader>
+                    <SheetTitle>Power Calculator Tool</SheetTitle>
+                    <SheetDescription>Convert between the voltage at the K7RHY 20 W dummy load&apos;s test points and your radio&apos;s output power.</SheetDescription>
+                </SheetHeader>
+
+                <Tabs
+                    value={mode}
+                    onValueChange={(value) => {
+                        setMode(value as Mode);
+                        setInput('');
+                    }}
+                    className="mt-4"
+                >
+                    <TabsList className="grid w-full grid-cols-2">
+                        {Object.entries(MODES).map(([key, { tab }]) => (
+                            <TabsTrigger key={key} value={key}>
+                                {tab}
+                            </TabsTrigger>
+                        ))}
+                    </TabsList>
+
+                    <TabsContent value={mode} className="grid gap-4 mt-4">
+                        <div className="grid grid-cols-[6.5rem_1fr] items-center gap-4">
+                            <Label htmlFor={`${id}-input`} className="font-bold text-right">
+                                {labels.input}
+                            </Label>
+                            <Input id={`${id}-input`} inputMode="decimal" value={input} onChange={(e) => setInput(e.target.value)} />
                         </div>
-                        <div className="flex flex-col w-1/2">
-                            <label htmlFor="rf-band" className="font-bold mb-2">
-                                <span className="hidden md:inline">Frequency</span> Band:
-                            </label>
-                            <Select
-                                value={band}
-                                onValueChange={(value) => {
-                                    setBand(value);
-                                }}
-                            >
-                                <SelectTrigger id="rf-band" name="rf-band">
-                                    <SelectValue placeholder="Select Band">{band}</SelectValue>
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="180-10m">180-10m</SelectItem>
-                                    <SelectItem value="6m">6m</SelectItem>
-                                    <SelectItem value="2m">2m</SelectItem>
-                                    <SelectItem value="70cm">70cm</SelectItem>
-                                </SelectContent>
-                            </Select>
+                        <div className="grid grid-cols-[6.5rem_1fr] items-center gap-4">
+                            <Label htmlFor={`${id}-band`} className="font-bold text-right">
+                                Band:
+                            </Label>
+                            <div>
+                                <Select value={band} onValueChange={(value) => setBand(value as Band)}>
+                                    <SelectTrigger id={`${id}-band`}>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {Object.keys(BAND_RESISTANCE).map((name) => (
+                                            <SelectItem key={name} value={name}>
+                                                {name}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                            </div>
                         </div>
-                    </div>
-                    <Button onClick={handleCalculate}>Calculate Power</Button>
-                    {power !== null && (
-                        <div className="mt-4">
-                            <p>
-                                <b>Power Output:</b> {power.toFixed(2)} Watts
+
+                        <div className="grid grid-cols-[6.5rem_1fr] items-center gap-4">
+                            <Label htmlFor={`${id}-output`} className="font-bold text-right">
+                                {labels.output}
+                            </Label>
+                            <output id={`${id}-output`} className="min-h-11 rounded-lg bg-blue-200 p-3 font-bold text-black">
+                                {result?.answer}
+                            </output>
+                        </div>
+
+                        {result?.formula && (
+                            <p className="text-center font-mono text-sm text-muted-foreground">
+                                <span className="whitespace-nowrap">{result.formula}</span> <span className="whitespace-nowrap">{result.total}</span>
                             </p>
-                        </div>
-                    )}
-                </div>
-            </CardContent>
-        </Card>
+                        )}
+                        {result?.error && (
+                            <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+                                {result.error}
+                            </p>
+                        )}
+                        {result?.atLimit && (
+                            <p role="alert" className="rounded-lg border border-red-700 p-3 text-sm font-bold text-red-700 dark:border-red-400 dark:text-red-400">
+                                Fire and burn risk: {MAX_WATTS} W or more. Stop transmitting. The resistors can get hot enough to burn you or start a fire, and the diode can be damaged.
+                            </p>
+                        )}
+                    </TabsContent>
+                </Tabs>
+            </SheetContent>
+        </Sheet>
     );
 };
 
