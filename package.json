@@ -58,6 +58,7 @@
         "clsx": "^2.1.1",
         "cmdk": "^1.1.1",
         "dotenv": "^16.4.6",
+        "eecircuit-engine": "1.9.0",
         "embla-carousel-react": "^8.6.0",
         "fflate": "^0.8.2",
         "geist": "^1.5.1",

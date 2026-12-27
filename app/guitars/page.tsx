@@ -5,6 +5,8 @@ import { PageHero } from '@/components/shared/page-hero';
 import { Guitar, Gauge, Zap } from 'lucide-react';
 import { guitarToolsDescription, guitarToolsPath, guitarToolsTitle } from '@/config/guitar-tools';
 import { pedalGuides } from '@/config/pedal-guides';
+import { voiceLabPath } from '@/lib/voice-lab/model';
+import { voiceLabEnabled } from '@/lib/voice-lab/preview';
 
 export default function GuitarsPage() {
     return (
@@ -29,7 +31,7 @@ export default function GuitarsPage() {
                 ]}
             />
             <DocIndexCard title="Amplifiers" description="Guitar amplifier designs and controls." icon={Zap} items={[{ title: 'Loom', href: '/guitars/amplifiers/loom', description: 'A 5E3-inspired tube amplifier head with a three-position Response switch and Parallel / Cascade switching.', type: DocIndexItemType.Internal }]} />
-            <DocIndexCard title={guitarToolsTitle} icon={Gauge} items={[{ title: 'Browse tools', href: guitarToolsPath, description: guitarToolsDescription, type: DocIndexItemType.Internal }]} />
+            <DocIndexCard title={guitarToolsTitle} icon={Gauge} items={[{ title: 'Browse tools', href: guitarToolsPath, description: guitarToolsDescription, type: DocIndexItemType.Internal }, ...(voiceLabEnabled() ? [{ title: 'Guitar Voice Lab', href: voiceLabPath, description: 'Compare pickup and component changes against documented Relay and Coupeville circuits.' }] : [])]} />
             <DocIndexCard title="Pedals" description="Build guides for guitar effects pedals on stripboard." icon={Zap} items={pedalGuides} />
         </main>
     );
