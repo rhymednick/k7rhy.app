@@ -193,7 +193,7 @@ const Page = () => {
                 </MdxDocProcedureStep>
             </MdxDocProcedure>
             <DocSection title="Operating Instructions" bookmarkId="operating_instructions">
-                <div>A dummy load is a device used to simulate an electrical load (like an antenna). In amateur radio, this allows you to safely test and calibrate equipment without broadcasting signals. This dummy load is a resistor array designed to dissipate power without radiating radio frequency (RF) signals. It is rated for 20 watts of power (continuous operation), but it can handle more for short periods.</div>
+                <div>A dummy load is a device used to simulate an electrical load (like an antenna). In amateur radio, this allows you to safely test and calibrate equipment without broadcasting signals. This dummy load is a resistor array designed to dissipate power without radiating radio frequency (RF) signals.</div>
                 <div className="mt-2">To use the dummy load, connect it to your radio's antenna port using a BNC cable or BNC cable adapter. The first time you use it, start with low power and verify that the dummy load is working correctly. You will know it's working correctly because the SWR will stay under 1.5 for HF frequencies.</div>
 
                 <div className="mt-2">
@@ -205,7 +205,9 @@ const Page = () => {
                 </div>
 
                 <DocSection title="Precautions">
-                    <div className="mt-2">Energy is dissipated as heat in the resistors. Therefore, the dummy load will get hot during use. The more energy you put into it, the hotter it will get. Keep this in mind and do not touch the dummy load while it is in use. Allow it to cool before handling it.</div>
+                    <DocAlert title="Do not exceed 20 W" level={Level.Critical}>
+                        This dummy load is rated for 20 W. Keep transmissions short. Above 20 W, parts will eventually overheat and burn out, creating a fire and burn hazard. The load gets hot in normal use, so don't touch it while transmitting, and let it cool before handling.
+                    </DocAlert>
 
                     <div className="mt-2">If mounting the dummy load in an enclosure, ensure that the enclosure is well-ventilated.</div>
                 </DocSection>
