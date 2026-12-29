@@ -10,6 +10,10 @@ The owner specified black wire for both conductors, a $24 retail price, free shi
 
 On 2026-12-10 the owner approved a bench-first guide for someone working on passive guitar wiring. Start with individual output-jack readings and show ballparks for one, two, or three pickups, including series and parallel comparisons and a separate split and partial-split check. Keep volume-pot correction optional. The owner will check physical meter fit when the plugs arrive.
 
+## Packaging insert
+
+[Print the approved envelope insert](../packaging/guitar-pickup-resistance-test-lead-insert.pdf) on US Letter paper at Actual Size (100%). Cut along the borders for three 5 × 3 inch cards.
+
 ## Add a tool
 
 1. Create its product in Shopify with the `tools-test-equipment` tag. The Shopify collection and the site Shop category use this tag. Set up any product-specific shipping before making the listing available.
