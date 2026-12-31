@@ -5,7 +5,6 @@ export const metadata: Metadata = {
     title: 'Modular Tone Control | K7RHY',
     description: 'Selectable capacitance for passive guitar tone controls.',
     alternates: { canonical: 'https://k7rhy.app/tone' },
-    robots: { index: false, follow: false },
 };
 
 export default function Page() {

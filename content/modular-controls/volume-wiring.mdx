@@ -1,0 +1,19 @@
+## Conventional volume and treble bleed
+
+<WiringDiagram name="volume-direct" />
+
+This is a standalone example; no tone module or external switch is needed. BUS is the selected pickup hot (selector common), OUT is the output signal, and GND is the common guitar ground. Match the names on both ends of every connection, not wire colors.
+
+| Volume terminal | Connect to |
+| --- | --- |
+| CW (first) | BUS — selected pickup hot |
+| CW (second) | TB through a short jumper for Direct treble bleed |
+| W | OUT — output jack tip |
+| CCW | GND — guitar ground |
+| TB | CW (second) for Direct; open for Off |
+| SH | GND — pot case and common shield ground |
+
+The two CW terminals are internally common. The onboard series R + C network connects W to TB. A jumper from TB to the second CW gives conventional treble bleed across the input and wiper. Omit the jumper for no treble bleed; insulate any unused external wire. With an existing conventional tone control, leave its correct signal feed and ground connections in place. Do not leave an old treble-bleed capacitor or resistor connected in parallel.
+
+Start at V1–V4 = 1110 for a 250 kΩ pot, 0110 for 500 kΩ, or 0010 for 1 MΩ. These select 68 kΩ, 150 kΩ, or 330 kΩ respectively, all at 1000 pF (1 nF). The optional settings above change only the series network, not the nominal pot resistance.
+

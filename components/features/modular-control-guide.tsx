@@ -1,4 +1,9 @@
 import Link from 'next/link';
+import Image from 'next/image';
+import fs from 'node:fs';
+import path from 'node:path';
+import { MDXRemote } from 'next-mdx-remote/rsc';
+import remarkGfm from 'remark-gfm';
 import { MyBreadcrumbs } from '@/components/doc/doc-page';
 
 type Module = 'tone' | 'volume';
@@ -129,6 +134,37 @@ function VolumeSettings() {
     );
 }
 
+const diagramDescriptions = {
+    'volume-direct': 'Volume terminal connection map for conventional Direct or Off treble bleed',
+    'tone-direct': 'Standalone tone terminal connection map with W connected to BUS and CAP and SH grounded',
+    reactive: 'Independent volume and tone modules wired to a three-position external switch for Direct, Off and Reactive',
+} as const;
+
+function WiringDiagram({ name }: { name: keyof typeof diagramDescriptions }) {
+    const image = `/modular-controls/${name}.svg`;
+    return (
+        <figure className="not-prose space-y-2 overflow-hidden rounded-xl border bg-card">
+            <Image src={image} width={1440} height={920} unoptimized alt={diagramDescriptions[name]} className="h-auto w-full" />
+            <figcaption className="flex flex-wrap justify-between gap-2 border-t px-3 py-2 text-sm text-muted-foreground">
+                <span>Rev 09 · terminal wiring reference</span>
+                <span className="flex gap-4">
+                    <a className="font-medium underline underline-offset-4" href={image} target="_blank" rel="noreferrer">Full size</a>
+                    <a className="font-medium underline underline-offset-4" href={image} download>Download SVG</a>
+                </span>
+            </figcaption>
+        </figure>
+    );
+}
+
+function GuideContent({ file }: { file: 'install' | 'volume-wiring' | 'tone-wiring' | 'reactive-wiring' | 'checks' }) {
+    const source = fs.readFileSync(path.join(process.cwd(), 'content', 'modular-controls', `${file}.mdx`), 'utf-8');
+    return (
+        <div className="prose prose-sm max-w-none dark:prose-invert sm:prose-base prose-h2:scroll-mt-24 prose-h3:scroll-mt-24 prose-table:text-sm [&_table]:w-full">
+            <MDXRemote source={source} components={{ WiringDiagram }} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+        </div>
+    );
+}
+
 export function ModularControlGuide({ module }: { module: Module }) {
     const tone = module === 'tone';
     const title = tone ? 'Modular Tone Control' : 'Modular Volume Control';
@@ -143,9 +179,27 @@ export function ModularControlGuide({ module }: { module: Module }) {
                     {tone ? 'Choose the capacitance of a passive guitar tone control without replacing or resoldering capacitors.' : 'Tune the treble-bleed network of a passive guitar volume control without replacing or resoldering components.'}
                 </p>
                 <p className="text-sm text-muted-foreground">K7RHY modular passive electronics · Board revision 09</p>
-                <aside className="rounded-lg border bg-muted/40 p-4 text-sm" aria-label="Guide status">
-                    <strong>Pre-release reference.</strong> The first production boards have not yet completed physical and electrical validation. This page describes the intended configuration; final installation instructions will follow after testing.
-                </aside>
+                <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                    <figure className="overflow-hidden rounded-xl border bg-card">
+                        <Image src={`/modular-controls/${module}-concept.jpg`} width={1400} height={1186} alt={`Concept photo of the modular ${module} control, generated from Rev 09 geometry; not a production photo`} className="h-auto w-full" priority />
+                        <figcaption className="px-3 py-2 text-xs text-muted-foreground">Concept photo · not a production photograph.</figcaption>
+                    </figure>
+                    <div className="space-y-4">
+                        <aside className="rounded-lg border bg-muted/40 p-4 text-sm" aria-label="Guide status">
+                            <strong>Pre-release reference.</strong> The first production boards have not yet completed physical and electrical validation. The installation and wiring guides describe the intended design; no preorders.
+                        </aside>
+                        <p className="text-sm">Retrofit module with screw terminal. Potentiometer, mounting hardware and optional external switch not included.</p>
+                        <Link href={`https://shop.k7rhy.app/products/modular-${module}-control`} className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">View product in shop</Link>
+                        <nav aria-label="In this guide" className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium underline underline-offset-4">
+                            <a href="#terminals">Terminals</a>
+                            <a href="#settings">DIP settings</a>
+                            <a href="#installation">Installation</a>
+                            <a href="#conventional-wiring">Conventional wiring</a>
+                            <a href="#reactive-wiring">Reactive wiring</a>
+                            <a href="#installation-checks">Checks</a>
+                        </nav>
+                    </div>
+                </div>
             </header>
             <section className="space-y-3" aria-labelledby="overview">
                 <h2 id="overview" className="text-2xl font-semibold">About the module</h2>
@@ -172,7 +226,7 @@ export function ModularControlGuide({ module }: { module: Module }) {
                     <dt className="font-mono font-semibold">{tone ? 'CAP' : 'TB'}</dt><dd>{tone ? 'Free end of the selectable capacitor bank; its other end is internally connected to CCW.' : 'Free end of the treble-bleed network; its other end is internally connected to W through the series resistor and capacitor.'}</dd>
                     <dt className="font-mono font-semibold">SH</dt><dd>Separate pot-shell connection. It is not internally tied to a pot track terminal.</dd>
                 </dl>
-                <p className="text-sm text-muted-foreground">The two {tone ? 'W' : 'CW'} terminals are electrically common. This is a terminal identification reference, not a complete guitar wiring diagram.</p>
+                <p className="text-sm text-muted-foreground">The two {tone ? 'W' : 'CW'} terminals are electrically common. See the full connection maps below.</p>
             </section>
             <section className="space-y-3" aria-labelledby="switches">
                 <h2 id="switches" className="text-2xl font-semibold">Read the DIP switches</h2>
@@ -184,14 +238,17 @@ export function ModularControlGuide({ module }: { module: Module }) {
                 </div>
             </section>
             {tone ? <ToneSettings /> : <VolumeSettings />}
-            <section className="space-y-3" aria-labelledby="fit">
-                <h2 id="fit" className="text-2xl font-semibold">Before installing</h2>
-                <ul className="list-disc space-y-2 pl-5">
-                    <li>Check cavity clearance, terminal access and the pot shaft and lug geometry. The PCB measures 20 × 33 mm and can extend beyond the potentiometer case.</li>
-                    <li>Identify CW, W and CCW with the pot datasheet or a multimeter. Do not assume the apparent left/right orientation from the front.</li>
-                    <li>Keep the PCB insulated from the metal pot case and disconnect the guitar from the amplifier before soldering or changing the wiring.</li>
-                    <li>Do not force incompatible pot lugs or pins into the board. Short insulated wires are an alternative to direct attachment.</li>
-                </ul>
+            <section id="installation" className="scroll-mt-24">
+                <GuideContent file="install" />
+            </section>
+            <section id="conventional-wiring" className="scroll-mt-24">
+                <GuideContent file={tone ? 'tone-wiring' : 'volume-wiring'} />
+            </section>
+            <section id="reactive-wiring" className="scroll-mt-24">
+                <GuideContent file="reactive-wiring" />
+            </section>
+            <section id="installation-checks" className="scroll-mt-24">
+                <GuideContent file="checks" />
             </section>
             <footer className="border-t pt-5">
                 <Link className="font-medium underline underline-offset-4" href={otherLink}>{tone ? 'Modular Volume Control' : 'Modular Tone Control'}</Link>
