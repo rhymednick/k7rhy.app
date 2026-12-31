@@ -176,20 +176,23 @@ export function ModularControlGuide({ module }: { module: Module }) {
             <header className="space-y-4">
                 <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
                 <p className="max-w-2xl text-lg text-muted-foreground">
-                    {tone ? 'Choose the capacitance of a passive guitar tone control without replacing or resoldering capacitors.' : 'Tune the treble-bleed network of a passive guitar volume control without replacing or resoldering components.'}
+                    {tone
+                        ? 'Love your guitar with the tone wide open, but lose the detail in a chord as soon as you roll it back? Try different tone capacitors with your own pickups and amp. Once the module is installed, you can switch values without touching a soldering iron.'
+                        : 'If your guitar sounds clear at 10 but gets muddy at 6, a treble bleed can help. Use the switches inside your guitar to dial in how much brightness you keep as you turn down.'}
                 </p>
-                <p className="text-sm text-muted-foreground">K7RHY modular passive electronics</p>
+                <a href="#installation" className="inline-block text-sm font-medium underline underline-offset-4">Already have one? Jump to installation</a>
                 <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                     <figure className="overflow-hidden rounded-xl border bg-card">
                         <Image src={`/modular-controls/${module}-concept.jpg`} width={1400} height={1186} alt={`Concept photo of the modular ${module} control`} className="h-auto w-full" priority />
-                        <figcaption className="px-3 py-2 text-xs text-muted-foreground">Concept photo.</figcaption>
                     </figure>
                     <div className="space-y-4">
-                        <aside className="rounded-lg border bg-muted/40 p-4 text-sm" aria-label="Guide status">
-                            <strong>Pre-release reference.</strong> The first production boards have not yet completed physical and electrical validation. The installation and wiring guides describe the intended design; no preorders.
-                        </aside>
-                        <p className="text-sm">Retrofit module with screw terminal. Potentiometer, mounting hardware and optional external switch not included.</p>
-                        <Link href={`https://shop.k7rhy.app/products/modular-${module}-control`} className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">View product in shop</Link>
+                        <h2 className="text-xl font-semibold">{tone ? 'Compare 16 capacitor settings' : 'Fine-tune the sound between 10 and 0'}</h2>
+                        <p>{tone
+                            ? 'Start with a familiar 22 nF setting, then try a lighter roll-off or a darker sound. The four switches cover 10 to 47 nF. Your tone knob still controls the sound while you play.'
+                            : 'Start with the suggested setting for your 250 kΩ, 500 kΩ or 1 MΩ volume pot. You can also wire the bleed to respond to your tone knob. That option works with a conventional tone pot, too.'}</p>
+                        <p className="text-sm">The retrofit includes an assembled board and a six-way screw terminal. Keep your existing compatible pot. Installation requires soldering. Each module works on its own.</p>
+                        <Link href={`https://shop.k7rhy.app/products/modular-${module}-control`} className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">View {tone ? 'tone' : 'volume'} module in shop</Link>
+                        <p className="text-sm text-muted-foreground">Coming soon. No preorders.</p>
                         <nav aria-label="In this guide" className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium underline underline-offset-4">
                             <a href="#terminals">Terminals</a>
                             <a href="#settings">DIP settings</a>
@@ -202,9 +205,16 @@ export function ModularControlGuide({ module }: { module: Module }) {
                 </div>
             </header>
             <section className="space-y-3" aria-labelledby="overview">
-                <h2 id="overview" className="text-2xl font-semibold">About the module</h2>
-                <p>Use this board independently of any other K7RHY module. It is designed for passive guitar electronics and connects to a conventional potentiometer, with solder lands for direct attachment or short hookup wires where direct fitting is impractical.</p>
-                <p>{tone ? 'A permanent capacitor ensures that the tone network still has capacitance with every DIP switch off.' : 'The adjustable network is intended for 250 kΩ, 500 kΩ and 1 MΩ volume pots. Its separate TB terminal supports different guitar wiring choices, including optional external switching.'}</p>
+                <h2 id="overview" className="text-2xl font-semibold">Will it fit my guitar?</h2>
+                <p>This module is designed for passive guitar wiring. Check for room behind your {module} pot for a 20 × 33 mm board, the terminal block and the wires. Make sure you can reach the screws and switches and still close the cavity cover.</p>
+                <p>Solder the board to the pot lugs if they line up, or use short insulated wires and secure the board separately. The pot, mounting hardware and optional external switch are not included.</p>
+                <h2 className="pt-4 text-2xl font-semibold">What to listen for</h2>
+                {tone ? (
+                    <p>Play a chord on the neck pickup with the tone rolled back. Compare 22 nF with 10 nF at the same knob position. Can you pick out the individual notes more easily? Try 47 nF for a darker sound. Keep the amp settings the same so you can hear what the capacitor changes.</p>
+                ) : (
+                    <p>With conventional treble bleed wired in, play the same phrase at 10 and 6. Listen to the pick attack and the balance between the low and high strings. If the quieter sound gets thin, try less capacitance. If it still sounds muffled, try more. Keep the resistance setting fixed while you compare.</p>
+                )}
+                <p className="text-sm text-muted-foreground">The first batch is awaiting hands-on testing. Check the installation notes before modifying your guitar.</p>
             </section>
             <section className="space-y-4" aria-labelledby="terminals">
                 <h2 id="terminals" className="text-2xl font-semibold">Identify the terminals</h2>
