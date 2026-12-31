@@ -178,11 +178,11 @@ export function ModularControlGuide({ module }: { module: Module }) {
                 <p className="max-w-2xl text-lg text-muted-foreground">
                     {tone ? 'Choose the capacitance of a passive guitar tone control without replacing or resoldering capacitors.' : 'Tune the treble-bleed network of a passive guitar volume control without replacing or resoldering components.'}
                 </p>
-                <p className="text-sm text-muted-foreground">K7RHY modular passive electronics · Board revision 09</p>
+                <p className="text-sm text-muted-foreground">K7RHY modular passive electronics</p>
                 <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                     <figure className="overflow-hidden rounded-xl border bg-card">
-                        <Image src={`/modular-controls/${module}-concept.jpg`} width={1400} height={1186} alt={`Concept photo of the modular ${module} control, generated from Rev 09 geometry; not a production photo`} className="h-auto w-full" priority />
-                        <figcaption className="px-3 py-2 text-xs text-muted-foreground">Concept photo · not a production photograph.</figcaption>
+                        <Image src={`/modular-controls/${module}-concept.jpg`} width={1400} height={1186} alt={`Concept photo of the modular ${module} control`} className="h-auto w-full" priority />
+                        <figcaption className="px-3 py-2 text-xs text-muted-foreground">Concept photo.</figcaption>
                     </figure>
                     <div className="space-y-4">
                         <aside className="rounded-lg border bg-muted/40 p-4 text-sm" aria-label="Guide status">
