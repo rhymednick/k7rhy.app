@@ -1,0 +1,33 @@
+.guide {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.guide > * + * { margin-top: 1rem; }
+.guide h2, .guide h3 {
+    font-weight: 600;
+    line-height: 1.3;
+    scroll-margin-top: 6rem;
+    text-wrap: balance;
+}
+.guide h2 { font-size: 1.5rem; }
+.guide h3 { font-size: 1.175rem; margin-top: 1.75rem; }
+.guide ol, .guide ul { padding-inline-start: 1.55rem; }
+.guide ol { list-style: decimal outside; }
+.guide ul { list-style: disc outside; }
+.guide li { padding-inline-start: .3rem; }
+.guide li + li { margin-top: .75rem; }
+.guide li::marker { font-weight: 700; }
+.guide table { width: 100%; border-collapse: collapse; font-size: .925rem; }
+.guide th, .guide td {
+    border: 1px solid;
+    border-color: color-mix(in srgb, currentColor 22%, transparent);
+    padding: .65rem .8rem;
+    text-align: left;
+    vertical-align: top;
+}
+.guide th { background: color-mix(in srgb, currentColor 6%, transparent); font-weight: 600; }
+.guide th:first-child { width: 32%; }
+@media (max-width: 480px) {
+    .guide th, .guide td { padding: .5rem; }
+    .guide th:first-child { width: 35%; }
+}
