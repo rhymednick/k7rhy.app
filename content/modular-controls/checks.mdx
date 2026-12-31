@@ -1,0 +1,24 @@
+## Check your installation
+
+Before installing the cavity cover or connecting an amplifier:
+
+1. Inspect for damaged components, loose hardware, unintended solder bridges and bare wires near the pot shell. Confirm each screw terminal holds its wire.
+2. With the pot electrically isolated, verify the two duplicate terminals are continuous (CW on volume, W on tone). Verify the shell bond is continuous to SH, and to common ground after wiring. The shell must not short to an unrelated signal pad.
+3. Check the switching and pot action. A fully counterclockwise volume pot should bring the output close to ground; fully clockwise should bring W close to CW. For a tone pot, W is closest to CCW at the dark end and CW at the bright end.
+4. If you have an LCR meter, disconnect external wiring and measure the tone capacitance between CCW and CAP at the desired setting. Check against the nominal table. The volume W-to-TB network includes a capacitor in series with resistance; a DC continuity beep across it is not expected. Do not use a multimeter continuity reading as proof of a working treble bleed.
+5. For the external switch, verify the isolated contact matrix again: common to one throw per position, and the Off throw unwired. Do not short the two signal throws.
+6. Connect the guitar to a clean amplifier at low volume. Test every pickup position, sweep volume and tone throughout their travel, and compare Direct / Off / Reactive at partial volume and different tone settings. Mute the amplifier before changing one DIP setting at a time with a small nonconductive tool, then listen. Restore the documented starting setting if necessary.
+
+### Troubleshooting
+
+| Symptom | Checks |
+| --- | --- |
+| No sound or volume stuck at zero | Check BUS and OUT identification, output jack tip/sleeve, solder bridges, and shorts to the shell. |
+| Volume works backwards | Check CW and CCW by meter with the pot disconnected; correct the lug assignments. |
+| Tone does not darken | Verify W is the signal feed and CAP is grounded; verify the pot/board CCW connection. Check that the old capacitor was removed and the selected DIP bank is working. |
+| Tone sounds dull at every setting | Verify the tone pot's CCW is not directly grounded, the pot rotates correctly, and no unwanted old capacitor or grounded signal wire remains. |
+| Direct and Reactive sound the same | At tone 10 or volume 10 that is expected. Try partial volume and lower tone. Check that the Reactive throw feeds CW on the tone pot, not BUS. |
+| No bleed effect at partial volume | Confirm TB routing, V1–V4 setting, and absence of an old incompatible network. |
+| Crackles or intermittent sound | Inspect wire retention, solder joints, case insulation and mechanical support. Check the pot and switch for intermittent contacts. |
+
+The connection maps are intended-design references. Electrical operation, fit and contact reliability must still be confirmed on the initial manufactured boards before product release.

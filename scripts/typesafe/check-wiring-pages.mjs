@@ -38,6 +38,9 @@ const REVIEW_CONFIDENCE = 0.6; // A verdict below this goes to human review.
 const ROLE = { bridge: /bridge/i, middle: /middle/i, neck: /neck/i };
 const SPLIT = { name: 'split', re: /partial|split/i, scope: 'part' };
 const PAIRS = [
+    { name: 'Modular volume wiring', page: { kind: 'mdx', file: 'content/modular-controls/volume-wiring.mdx' }, source: 'docs/engineering/modular-controls/netlist.md', tables: [] },
+    { name: 'Modular tone wiring', page: { kind: 'mdx', file: 'content/modular-controls/tone-wiring.mdx' }, source: 'docs/engineering/modular-controls/netlist.md', tables: [] },
+    { name: 'Modular reactive wiring', page: { kind: 'mdx', file: 'content/modular-controls/reactive-wiring.mdx' }, source: 'docs/engineering/modular-controls/netlist.md', tables: [] },
     {
         name: 'Relay Torch',
         page: { kind: 'mdx', file: 'content/relay/wiring/torch.mdx' },
