@@ -183,7 +183,7 @@ export function ModularControlGuide({ module }: { module: Module }) {
                 <a href="#installation" className="inline-block text-sm font-medium underline underline-offset-4">Already have one? Jump to installation</a>
                 <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                     <figure className="overflow-hidden rounded-xl border bg-card">
-                        <Image src={`/modular-controls/${module}-concept.jpg`} width={1400} height={1186} alt={`Concept photo of the modular ${module} control`} className="h-auto w-full" priority />
+                        <Image src={`/modular-controls/${module}-concept.jpg`} width={1254} height={1254} alt={`Concept photo of the modular ${module} control`} className="h-auto w-full" priority />
                     </figure>
                     <div className="space-y-4">
                         <h2 className="text-xl font-semibold">{tone ? 'Compare 16 capacitor settings' : 'Fine-tune the sound between 10 and 0'}</h2>
@@ -203,6 +203,12 @@ export function ModularControlGuide({ module }: { module: Module }) {
                         </nav>
                     </div>
                 </div>
+                <figure className="space-y-2">
+                    <a href="/modular-controls/cavity-concept.jpg" target="_blank" rel="noreferrer">
+                        <Image src="/modular-controls/cavity-concept.jpg" width={1774} height={887} alt="Concept photo of the tone module on the left and volume module on the right, soldered to the backs of two pots in an open guitar cavity before wiring" className="h-auto w-full rounded-xl border" />
+                    </a>
+                    <figcaption className="text-sm text-muted-foreground">Tone on the left, volume on the right, before wiring. Each module is sold separately and works with your existing compatible pot.</figcaption>
+                </figure>
             </header>
             <section className="space-y-3" aria-labelledby="overview">
                 <h2 id="overview" className="text-2xl font-semibold">Will it fit my guitar?</h2>
