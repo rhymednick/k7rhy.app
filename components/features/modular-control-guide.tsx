@@ -6,6 +6,8 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import { MyBreadcrumbs } from '@/components/doc/doc-page';
 
+import styles from './modular-control-guide.module.css';
+
 type Module = 'tone' | 'volume';
 
 const toneSettings = Array.from({ length: 16 }, (_, index) => {
@@ -159,7 +161,7 @@ function WiringDiagram({ name }: { name: keyof typeof diagramDescriptions }) {
 function GuideContent({ file }: { file: 'install' | 'volume-wiring' | 'tone-wiring' | 'reactive-wiring' | 'checks' }) {
     const source = fs.readFileSync(path.join(process.cwd(), 'content', 'modular-controls', `${file}.mdx`), 'utf-8');
     return (
-        <div className="prose prose-sm max-w-none dark:prose-invert sm:prose-base prose-h2:scroll-mt-24 prose-h3:scroll-mt-24 prose-table:text-sm [&_table]:w-full">
+        <div className={styles.guide}>
             <MDXRemote source={source} components={{ WiringDiagram }} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </div>
     );
@@ -197,6 +199,7 @@ export function ModularControlGuide({ module }: { module: Module }) {
                             <a href="#terminals">Terminals</a>
                             <a href="#settings">DIP settings</a>
                             <a href="#installation">Installation</a>
+                            <a href="#cavity-wiring">Cavity photos</a>
                             <a href="#conventional-wiring">Conventional wiring</a>
                             <a href="#reactive-wiring">Reactive wiring</a>
                             <a href="#installation-checks">Checks</a>
@@ -256,6 +259,28 @@ export function ModularControlGuide({ module }: { module: Module }) {
             {tone ? <ToneSettings /> : <VolumeSettings />}
             <section id="installation" className="scroll-mt-24">
                 <GuideContent file="install" />
+            </section>
+            <section id="cavity-wiring" className="scroll-mt-24 space-y-4" aria-labelledby="cavity-heading">
+                <h2 id="cavity-heading" className="text-2xl font-semibold">Compare two ways to wire the treble bleed</h2>
+                <p>Follow the yellow wire from TB on the volume board (right). Only its other end changes. These examples use fixed wiring with no external switch.</p>
+                {(['conventional', 'reactive'] as const).map((mode) => {
+                    const direct = mode === 'conventional';
+                    const src = `/modular-controls/${mode}-wiring.jpg`;
+                    const description = direct
+                        ? 'Connect TB to the second CW on the volume board. Leave tone CW open.'
+                        : 'Remove the short jumper. Connect TB to CW on the tone board (left). Leave the second volume CW open.';
+                    return (
+                        <figure key={mode} className="space-y-2">
+                            <h3 className="text-lg font-semibold">{direct ? 'Conventional (Direct)' : 'Reactive'}</h3>
+                            <a className="block" href={src} target="_blank" rel="noreferrer">
+                                <Image src={src} width={1774} height={887} alt={`Rear cavity wiring diagram. ${description}`} className="h-auto w-full rounded-lg border" />
+                            </a>
+                            <figcaption>{description} <a className="underline underline-offset-4" href={src} target="_blank" rel="noreferrer">Full size</a></figcaption>
+                        </figure>
+                    );
+                })}
+                <p>Red carries the pickup signal to the first tone W and from the second tone W to the first volume CW. The two W terminals on the tone board are connected internally. White runs from volume W to the jack tip.</p>
+                <p>Black wires join tone CAP, volume CCW and both SH terminals to common ground. Bond each lower SH pad to its own pot case. Leave tone CCW open. Wire colors are examples. Use the terminal labels on your boards.</p>
             </section>
             <section id="conventional-wiring" className="scroll-mt-24">
                 <GuideContent file={tone ? 'tone-wiring' : 'volume-wiring'} />

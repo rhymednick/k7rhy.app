@@ -1,4 +1,4 @@
-## Conventional tone wiring
+## Standalone tone wiring
 
 <WiringDiagram name="tone-direct" />
 
@@ -8,12 +8,12 @@ Use this module with an ordinary passive volume control or the volume module. Th
 | --- | --- |
 | CW | Leave open |
 | W (first) | BUS — tone signal feed |
-| W (second) | Optional duplicate W connection; leave unused here |
+| W (second) | Leave open for this standalone example. In the two-board photos, this feeds volume CW. |
 | CCW | No external wire; internally connected to the capacitor bank |
 | CAP | GND — common guitar ground |
 | SH | GND — pot case and common shield ground |
 
-The 10 nF permanent capacitor and switched parallel branches connect internally between CCW and CAP. Do not ground CCW directly; that would bypass the capacitors. Disconnect the existing tone cap rather than leaving it in the path. Leave CW open unless using the Reactive example below.
+The 10 nF permanent capacitor and switched parallel branches connect internally between CCW and CAP. Do not ground CCW directly; that would bypass the capacitors. Disconnect the existing tone cap rather than leaving it in the path. Leave CW open unless wiring the Reactive connection.
 
 Use T1–T4 = 0010 (22 nF) as a familiar starting point. The tone pot still works when all four switches are off (10 nF).
 
