@@ -1,26 +1,31 @@
 ## Install the module
 
-Use these instructions for retrofit installations in unpowered passive instruments with a conventional master volume and master tone. The boards are mechanically independent of one another.
+These steps cover a passive guitar with a master volume and master tone. You can install either module on its own.
 
 ### What you'll need
 
-- The module with its six-way screw terminal; a compatible, serviceable guitar potentiometer of the desired value and shaft type.
-- Small soldering iron, electronics solder and flux, multimeter, small insulated hookup wire, wire stripper, small screwdriver, insulating film, and a way to support the module without relying on loose wires.
-- For a selectable Direct / Off / Reactive circuit only: a guitar-mounted DP3T switch with three distinct positions, suitable mounting hardware, and extra wire. The switch is optional and is not included.
+- **Parts** — the module with its six-way screw terminal, a compatible pot, insulating film and short lengths of insulated hookup wire.
+- **Tools** — a soldering iron, electronics solder, flux, a multimeter, a wire stripper and a small screwdriver.
+- **Optional switch** — a DP3T switch and mounting hardware if you want to select Direct, Off and Reactive from the guitar. Skip this for fixed wiring.
 
-### Prepare and mount the PCB
+### Prepare the guitar
 
-1. Unplug the guitar from the amplifier and any other equipment. Photograph the existing control wiring, label each lead by function, and note the existing pot value and pickup ground connections.
-2. Before disconnecting the old pot wiring, identify the connections using the guitar's reference wiring and a multimeter. Disconnect the old component leads before measuring the isolated potentiometer.
-3. Find the pot's wiper (W) and both track ends. Rotate the shaft fully clockwise: the wiper should measure near zero ohms to CW. Rotate fully counterclockwise: it should measure near zero ohms to CCW. The two outside track terminals should measure approximately the nominal pot resistance. Do not infer electrical orientation from a drawing of the knob or from pin numbers alone.
-4. Dry-fit the 20 × 33 mm, 1 mm-thick PCB in the cavity, with the component side facing the cavity cover, the six-terminal row extending beyond the pot case, and the three pot lands nearest its lugs. Verify screwdriver and wire entry access, cavity cover clearance and pot rotation.
-5. On the component side, terminal row up, the bottom attachment pads read SH, CW, W, CCW from left to right. The pot-pin holes have 5 mm centers and 1.3 mm finished drills; the separate shell wire hole is 1.1 mm. If the lugs align, solder each to the corresponding land. If the case is large and the lugs need a small inward adjustment, support the lug close to the insulating wafer before forming it once. Do not force a pin or stress the pot. If direct attachment does not fit, use short insulated jumpers to these same three pads and mount the PCB independently. Do not bridge an air gap with solder.
-6. Place electrical insulation between the PCB and pot housing. Check that no solder joint, bare lead or board copper can touch the case. Bond the metal pot housing to SH with a separate short wire; SH is not internally joined to CW, W or CCW. Secure the board and wires, and avoid pressure on the DIP switch or capacitors.
-7. Remove any redundant old component connected to the pot: the original treble-bleed network for a volume retrofit, or the original tone capacitor for a tone retrofit. The module replaces that network; leaving both connected changes the intended response.
+1. **Record the original wiring.** Unplug the guitar, disconnect any battery and photograph the cavity. Label each wire and note the pot value.
+2. **Disconnect the pot.** Remove the component the module replaces. For tone, remove the old tone capacitor. For volume, remove any existing treble-bleed parts.
+3. **Identify the lugs.** With the pot isolated, use a multimeter to find the wiper (W). Its resistance to CW drops close to zero at full clockwise rotation and to CCW at full counterclockwise rotation. The two outer ends should measure approximately the pot’s rated resistance.
+
+### Fit and solder the board
+
+1. **Check clearance.** Hold the 20 × 33 mm board against the back of the pot with the components facing the cavity cover. The screw terminal should extend past the case. Check wire access, screwdriver clearance and cover fit.
+2. **Line up the lugs.** With the screw terminal at the top, the lower pads read SH, CW, W, CCW from left to right. Match each lug to its label. The three pot holes are 1.3 mm in diameter on 5 mm centers. The smaller SH hole is for the case wire.
+3. **Adjust the fit if needed.** On a large pot, a slight inward bend can give the terminal more clearance. Support each lug near its base and bend it only once. If the lugs won’t line up easily, use short insulated jumpers and secure the board separately.
+4. **Insulate the case.** Fit insulating film between the board and the metal housing before soldering. Keep it clear of the solder pads.
+5. **Solder the three connections.** Join CW, W and CCW to their matching pads. Avoid solder bridges. Leave the SH pad for the next step.
+6. **Ground the case.** Solder a short wire from the lower SH pad to the metal housing. Check continuity between the case and SH. Check that the case hasn’t shorted to any signal connection before attaching the external wires.
 
 ### Connect the wires
 
-Use the wiring example below that matches your intended circuit. Each screw terminal is for one compatible conductor: use 18–26 AWG wire; splice a thinner pickup lead to a suitable insulated pigtail rather than assuming the screw will grip it. Strip only enough insulation for the clamp and keep stray strands out of adjacent terminals. Do not tin stranded wire before clamping. Use an external insulated splice or an available duplicate terminal when multiple wires must share a node. Tighten gently with the correct screwdriver, then tug-test each lead.
-
-Do not use SH as a switched signal terminal. All grounds in the example diagrams are common, including the pot shells, the jack sleeve, pickup ground and instrument bridge/string ground where applicable.
-
+- Use one 18–26 AWG conductor per screw clamp. Splice thinner pickup leads to suitable insulated pigtails.
+- Strip only enough insulation for the clamp. Keep loose strands inside the terminal and leave stranded ends untinned.
+- Tighten each screw gently, then tug the wire to check that it holds.
+- Connect the upper SH terminal to common ground along with the jack sleeve, pickup returns, bridge ground and other shields. Keep SH out of the switched signal path.

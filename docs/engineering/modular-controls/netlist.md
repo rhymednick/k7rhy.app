@@ -19,6 +19,10 @@ Volume six-terminal row, component side with screw-terminal row uppermost: CW, C
 
 Volume Direct: first CW to BUS; second CW to TB through jumper. No switch or other module required. Volume Off: omit jumper and leave TB open. Do not add an additional old parallel bleed network. Tone alone: W first to BUS; W second unused; CW open; CCW only internal capacitor connection; CAP and SH to GND. A direct ground on CCW bypasses capacitor bank. Remove redundant original tone capacitor.
 
+### Two-board photo examples
+
+Both photos route selector common to tone W1 and use the internally common tone W2 to feed volume CW1. This is the same BUS as the standalone examples. Volume W runs to jack tip. Both SH terminals, tone CAP and volume CCW go to common ground. Bond both cases to their lower SH pads. Leave tone CCW without an external wire. The yellow wire runs from TB to volume CW2 for Direct or tone CW for Reactive. Remove either fixed wire before wiring TB to the optional switch.
+
 ## Reactive example
 
 | Mode | Connection |
