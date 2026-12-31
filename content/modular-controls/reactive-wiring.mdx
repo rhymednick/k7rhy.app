@@ -1,39 +1,18 @@
-## Optional Direct / Off / Reactive treble bleed
+## Optional three-way treble-bleed switch
+
+Use this switch to choose Direct, Off or Reactive while you play. For a fixed setting, follow the wiring photos above and skip this section.
 
 <WiringDiagram name="reactive" />
 
-This is the complete master-volume / master-tone example. Both K7RHY modules are shown for convenience, but the volume network also works with a conventional tone pot wired as described below. The external switch changes the destination of the free treble-bleed end TB; the DIP switches still control component values.
+### Connect the switch
 
-### Wire the two control nodes
+1. Keep the red signal wires, white output wire and black grounds as shown in the photos. Remove the yellow wire from both ends.
+2. Use a multimeter in continuity mode to find the common contact of one pole of your DP3T switch. Identify which of its three contacts connects to common in each position. The drawing shows electrical connections. The physical lug order varies by switch.
+3. Check that only one contact connects to common in each position. Keep the Direct and Reactive contacts separate.
+4. Connect volume TB to that common contact. Wire the three positions as shown below. Leave the other pole unused.
 
-- Connect selected pickup hot (BUS) to volume CW and tone W. Use the duplicate CW as needed for its second wire, or splice externally; do not put two wires under one clamp.
-- Connect volume W (OUT) to the output jack tip.
-- Connect volume CCW, volume SH, tone CAP, tone SH, and the output jack sleeve to GND, together with pickup returns and other shields.
-- Connect tone CW to the Reactive contact (REACT). Leave tone CCW without an external wire; the capacitor bank already connects it to CAP.
-- Leave the extra W on the tone module unused unless needed; it is the same W node.
-- Remove the yellow wire shown in either fixed wiring photo. Connect volume TB only to the common contact of one pole of the external DP3T.
-
-### Identify and wire the external switch
-
-A DP3T has two independent poles with three selectable throws each. This circuit uses one pole and leaves the other pole completely unwired. Before soldering, use a multimeter's continuity mode to identify the common contact and the throw it connects to independently in each of the three positions. Do not assume the physical lug layout or order. The diagram is a functional contact map: the solid line shows Direct and the dashed lines are alternatives, never simultaneous wires.
-
-| Mode | Connection |
+| Position | Connect this switch contact to |
 | --- | --- |
-| Direct | TB to BUS |
-| Off | TB to open (no wire on that throw) |
-| Reactive | TB to REACT (tone CW) |
-
-Label positions according to the actual switch behavior. The Direct and Reactive throws must not be connected to each other. Verify each mode with the switch disconnected from the guitar before installing it.
-
-### Omit the switch if you prefer one fixed mode
-
-- Direct: connect TB to BUS, using the conventional jumper or a suitable external joint.
-- Off: leave TB open.
-- Reactive: connect TB directly to tone CW (REACT).
-
-A conventional tone pot can be used instead of the tone module: connect its W to BUS, CCW through its tone capacitor to GND, and CW to REACT. Ground its metal case separately. If your original tone circuit connects the capacitor to W or puts its signal feed on CCW, rewire it to this topology before using Reactive. A conventional volume pot can also be used with the tone module if the builder wires a separate series bleed from its wiper to TB; the tone module does not itself contain a volume treble-bleed network.
-
-### Why Reactive changes the response
-
-Direct connects the bleed to the selected pickup hot (BUS). Off opens the branch. Reactive feeds the bleed from the far end of the tone pot (CW): at tone 10, CW and W are effectively together, so Reactive approximates Direct; as the tone is rolled down, the available resistance between W and CW increases and changes how the bleed behaves. At tone 0, it is fed through the full tone track. At volume 10, the volume wiper reaches CW, so all three modes are nominally equivalent. Actual tonal differences depend on the instrument, pot taper and cable. No added power, batteries or matching module are required.
-
+| Direct | Second CW on the volume board (BUS) |
+| Off | Leave open |
+| Reactive | CW on the tone board (REACT) |
