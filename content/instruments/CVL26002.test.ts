@@ -7,9 +7,9 @@ const recordPath = join(process.cwd(), 'content/instruments', `${serial}.mdx`);
 const imagePath = `/images/instruments/${serial}/placeholder.svg`;
 
 describe('CVL26002 instrument record', () => {
-    it('records the completed one-off Coupeville and keeps it unpublished for review', () => {
+    it('publishes the completed one-off Coupeville with its approved placeholder', () => {
         const source = readFileSync(recordPath, 'utf8');
-        expect(source).toContain('publish: false');
+        expect(source).toContain('publish: true');
         expect(source).toContain("name: 'Coupeville Golden Mini ProBucker'");
         expect(source).toContain("completed: '2026'");
         expect(source).toContain(`src: '${imagePath}'`);
