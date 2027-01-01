@@ -38,8 +38,8 @@ describe('STR26002 owner record', () => {
         expect(source).toContain('<InstrumentSpec>');
         expect(source.match(/<Pickup position=/g)).toHaveLength(3);
         expect(source).toContain('brand="Fender" model="CuNiFe Stratocaster"');
-        expect(source).toContain('<Selector label="Pickup selector" positions={5}>');
-        expect(source).toContain('<Toggle label="Neck-add switch" type="SPST mini toggle">');
+        expect(source).toContain('<Selector label="Pickup selector" positions={5} slot="blade">');
+        expect(source).toContain('<Toggle label="Neck-add switch" type="SPST mini toggle" slot="mini-toggle">');
         expect(source).not.toMatch(/in.progress|planned|pending|under review|unfinished/i);
     });
 

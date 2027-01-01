@@ -1,3 +1,5 @@
+import type { ControlIllustration, ControlIllustrationConfig } from '@/lib/instruments/control-illustration-templates';
+
 export interface InstrumentSerial {
     serial: string;
     modelCode: string;
@@ -25,9 +27,12 @@ export interface InstrumentFrontmatter {
     dateLabel?: string;
     origin: string;
     theme: string;
+    illustration?: ControlIllustrationConfig;
     images: InstrumentImage[];
     related?: InstrumentRelatedLink;
     content: string;
 }
 
-export interface InstrumentRecord extends InstrumentFrontmatter, InstrumentSerial {}
+export interface InstrumentRecord extends InstrumentFrontmatter, InstrumentSerial {
+    controlIllustration?: ControlIllustration;
+}

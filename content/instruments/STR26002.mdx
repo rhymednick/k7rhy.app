@@ -5,6 +5,9 @@ completed: '2026-09-24'
 dateLabel: 'Built'
 origin: 'Built by Rhy Mednick in Coupeville, Washington.'
 theme: 'Fender CuNiFe Stratocaster pickups and a neck-add switch extend the familiar five-way selection with bridge-and-neck and all-three-pickup voices.'
+illustration:
+    body: s-type
+    template: s-type-two-knobs-mini-toggle
 images:
     - src: '/images/instruments/STR26002/front.jpg'
       alt: 'CuNiFe S-Type standing on a guitar stand beside a tweed amplifier: gloss white body, black pickguard, three white-capped single-coil pickups, and maple neck.'
@@ -44,21 +47,21 @@ images:
     </PickupConfiguration>
 
     <ControlLayout>
-        <Selector label="Pickup selector" positions={5}>
+        <Selector label="Pickup selector" positions={5} slot="blade">
             <SelectorPosition voice="Bridge">The brightest, most focused voice, with the firmest attack.</SelectorPosition>
             <SelectorPosition voice="Bridge + Middle">A glassy, percussive in-between sound; hum-canceling.</SelectorPosition>
             <SelectorPosition voice="Middle">A balanced, open voice between bridge bite and neck warmth.</SelectorPosition>
             <SelectorPosition voice="Middle + Neck">A warm, glassy in-between sound; hum-canceling.</SelectorPosition>
             <SelectorPosition voice="Neck">The warmest, roundest voice, with deep lows and sweet highs.</SelectorPosition>
         </Selector>
-        <Toggle label="Neck-add switch" type="SPST mini toggle">
+        <Toggle label="Neck-add switch" type="SPST mini toggle" slot="mini-toggle">
             <ToggleState state="Off" voice="Standard five-way">The five selector positions work as usual.</ToggleState>
             <ToggleState state="On" voice="Neck added" printDescription="Position 1 becomes bridge + neck; position 2 becomes all three pickups; position 3 matches position 4. Positions 4 and 5 are unchanged.">Position 1 becomes bridge and neck together: bridge definition with neck body. Position 2 becomes all three pickups, the widest and most open blend. Position 3 matches position 4. Positions 4 and 5 are unchanged.</ToggleState>
         </Toggle>
-        <Pot label="Master volume" mechanism="standard">
+        <Pot label="Master volume" mechanism="standard" slot="inner-knob">
             <PotPosition position="normal" voice="Master output">Sets the overall level and keeps its clarity as it is turned down.</PotPosition>
         </Pot>
-        <Pot label="Master tone" mechanism="standard">
+        <Pot label="Master tone" mechanism="standard" slot="outer-knob">
             <PotPosition position="normal" voice="Treble rolloff">Softens the highs in every pickup setting.</PotPosition>
         </Pot>
     </ControlLayout>
