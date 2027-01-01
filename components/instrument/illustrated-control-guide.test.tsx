@@ -31,6 +31,14 @@ describe('illustrated control guide', () => {
         expect(Number(middle?.getAttribute('height'))).toBeLessThan(Number(neck?.getAttribute('height')));
     });
 
+    it('renders compact mini-humbuckers around a distinct Gold Foil pickup', () => {
+        const fixture = sample.replace('type="humbucker" artwork="covered-humbucker"', 'type="mini-humbucker"').replace('<Pickup position="middle" type="lipstick" />', '<Pickup position="middle" type="gold-foil" />\n        <Pickup position="bridge" type="mini-humbucker" />');
+        const { container } = render(<GuitarControlDrawing illustration={buildControlIllustration('Preview', { body: 'coupeville', template: 'coupeville-lower-blade' }, fixture.replace('slot="selector"', 'slot="blade"'))} />);
+        expect(container.querySelector('[data-pickup="neck"] rect')).toHaveAttribute('height', '21');
+        expect(container.querySelector('[data-pickup="bridge"] rect')).toHaveAttribute('height', '21');
+        expect(container.querySelectorAll('[data-pickup="middle"] rect')).toHaveLength(2);
+    });
+
     it('links to server-renderable entries and focuses and highlights the tapped control without hiding other details', () => {
         render(
             <IllustratedControlGuide
@@ -87,7 +95,7 @@ describe('illustrated control guide', () => {
     it.each([
         ['s-type', 's-type-two-knobs-mini-toggle', 'blade', 'inner-knob', 'outer-knob', '<Toggle label="Auxiliary switch" slot="mini-toggle" />', 4],
         ['relay', 'relay-staggered', 'selector', 'upper-knob', 'lower-knob', '', 3],
-        ['coupeville', 'coupeville-upper-toggle', 'upper-toggle', 'upper-knob', 'middle-knob', '<HarmonicShaper slot="lower-knob" />', 4],
+        ['coupeville', 'coupeville-upper-toggle', 'upper-toggle', 'upper-knob', 'middle-knob', '<HarmonicShaper slot="lower-control" />', 4],
         ['coupeville', 'coupeville-lower-blade', 'blade', 'upper-knob', 'lower-knob', '', 3],
     ])('renders the %s body with the %s template', (body, template, selectorSlot, volumeSlot, toneSlot, extraControl, count) => {
         const fixture = sample.replace('slot="selector"', `slot="${selectorSlot}"`).replace('slot="upper-knob"', `slot="${volumeSlot}"`).replace('</ControlLayout>', `<Pot label="Master tone" slot="${toneSlot}" />\n${extraControl}\n</ControlLayout>`);

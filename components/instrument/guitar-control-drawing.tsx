@@ -2,23 +2,33 @@ import { drawingSize, guitarBodies, type ControlHardware, type ControlIllustrati
 
 const stringOffsets = [-17, -10, -3, 3, 10, 17];
 const poles = [-23, -14, -5, 5, 14, 23];
+const pickupGeometry = {
+    'single-coil': { width: 61, height: 16, radius: 7, rows: [0] },
+    'covered-single-coil': { width: 61, height: 16, radius: 7, rows: [0] },
+    humbucker: { width: 68, height: 31, radius: 4, rows: [-6, 6] },
+    'covered-humbucker': { width: 68, height: 31, radius: 4, rows: [-7] },
+    lipstick: { width: 61, height: 12, radius: 7, rows: [] },
+    filtertron: { width: 61, height: 25, radius: 4, rows: [-7, 7] },
+    'mini-humbucker': { width: 60, height: 21, radius: 4, rows: [-4] },
+    'gold-foil': { width: 62, height: 24, radius: 4, rows: [] },
+} satisfies Record<PickupArtwork, { width: number; height: number; radius: number; rows: number[] }>;
 
 function PickupDrawing({ artwork }: { artwork: PickupArtwork }) {
-    const filtertron = artwork === 'filtertron';
-    const wide = artwork === 'humbucker' || artwork === 'covered-humbucker' || filtertron;
-    const covered = artwork === 'covered-humbucker' || artwork === 'covered-single-coil';
-    const lipstick = artwork === 'lipstick';
-    const width = wide && !filtertron ? 68 : 61;
-    const height = filtertron ? 25 : wide ? 31 : lipstick ? 12 : 16;
-    const rows = wide && !covered ? (filtertron ? [-7, 7] : [-6, 6]) : lipstick ? [] : [covered && wide ? -7 : 0];
+    const { width, height, radius, rows } = pickupGeometry[artwork];
 
     return (
         <g className="stroke-slate-600 dark:stroke-slate-400" strokeWidth="1.4">
             <path d={`M${-width / 2 - 5} 0 H${width / 2 + 5}`} />
-            <rect x={-width / 2} y={-height / 2} width={width} height={height} rx={wide ? 4 : 7} className="fill-slate-50 dark:fill-slate-700" />
-            {wide && !covered && !filtertron && <path d="M-30 0H30" />}
-            {filtertron && <path d="M-24 0h17m14 0h17" strokeWidth="4" strokeLinecap="round" />}
-            {lipstick && <path d="M-24 -2H24" className="stroke-slate-400 dark:stroke-slate-500" />}
+            <rect x={-width / 2} y={-height / 2} width={width} height={height} rx={radius} className="fill-slate-50 dark:fill-slate-700" />
+            {artwork === 'humbucker' && <path d="M-30 0H30" />}
+            {artwork === 'filtertron' && <path d="M-24 0h17m14 0h17" strokeWidth="4" strokeLinecap="round" />}
+            {artwork === 'lipstick' && <path d="M-24 -2H24" className="stroke-slate-400 dark:stroke-slate-500" />}
+            {artwork === 'gold-foil' && (
+                <>
+                    <rect x="-25" y="-7" width="50" height="14" rx="2" className="fill-amber-100 dark:fill-amber-900" />
+                    <path d="M-22 -3H22M-22 0H22M-22 3H22" strokeWidth="0.7" className="stroke-amber-700 dark:stroke-amber-300" />
+                </>
+            )}
             {rows.flatMap((y) => poles.map((x) => <circle key={`${x},${y}`} cx={x} cy={y} r={1.7} className="fill-slate-600 dark:fill-slate-300" stroke="none" />))}
         </g>
     );

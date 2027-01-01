@@ -4,6 +4,9 @@ name: 'Coupeville Golden Mini ProBucker'
 completed: '2026'
 origin: 'Built by Rhy Mednick at K7RHY Resonance Lab.'
 theme: 'Two Mini ProBuckers provide the three familiar pickup settings. A separate switch adds the middle Gold Foil in parallel or series.'
+illustration:
+    body: coupeville
+    template: coupeville-upper-toggle
 images:
     - src: '/images/instruments/CVL26002/placeholder.svg'
       alt: 'Artwork placeholder for Coupeville Golden Mini ProBucker'
@@ -20,20 +23,20 @@ related:
     </PickupConfiguration>
 
     <ControlLayout>
-        <Selector label="Pickup selector" positions={3}>
+        <Selector label="Pickup selector" slot="upper-toggle" positions={3}>
             <SelectorPosition voice="Neck">Neck Mini ProBucker on its own.</SelectorPosition>
             <SelectorPosition voice="Neck + Bridge">Both Mini ProBuckers together in parallel.</SelectorPosition>
             <SelectorPosition voice="Bridge">Bridge Mini ProBucker on its own.</SelectorPosition>
         </Selector>
-        <Selector label="Gold Foil selector" positions={3}>
+        <Selector label="Gold Foil selector" slot="lower-control" hardware="mini-toggle" positions={3}>
             <SelectorPosition voice="Parallel Add">Blends the middle Gold Foil with the current pickup selection.</SelectorPosition>
             <SelectorPosition voice="Off">Disconnects the Gold Foil and leaves the main selection by itself.</SelectorPosition>
             <SelectorPosition voice="Series Add">Adds the middle Gold Foil in series for a stronger signal into the amp.</SelectorPosition>
         </Selector>
-        <Pot label="Master volume" mechanism="standard">
+        <Pot label="Master volume" slot="upper-knob" mechanism="standard">
             <PotPosition position="normal" voice="Overall level" printDescription="Sets output level for all pickup settings.">Sets the output level in every pickup setting. The Reactive treble bleed helps retain treble as you turn down.</PotPosition>
         </Pot>
-        <Pot label="Master tone" mechanism="standard">
+        <Pot label="Master tone" slot="middle-knob" mechanism="standard">
             <PotPosition position="normal" voice="Treble rolloff" printDescription="Rolls off treble across all pickup settings.">Turn down to roll off treble in any pickup setting.</PotPosition>
         </Pot>
     </ControlLayout>
