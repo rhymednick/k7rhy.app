@@ -2,7 +2,7 @@ import { defineCollection, defineConfig } from '@content-collections/core';
 import { z } from 'zod';
 import { validateInstrumentDocument } from './lib/instruments/validation';
 
-const instrumentSchema = z.object({
+export const instrumentSchema = z.object({
     kind: z.enum(['guitar', 'amplifier']).optional(),
     publish: z.boolean().optional().default(false),
     name: z.string().min(1),

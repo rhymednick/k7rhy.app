@@ -1,6 +1,9 @@
-import { readFileSync } from 'node:fs';
+// @vitest-environment node
+
+import { readdirSync, readFileSync } from 'node:fs';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
+import { instrumentSchema } from '@/content-collections';
 import type { InstrumentFrontmatter } from '@/types/instrument';
 import { buildControlIllustration } from './control-illustration';
 import { validateInstrumentDocument } from './validation';
@@ -28,6 +31,19 @@ function fixture(controls: string, pickups = pickup) {
 }
 
 describe('serial record control illustrations', () => {
+    it('validates every opted-in record from source, including unpublished records', () => {
+        // Collection transforms can drop invalid documents, so verify the input files before Next builds.
+        for (const path of readdirSync('content/instruments', { recursive: true })) {
+            if (!path.endsWith('.mdx')) continue;
+            const serial = path.slice(0, -4);
+            const data = record(serial);
+            if (!Object.hasOwn(data, 'illustration')) continue;
+            const parsed = instrumentSchema.safeParse(data);
+            if (!parsed.success) throw new Error(`${serial} has an invalid illustrated record: ${parsed.error.message}`);
+            expect(validateInstrumentDocument(serial, parsed.data).controlIllustration, serial).toBeDefined();
+        }
+    });
+
     it('shares the physical S-Type layout and preserves their different fourth controls', () => {
         const tomatillo = validateInstrumentDocument('STR26001', record('STR26001')).controlIllustration;
         const cunife = validateInstrumentDocument('STR26002', record('STR26002')).controlIllustration;
@@ -66,6 +82,7 @@ describe('serial record control illustrations', () => {
         [fixture(selector.replace('/>', 'markerY={441} />')), 'must be a finite number'],
         [fixture(selector, pickup.replace('type="humbucker"', 'type="unknown"')), 'unsupported pickup artwork'],
         [fixture(selector.replace('/>', 'hardware="knob" />')), 'unsupported hardware'],
+        [fixture(`${selector}\n{${tone}}`), 'ControlLayout requires literal MDX component children'],
     ])('reports invalid illustration bindings on unpublished records', (content, error) => {
         const data = { ...record('REX26001'), content, publish: false, illustration: config };
         expect(() => validateInstrumentDocument('REX26001', data)).toThrow(`REX26001 control illustration: `);

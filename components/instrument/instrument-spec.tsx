@@ -147,6 +147,7 @@ export function ControlLayout({ children, illustration }: { children: React.Reac
     });
 
     if (controls.length === 0) throw new Error('ControlLayout requires at least one supported control');
+    if (illustration && controls.length !== illustration.controls.length) throw new Error('Control layout and illustration must map the same controls');
 
     const entries = illustration?.controls.map((marker) => {
         const control = controls.find(({ props }) => props.slot === marker.slot);

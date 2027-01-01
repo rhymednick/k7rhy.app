@@ -16,6 +16,13 @@ function elements(children: RootContent[]) {
     return children.filter((child): child is MdxJsxFlowElement => child.type === 'mdxJsxFlowElement');
 }
 
+function literalChildren(node: MdxJsxFlowElement, fail: (message: string) => never) {
+    const children = node.children.filter((child) => child.type !== 'mdxFlowExpression' || child.data?.estree?.body.length !== 0);
+    const literal = elements(children);
+    if (literal.length !== children.length) fail(`${node.name} requires literal MDX component children`);
+    return literal;
+}
+
 function attribute(node: MdxJsxFlowElement, name: string) {
     return node.attributes.find((attribute) => attribute.type === 'mdxJsxAttribute' && attribute.name === name)?.value;
 }
@@ -48,12 +55,19 @@ export function buildControlIllustration(serial: string, config: ControlIllustra
     const template = controlTemplates[config.template as keyof typeof controlTemplates];
     if (template.body !== bodyName) fail(`template "${config.template}" is incompatible with "${bodyName}"`);
 
-    const specs = elements(remark().use(remarkMdx).parse(content).children).filter((element) => element.name === 'InstrumentSpec');
+    let document;
+    try {
+        document = remark().use(remarkMdx).parse(content);
+    } catch (error) {
+        return fail(error instanceof Error ? error.message : 'invalid MDX');
+    }
+    const specs = elements(document.children).filter((element) => element.name === 'InstrumentSpec');
     const spec = specs[0];
     if (specs.length !== 1 || !spec) return fail('requires exactly one InstrumentSpec');
-    const configurations = elements(spec.children).filter((element) => element.name === 'PickupConfiguration');
-    const layouts = elements(spec.children).filter((element) => element.name === 'ControlLayout');
-    if (configurations.length !== 1 || layouts.length !== 1) return fail('requires exactly one PickupConfiguration and ControlLayout');
+    const sections = literalChildren(spec, fail);
+    const configurations = sections.filter((element) => element.name === 'PickupConfiguration');
+    const layouts = sections.filter((element) => element.name === 'ControlLayout');
+    if (sections.length !== 2 || configurations.length !== 1 || layouts.length !== 1) return fail('requires exactly one PickupConfiguration and ControlLayout');
 
     const coordinate = (node: MdxJsxFlowElement, key: string, fallback: number, max: number) => numberAttribute(node, key, fallback, 0, max, fail);
     const place = (node: MdxJsxFlowElement, base: { x: number; y: number; rotation: number }) => ({
@@ -63,7 +77,7 @@ export function buildControlIllustration(serial: string, config: ControlIllustra
     });
 
     const occupiedPickups = new Set<string>();
-    const pickups = elements(configurations[0].children).map((node) => {
+    const pickups = literalChildren(configurations[0], fail).map((node) => {
         if (node.name !== 'Pickup') return fail(`unsupported pickup element "${node.name}"`);
         if (node.attributes.some(({ type }) => type === 'mdxJsxExpressionAttribute')) return fail('pickup attributes must be declared explicitly');
         const configuredPosition = textAttribute(node, 'position', fail);
@@ -77,7 +91,7 @@ export function buildControlIllustration(serial: string, config: ControlIllustra
     });
 
     const occupiedSlots = new Map<string, Omit<IllustratedControl, 'number'>>();
-    for (const node of elements(layouts[0].children)) {
+    for (const node of literalChildren(layouts[0], fail)) {
         if (node.attributes.some(({ type }) => type === 'mdxJsxExpressionAttribute')) return fail('control attributes must be declared explicitly');
         const supportedHardware = controlTypes[node.name ?? ''];
         if (!Object.hasOwn(controlTypes, node.name ?? '') || !supportedHardware) return fail(`unsupported control "${node.name}"`);

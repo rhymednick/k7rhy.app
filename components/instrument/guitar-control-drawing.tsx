@@ -4,18 +4,20 @@ const stringOffsets = [-17, -10, -3, 3, 10, 17];
 const poles = [-23, -14, -5, 5, 14, 23];
 
 function PickupDrawing({ artwork }: { artwork: PickupArtwork }) {
-    const wide = artwork === 'humbucker' || artwork === 'covered-humbucker' || artwork === 'filtertron';
+    const filtertron = artwork === 'filtertron';
+    const wide = artwork === 'humbucker' || artwork === 'covered-humbucker' || filtertron;
     const covered = artwork === 'covered-humbucker' || artwork === 'covered-single-coil';
     const lipstick = artwork === 'lipstick';
-    const width = wide ? 68 : 61;
-    const height = wide ? 31 : lipstick ? 12 : 16;
-    const rows = wide && !covered ? [-6, 6] : lipstick ? [] : [covered && wide ? -7 : 0];
+    const width = wide && !filtertron ? 68 : 61;
+    const height = filtertron ? 25 : wide ? 31 : lipstick ? 12 : 16;
+    const rows = wide && !covered ? (filtertron ? [-7, 7] : [-6, 6]) : lipstick ? [] : [covered && wide ? -7 : 0];
 
     return (
         <g className="stroke-slate-600 dark:stroke-slate-400" strokeWidth="1.4">
             <path d={`M${-width / 2 - 5} 0 H${width / 2 + 5}`} />
             <rect x={-width / 2} y={-height / 2} width={width} height={height} rx={wide ? 4 : 7} className="fill-slate-50 dark:fill-slate-700" />
-            {wide && !covered && <path d="M-30 0H30" />}
+            {wide && !covered && !filtertron && <path d="M-30 0H30" />}
+            {filtertron && <path d="M-24 0h17m14 0h17" strokeWidth="4" strokeLinecap="round" />}
             {lipstick && <path d="M-24 -2H24" className="stroke-slate-400 dark:stroke-slate-500" />}
             {rows.flatMap((y) => poles.map((x) => <circle key={`${x},${y}`} cx={x} cy={y} r={1.7} className="fill-slate-600 dark:fill-slate-300" stroke="none" />))}
         </g>

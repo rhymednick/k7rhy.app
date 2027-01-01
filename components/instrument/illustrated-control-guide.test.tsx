@@ -21,6 +21,16 @@ const illustration = buildControlIllustration('Relay preview', { body: 'relay', 
 describe('illustrated control guide', () => {
     afterEach(() => vi.unstubAllGlobals());
 
+    it('distinguishes the Filter’Tron-style housing from a full-size humbucker', () => {
+        const fixture = sample.replace('type="lipstick"', 'type="filtertron"');
+        const { container } = render(<GuitarControlDrawing illustration={buildControlIllustration('Preview', { body: 'relay', template: 'relay-staggered' }, fixture)} />);
+        const neck = container.querySelector('[data-pickup="neck"] rect');
+        const middle = container.querySelector('[data-pickup="middle"] rect');
+        expect(neck).toBeInTheDocument();
+        expect(middle).toBeInTheDocument();
+        expect(Number(middle?.getAttribute('height'))).toBeLessThan(Number(neck?.getAttribute('height')));
+    });
+
     it('links to server-renderable entries and focuses and highlights the tapped control without hiding other details', () => {
         render(
             <IllustratedControlGuide

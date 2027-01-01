@@ -1,6 +1,12 @@
 import { expect, it } from 'vitest';
 import { buildLayoutPreview, layoutPreviews } from './layouts';
 
+it.each(layoutPreviews)('validates $name with the serial record illustration rules', (fixture) => {
+    const illustration = buildLayoutPreview(fixture);
+    expect(illustration.pickups).toHaveLength(3);
+    expect(illustration.controls.length).toBeGreaterThanOrEqual(3);
+});
+
 it('shares the outboard selector and staggered knob spacing across the three-knob Coupevilles', () => {
     const [first, second] = layoutPreviews.filter(({ id }) => id === 'coupeville-a' || id === 'coupeville-c').map(buildLayoutPreview);
     const positions = first.controls.map(({ placement }) => placement);
