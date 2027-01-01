@@ -23,11 +23,11 @@ describe('CVL26002 instrument record', () => {
         expect(source).toContain('position="middle" type="gold-foil" brand="GFS" model="Gold Foil"');
         expect(source).toContain('position="bridge" type="mini-humbucker" brand="Epiphone" model="Mini ProBucker"');
 
-        const selectors = [...source.matchAll(/<Selector label="([^"]+)" positions=\{3\}>([\s\S]*?)<\/Selector>/g)];
+        const selectors = [...source.matchAll(/<Selector label="([^"]+)" [^>]* positions=\{3\}>([\s\S]*?)<\/Selector>/g)];
         expect(selectors.map((match) => match[1])).toEqual(['Pickup selector', 'Gold Foil selector']);
         expect([...selectors[0][2].matchAll(/<SelectorPosition voice="([^"]+)">/g)].map((match) => match[1])).toEqual(['Neck', 'Neck + Bridge', 'Bridge']);
         expect([...selectors[1][2].matchAll(/<SelectorPosition voice="([^"]+)">/g)].map((match) => match[1])).toEqual(['Parallel Add', 'Off', 'Series Add']);
-        expect([...source.matchAll(/<Pot label="([^"]+)" mechanism="standard">/g)].map((match) => match[1])).toEqual(['Master volume', 'Master tone']);
+        expect([...source.matchAll(/<Pot label="([^"]+)"[^>]* mechanism="standard">/g)].map((match) => match[1])).toEqual(['Master volume', 'Master tone']);
 
         for (const detail of ['3P3T', '47 kΩ', '500 kΩ audio-taper', '22 nF', '150 kΩ resistor and 1 nF capacitor in series', 'volume wiper to the tone pot’s clockwise terminal']) {
             expect(source).toContain(detail);

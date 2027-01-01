@@ -34,7 +34,7 @@ export const layoutPreviews: LayoutPreview[] = [
         controls: `<Selector label="Upper-left toggle" slot="upper-toggle" />
             <Pot label="Upper knob" slot="upper-knob" />
             <Pot label="Middle knob" slot="middle-knob" />
-            <PositionControl label="Lower numbered dial" slot="lower-knob" />`,
+            <PositionControl label="Lower numbered dial" slot="lower-control" />`,
     },
     {
         id: 'coupeville-b',
@@ -59,7 +59,7 @@ export const layoutPreviews: LayoutPreview[] = [
         controls: `<Selector label="Upper-left toggle" slot="upper-toggle" />
             <Pot label="Upper knob" slot="upper-knob" />
             <Pot label="Middle knob" slot="middle-knob" />
-            <Pot label="Lower knob" slot="lower-knob" />`,
+            <Pot label="Lower knob" slot="lower-control" />`,
     },
 ];
 

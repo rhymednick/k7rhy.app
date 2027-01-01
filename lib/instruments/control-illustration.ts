@@ -5,7 +5,7 @@ import remarkMdx from 'remark-mdx';
 import { controlHardware, controlTemplates, drawingSize, guitarBodies, pickupArtwork, pickupPositions, type ControlHardware, type ControlIllustration, type ControlIllustrationConfig, type GuitarBodyName, type IllustratedControl } from './control-illustration-templates';
 
 const controlTypes: Record<string, readonly ControlHardware[]> = {
-    Selector: ['blade', 'toggle', 'rotary'],
+    Selector: ['blade', 'toggle', 'mini-toggle', 'rotary'],
     Pot: ['knob'],
     Toggle: ['toggle', 'mini-toggle'],
     PositionControl: ['rotary'],

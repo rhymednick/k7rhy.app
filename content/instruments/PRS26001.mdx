@@ -5,6 +5,9 @@ completed: '2026'
 dateLabel: 'Modified'
 origin: 'A 2024-production PRS SE Custom 24 Burled Ash Limited Edition, upgraded and individually voiced by K7RHY Resonance Lab in 2026.'
 theme: 'Warm Alnico II authority, partial-split snap, and a one-pull tone bypass—voiced for blues, funk, soul, folk, jazz, yacht rock, and expressive clean-to-edge-of-breakup playing.'
+illustration:
+    body: prs-custom-24
+    template: prs-custom-24-lower-blade
 images:
     - src: '/images/instruments/PRS26001/front.jpg'
       alt: 'Natural-finish PRS SE Custom 24 Burled Ash reference guitar, full front view'
@@ -23,17 +26,17 @@ images:
     </PickupConfiguration>
 
     <ControlLayout>
-        <Selector label="Pickup selector" positions={5}>
+        <Selector label="Pickup selector" slot="blade" positions={5}>
             <SelectorPosition voice="Bridge — Full Punch">The full bridge humbucker: firm lows, a rounded attack, and enough output for rhythm or lead.</SelectorPosition>
             <SelectorPosition voice="Bridge Partial Split — Snap">The bridge pickup partly split: brighter and quicker than the full humbucker, with more body than a hard split.</SelectorPosition>
             <SelectorPosition voice="Both Partial Splits — Money Funk">Both pickups partly split and played together: open, percussive, and airy.</SelectorPosition>
             <SelectorPosition voice="Neck Partial Split — Touch Voice">The neck pickup partly split: open and responsive like a single coil, but with more body.</SelectorPosition>
             <SelectorPosition voice="Neck — Warm Voice">The full neck humbucker: warm, articulate, and expressive.</SelectorPosition>
         </Selector>
-        <Pot label="Master volume" mechanism="standard">
+        <Pot label="Master volume" slot="upper-knob" mechanism="standard">
             <PotPosition position="normal" voice="Master output">Sets the overall level. A treble bleed keeps the highs as you turn it down.</PotPosition>
         </Pot>
-        <Pot label="Master tone" mechanism="push-pull">
+        <Pot label="Master tone" slot="lower-knob" mechanism="push-pull">
             <PotPosition position="down" voice="Tone on">The tone control rolls off treble as usual, in every selector position.</PotPosition>
             <PotPosition position="up" voice="Tone bypass" printDescription="Takes the tone control out: full brightness, and the knob has no effect. Push down to return to the knob's setting.">Takes the tone control out of the circuit for full brightness; the knob has no effect. Push it back down to return to wherever the knob was set, so the knob works like a preset.</PotPosition>
         </Pot>

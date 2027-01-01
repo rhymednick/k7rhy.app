@@ -12,7 +12,7 @@ export type DrawingPlacement = DrawingPoint & {
 export const pickupPositions = ['neck', 'middle', 'bridge'] as const;
 export type PickupPosition = (typeof pickupPositions)[number];
 
-export const pickupArtwork = ['single-coil', 'covered-single-coil', 'humbucker', 'covered-humbucker', 'lipstick', 'filtertron'] as const;
+export const pickupArtwork = ['single-coil', 'covered-single-coil', 'humbucker', 'covered-humbucker', 'lipstick', 'filtertron', 'mini-humbucker', 'gold-foil'] as const;
 export type PickupArtwork = (typeof pickupArtwork)[number];
 
 export const controlHardware = ['knob', 'blade', 'toggle', 'mini-toggle', 'rotary'] as const;
@@ -43,6 +43,14 @@ export const guitarBodies = {
         neckEnd: 149,
         bridgeY: 316,
         pickups: { neck: { x: 162, y: 172, rotation: 0 }, middle: { x: 162, y: 224, rotation: 0 }, bridge: { x: 162, y: 273, rotation: 0 } },
+    },
+    'prs-custom-24': {
+        label: 'PRS Custom 24',
+        outline: 'M140 137 C120 145 87 125 77 110 C64 92 73 63 58 58 C40 51 30 79 33 107 C36 137 58 157 58 192 C59 227 40 258 24 294 C8 327 7 368 23 395 C42 428 94 434 159 426 C224 419 277 392 285 352 C293 312 268 279 251 249 C229 214 220 184 231 157 C242 132 254 112 246 95 C239 82 228 87 218 106 C209 125 196 137 184 135 Z',
+        trim: [],
+        neckEnd: 154,
+        bridgeY: 292,
+        pickups: { neck: { x: 162, y: 172, rotation: 0 }, middle: { x: 162, y: 207, rotation: 0 }, bridge: { x: 162, y: 245, rotation: 0 } },
     },
     coupeville: {
         label: 'Coupeville',
@@ -83,7 +91,11 @@ export const controlTemplates = {
     },
     'coupeville-upper-toggle': {
         body: 'coupeville',
-        slots: [slot('upper-toggle', 'toggle', 69, 125, 31, 125), slot('upper-knob', 'knob', 232, 309, 328, 287), slot('middle-knob', 'knob', 249, 352, 328, 346), slot('lower-knob', 'knob', 249, 395, 328, 405)],
+        slots: [slot('upper-toggle', 'toggle', 69, 125, 31, 125), slot('upper-knob', 'knob', 232, 309, 328, 287), slot('middle-knob', 'knob', 249, 352, 328, 346), slot('lower-control', 'knob', 249, 395, 328, 405)],
+    },
+    'prs-custom-24-lower-blade': {
+        body: 'prs-custom-24',
+        slots: [slot('blade', 'blade', 242, 313, 328, 304, -26), slot('upper-knob', 'knob', 226, 254, 328, 245), slot('lower-knob', 'knob', 207, 346, 328, 363)],
     },
     'coupeville-lower-blade': {
         body: 'coupeville',

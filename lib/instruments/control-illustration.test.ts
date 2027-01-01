@@ -33,7 +33,7 @@ function fixture(controls: string, pickups = pickup) {
 describe('serial record control illustrations', () => {
     it('validates every opted-in record from source, including unpublished records', () => {
         // Collection transforms can drop invalid documents, so verify the input files before Next builds.
-        for (const path of readdirSync('content/instruments', { recursive: true })) {
+        for (const path of readdirSync('content/instruments', { recursive: true, encoding: 'utf8' })) {
             if (!path.endsWith('.mdx')) continue;
             const serial = path.slice(0, -4);
             const data = record(serial);
@@ -54,6 +54,33 @@ describe('serial record control illustrations', () => {
         expect(cunife?.controls[3]).toMatchObject({ number: 4, label: 'Neck-add switch', hardware: 'mini-toggle' });
     });
 
+    it('maps the published Gold Foil and PRS controls to their physical hardware', () => {
+        const gold = validateInstrumentDocument('CVL26002', record('CVL26002')).controlIllustration;
+        const prs = validateInstrumentDocument('PRS26001', record('PRS26001')).controlIllustration;
+        expect(gold?.body).toBe('coupeville');
+        expect(gold?.pickups.map(({ position, artwork }) => [position, artwork])).toEqual([
+            ['neck', 'mini-humbucker'],
+            ['middle', 'gold-foil'],
+            ['bridge', 'mini-humbucker'],
+        ]);
+        expect(gold?.controls.map(({ slot, label, hardware }) => [slot, label, hardware])).toEqual([
+            ['upper-toggle', 'Pickup selector', 'toggle'],
+            ['upper-knob', 'Master volume', 'knob'],
+            ['middle-knob', 'Master tone', 'knob'],
+            ['lower-control', 'Gold Foil selector', 'mini-toggle'],
+        ]);
+        expect(prs?.body).toBe('prs-custom-24');
+        expect(prs?.pickups.map(({ position, artwork }) => [position, artwork]).sort()).toEqual([
+            ['bridge', 'humbucker'],
+            ['neck', 'humbucker'],
+        ]);
+        expect(prs?.controls.map(({ slot, label, hardware }) => [slot, label, hardware])).toEqual([
+            ['blade', 'Pickup selector', 'blade'],
+            ['upper-knob', 'Master volume', 'knob'],
+            ['lower-knob', 'Master tone', 'knob'],
+        ]);
+    });
+
     it('orders occupied template slots independently of the MDX order and accepts placement adjustments', () => {
         const illustration = buildControlIllustration('Relay preview', config, fixture(`${tone}\n${selector}\n${volume.replace('/>', 'x={234} markerY={284} />')}`));
         expect(illustration.controls.map(({ slot, number }) => [slot, number])).toEqual([
@@ -65,7 +92,7 @@ describe('serial record control illustrations', () => {
     });
 
     it('supports both Coupeville switch placements, optional slots, and the rotary harmonic shaper', () => {
-        const upper = buildControlIllustration('Coupeville A', { body: 'coupeville', template: 'coupeville-upper-toggle' }, fixture(`<Selector label="Pickup selector" slot="upper-toggle" positions={3} />\n${volume}\n<HarmonicShaper slot="lower-knob" />`));
+        const upper = buildControlIllustration('Coupeville A', { body: 'coupeville', template: 'coupeville-upper-toggle' }, fixture(`<Selector label="Pickup selector" slot="upper-toggle" positions={3} />\n${volume}\n<HarmonicShaper slot="lower-control" />`));
         const lower = buildControlIllustration('Coupeville B', { body: 'coupeville', template: 'coupeville-lower-blade' }, fixture(`${volume}\n${selector.replace('slot="selector"', 'slot="blade"')}\n${tone}`));
         expect(upper.controls.map(({ number, hardware }) => [number, hardware])).toEqual([
             [1, 'toggle'],
