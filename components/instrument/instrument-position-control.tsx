@@ -1,4 +1,5 @@
 import React from 'react';
+import { InstrumentControlTitle, type InstrumentControlMarker } from './instrument-control-title';
 import { HARMONIC_SHAPER_POSITION_DESCRIPTIONS, HARMONIC_SHAPER_PURPOSE } from '@/config/harmonic-shaper';
 
 export interface PositionControlPositionProps {
@@ -24,7 +25,7 @@ function positionChildren(children: React.ReactNode, parent: string): React.Reac
     return positions;
 }
 
-export function PositionControl({ label, purpose, controlType = '6-position selector', children }: { label: string; purpose: string; controlType?: string; children: React.ReactNode }) {
+export function PositionControl({ label, purpose, controlType = '6-position selector', children, marker }: { label: string; purpose: string; controlType?: string; children: React.ReactNode; marker?: InstrumentControlMarker }) {
     requireText(label, 'label', 'PositionControl');
     requireText(purpose, 'purpose', label);
     const positions = positionChildren(children, label);
@@ -33,7 +34,7 @@ export function PositionControl({ label, purpose, controlType = '6-position sele
     return (
         <article className="rounded-xl border border-border/60 p-4">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-semibold">{label}</h3>
+                <InstrumentControlTitle label={label} marker={marker} />
                 <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{controlType}</span>
             </div>
             <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{purpose}</p>
@@ -57,11 +58,11 @@ export function PositionControlPosition({ description, technicalReference, index
     );
 }
 
-export function HarmonicShaper({ children }: { children: React.ReactNode }) {
+export function HarmonicShaper({ children, marker }: { children: React.ReactNode; marker?: InstrumentControlMarker }) {
     const positions = positionChildren(children, 'Harmonic Shaper');
 
     return (
-        <PositionControl label="Harmonic Shaper" purpose={HARMONIC_SHAPER_PURPOSE} controlType="6-position rotary switch">
+        <PositionControl label="Harmonic Shaper" purpose={HARMONIC_SHAPER_PURPOSE} controlType="6-position rotary switch" marker={marker}>
             {positions.map((position, index) => React.cloneElement(position, { description: HARMONIC_SHAPER_POSITION_DESCRIPTIONS[index], key: `harmonic-shaper-${index}` }))}
         </PositionControl>
     );

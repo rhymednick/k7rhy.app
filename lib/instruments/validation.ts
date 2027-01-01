@@ -1,9 +1,10 @@
 import { existsSync } from 'fs';
 import { join } from 'path';
-import type { InstrumentFrontmatter } from '@/types/instrument';
+import type { InstrumentFrontmatter, InstrumentRecord, InstrumentSerial } from '@/types/instrument';
 import { parseInstrumentSerial } from './serial';
+import { buildControlIllustration } from './control-illustration';
 
-export function validateInstrumentDocument(path: string, data: InstrumentFrontmatter) {
+export function validateInstrumentDocument(path: string, data: InstrumentFrontmatter): InstrumentSerial & Pick<InstrumentRecord, 'controlIllustration'> {
     const serialData = parseInstrumentSerial(path);
 
     if (data.images.length === 0) {
@@ -45,5 +46,7 @@ export function validateInstrumentDocument(path: string, data: InstrumentFrontma
         }
     }
 
-    return serialData;
+    if (!data.illustration) return serialData;
+    if (data.kind === 'amplifier') throw new Error(`${serialData.serial} control illustration requires a guitar`);
+    return { ...serialData, controlIllustration: buildControlIllustration(serialData.serial, data.illustration, data.content) };
 }

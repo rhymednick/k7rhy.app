@@ -18,6 +18,12 @@ Use `$author-instrument-record` as the primary method for creating or updating a
 
 `REX` means Relay Example. Reserve `RLY` for real Relay prototypes that are sold. `CVL` sequences every Coupeville instrument completed in the same year regardless of submodel. If an issued instrument is destroyed or unavailable, retain a permanent record for its serial so the sequence remains complete.
 
+## Illustrated guitar controls
+
+Add optional `illustration` frontmatter with `body` and `template`, and give each MDX control its physical `slot`. Use the same [template definitions](../../lib/instruments/control-illustration-templates.ts) for instruments with the same arrangement. Tomatillo and CuNiFe show how a shared mini-toggle slot can carry different control functions. The descriptions and operating states stay in the existing control entries.
+
+Pickups use their recorded `position` and `type` by default. Set `artwork` to override visible casing, and `hardware` on a control when the template's physical symbol differs from the actual installation. Optional `x`, `y`, and `rotation` adjust a pickup or control in drawing coordinates. On controls, `markerX` and `markerY` move the corresponding callout. Verify each illustrated part and callout against an exact-instrument photo before opting in. See the [illustrated controls spec](../../docs/superpowers/specs/2026-12-31-illustrated-serial-record-controls-design.md).
+
 ## Amplifiers
 
 Use `kind: amplifier` and an `AmplifierSpec` map of labeled sections/details for

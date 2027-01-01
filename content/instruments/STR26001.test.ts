@@ -43,8 +43,8 @@ describe('STR26001 owner record', () => {
         expect(source).toContain('6.19 kΩ');
         expect(source).toContain('5.92 kΩ');
         expect(source).toContain('5.9 kΩ');
-        expect(source).toContain('<Selector label="Pickup selector" positions={5}>');
-        expect(source).toContain('<Toggle label="Series switch" type="DPDT mini toggle">');
+        expect(source).toContain('<Selector label="Pickup selector" positions={5} slot="blade">');
+        expect(source).toContain('<Toggle label="Series switch" type="DPDT mini toggle" slot="mini-toggle">');
         expect(source).toContain('hum-canceling');
         expect(source).not.toMatch(/in.progress|planned|pending|under review|unfinished/i);
     });

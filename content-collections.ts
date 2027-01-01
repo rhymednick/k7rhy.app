@@ -11,6 +11,7 @@ const instrumentSchema = z.object({
     dateLabel: z.string().min(1).optional(),
     origin: z.string().min(1),
     theme: z.string().min(1),
+    illustration: z.object({ body: z.string(), template: z.string() }).strict().optional(),
     images: z.array(
         z.object({
             src: z.string().min(1),
