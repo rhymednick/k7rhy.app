@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title description">
+    <title id="title">Coupeville Golden Mini ProBucker image placeholder</title>
+    <desc id="description">Gold and navy typography identifying the instrument until its photograph is available.</desc>
+    <rect width="1600" height="1200" fill="#102032" />
+    <rect x="112" y="106" width="1376" height="988" rx="24" fill="none" stroke="#516174" stroke-width="2" />
+    <path d="M112 312h1376M112 902h1376" stroke="#516174" stroke-width="2" />
+    <g text-anchor="middle">
+        <text x="800" y="226" fill="#c5d1de" font-family="Menlo, monospace" font-size="32" letter-spacing="7">K7RHY RESONANCE LAB</text>
+        <text x="800" y="532" fill="#f4d398" font-family="Georgia, serif" font-size="106">Coupeville</text>
+        <text x="800" y="655" fill="#f4f2ec" font-family="Arial, sans-serif" font-size="82" font-weight="700">Golden Mini ProBucker</text>
+        <text x="800" y="773" fill="#f4d398" font-family="Menlo, monospace" font-size="32" letter-spacing="7">CVL26002</text>
+        <text x="800" y="1010" fill="#c5d1de" font-family="Arial, sans-serif" font-size="35">Image placeholder</text>
+    </g>
+</svg>
