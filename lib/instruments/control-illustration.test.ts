@@ -68,7 +68,7 @@ describe('serial record control illustrations', () => {
             ['upper-toggle', 'Pickup selector', 'toggle'],
             ['upper-knob', 'Master volume', 'knob'],
             ['middle-knob', 'Master tone', 'knob'],
-            ['lower-control', 'Gold Foil selector', 'mini-toggle'],
+            ['lower-control', 'Gold Foil toggle', 'mini-toggle'],
         ]);
         expect(prs?.body).toBe('prs-custom-24');
         expect(prs?.pickups.map(({ position, artwork }) => [position, artwork]).sort()).toEqual([
