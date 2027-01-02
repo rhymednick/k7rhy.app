@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import type { ControlIllustration } from '@/lib/instruments/control-illustration-templates';
 import '@testing-library/jest-dom/vitest';
 import { PrintHarmonicShaper, PrintPositionControlPosition } from './instrument-print-position-control';
 import { PrintControlLayout, PrintInstrumentSpec, PrintPickup, PrintPickupConfiguration, PrintPickupDetail, PrintPot, PrintPotPosition, PrintSelector, PrintSelectorPosition, PrintToggle, PrintToggleState } from './instrument-print-spec';
@@ -35,6 +36,7 @@ describe('compact instrument print components', () => {
             </PrintInstrumentSpec>
         );
 
+        expect(screen.queryByRole('img')).not.toBeInTheDocument();
         expect(screen.getByText('1')).toBeInTheDocument();
         expect(screen.getByText('2')).toBeInTheDocument();
         expect(screen.getByText('3')).toBeInTheDocument();
@@ -43,6 +45,36 @@ describe('compact instrument print components', () => {
         expect(screen.getByText('Seymour Duncan APH-1b Alnico II Pro')).toBeInTheDocument();
         expect(screen.getByText('Seymour Duncan APH-1n Alnico II Pro')).toBeInTheDocument();
         expect(screen.queryByText('Magnet')).not.toBeInTheDocument();
+    });
+
+    it('prints a numbered static diagram with the same control names and no interactive markers', () => {
+        const illustration: ControlIllustration = {
+            body: 'coupeville',
+            pickups: [],
+            controls: [{ slot: 'upper-knob', number: 1, label: 'Master volume', hardware: 'knob', placement: { x: 230, y: 310, rotation: 0 }, marker: { x: 325, y: 300 } }],
+        };
+        const { container } = render(
+            <PrintInstrumentSpec illustration={illustration}>
+                <PrintPickupConfiguration>
+                    <PrintPickup position="neck" type="humbucker" brand="Epiphone" model="Mini ProBucker" />
+                </PrintPickupConfiguration>
+                <PrintControlLayout>
+                    <PrintPot label="Master volume" mechanism="standard">
+                        <PrintPotPosition position="normal" voice="Master output">
+                            Sets output level.
+                        </PrintPotPosition>
+                    </PrintPot>
+                </PrintControlLayout>
+            </PrintInstrumentSpec>
+        );
+
+        const diagram = container.querySelector('[data-print-control-illustration]');
+        expect(diagram).toBeInTheDocument();
+        expect(diagram).toHaveTextContent('1');
+        expect(diagram).toHaveTextContent('Master volume');
+        expect(diagram?.querySelector('svg text')).toHaveTextContent('1');
+        expect(diagram?.querySelector('a, button, [tabindex]')).toBeNull();
+        expect(screen.getByText('Sets output level.')).toBeInTheDocument();
     });
 
     it('accepts the compact Harmonic Shaper in the control layout', () => {

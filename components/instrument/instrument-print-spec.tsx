@@ -1,4 +1,6 @@
 import React from 'react';
+import type { ControlIllustration } from '@/lib/instruments/control-illustration-templates';
+import { GuitarControlDrawing } from './guitar-control-drawing';
 import { PrintHarmonicShaper, PrintPositionControl } from './instrument-print-position-control';
 
 type SelectorCount = 3 | 5;
@@ -48,7 +50,7 @@ function elementChildren<P>(children: React.ReactNode, type: React.ComponentType
     return result;
 }
 
-export function PrintInstrumentSpec({ children }: { children: React.ReactNode }) {
+export function PrintInstrumentSpec({ children, illustration }: { children: React.ReactNode; illustration?: ControlIllustration }) {
     const pickups: React.ReactElement[] = [];
     const controls: React.ReactElement[] = [];
     React.Children.forEach(children, (child) => {
@@ -62,7 +64,26 @@ export function PrintInstrumentSpec({ children }: { children: React.ReactNode })
 
     return (
         <section data-print-instrument-spec className="space-y-2">
-            {controls[0]}
+            {illustration ? (
+                <div className="print-illustrated-controls">
+                    <figure data-print-control-illustration aria-label="Control locations" className="min-w-0 rounded-lg border border-slate-300 bg-sky-50/70 p-1.5 text-slate-900">
+                        <GuitarControlDrawing illustration={illustration} numbered />
+                        <figcaption>
+                            <ol className="space-y-0.5 px-1 pb-1 text-[8pt] leading-tight">
+                                {illustration.controls.map(({ slot, label, number }) => (
+                                    <li key={slot} className="flex gap-1.5">
+                                        <span className="font-mono font-bold text-sky-900">{number}</span>
+                                        <span>{label}</span>
+                                    </li>
+                                ))}
+                            </ol>
+                        </figcaption>
+                    </figure>
+                    {controls[0]}
+                </div>
+            ) : (
+                controls[0]
+            )}
             {pickups[0]}
         </section>
     );

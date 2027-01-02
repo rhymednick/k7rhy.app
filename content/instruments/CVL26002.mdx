@@ -3,7 +3,7 @@ publish: true
 name: 'Coupeville Golden Mini ProBucker'
 completed: '2026'
 origin: 'Built by Rhy Mednick at K7RHY Resonance Lab.'
-theme: 'Two Mini ProBuckers provide the three familiar pickup settings. A separate switch adds the middle Gold Foil in parallel or series.'
+theme: 'Two Mini ProBuckers provide the three familiar pickup settings. A separate toggle brings in the middle Gold Foil in series with any of those settings.'
 illustration:
     body: coupeville
     template: coupeville-upper-toggle
@@ -28,11 +28,10 @@ related:
             <SelectorPosition voice="Neck + Bridge">Both Mini ProBuckers together in parallel.</SelectorPosition>
             <SelectorPosition voice="Bridge">Bridge Mini ProBucker on its own.</SelectorPosition>
         </Selector>
-        <Selector label="Gold Foil selector" slot="lower-control" hardware="mini-toggle" positions={3}>
-            <SelectorPosition voice="Parallel Add">Blends the middle Gold Foil with the current pickup selection.</SelectorPosition>
-            <SelectorPosition voice="Off">Disconnects the Gold Foil and leaves the main selection by itself.</SelectorPosition>
-            <SelectorPosition voice="Series Add">Adds the middle Gold Foil in series for a stronger signal into the amp.</SelectorPosition>
-        </Selector>
+        <Toggle label="Gold Foil toggle" slot="lower-control" hardware="mini-toggle" type="DPDT ON–ON">
+            <ToggleState state="Off" voice="Mini ProBuckers">Disconnects the Gold Foil. The pickup selector still gives you neck, both or bridge.</ToggleState>
+            <ToggleState state="Series Add" voice="Gold Foil in series">Adds the middle Gold Foil in series with the selected pickup setting for a stronger signal into the amp.</ToggleState>
+        </Toggle>
         <Pot label="Master volume" slot="upper-knob" mechanism="standard">
             <PotPosition position="normal" voice="Overall level" printDescription="Sets output level for all pickup settings.">Sets the output level in every pickup setting. The Reactive treble bleed helps retain treble as you turn down.</PotPosition>
         </Pot>
@@ -43,15 +42,15 @@ related:
 
 </InstrumentSpec>
 
-## Playing the two selectors
+## Playing the Gold Foil toggle
 
-Start with the Gold Foil selector at Off and choose a Mini ProBucker setting. Try Parallel Add to hear the middle pickup alongside that setting, or Series Add to send a stronger signal to the amp. Both controls stay independent, so you can make the same comparison with neck, bridge, or both.
+Choose neck, both or bridge on the pickup selector, then try Off and Series Add with the amp and guitar controls at the same settings.
 
 ## Electronics specifications
 
-| Part                   | Specification                                                                                                                                                                                                                                                                                            |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gold Foil selector     | Three-pole, three-throw (3P3T). Parallel Add places a 47 kΩ resistor in series with the Gold Foil branch. Off disconnects the Gold Foil. Series Add puts its full winding in series with the selected Mini ProBucker network. With both Mini ProBuckers selected, they stay in parallel with each other. |
-| Master volume and tone | 500 kΩ audio-taper pots. The tone capacitor is 22 nF.                                                                                                                                                                                                                                                    |
-| Reactive treble bleed  | A permanently connected 150 kΩ resistor and 1 nF capacitor in series, from the volume wiper to the tone pot’s clockwise terminal.                                                                                                                                                                        |
-| Output                 | Mono output jack.                                                                                                                                                                                                                                                                                        |
+| Part                   | Specification                                                                                                                                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gold Foil toggle       | DPDT ON–ON. Off disconnects the Gold Foil coil. Series Add inserts the full Gold Foil coil in series with the main pickup selection. The two Mini ProBuckers stay in parallel with each other when both are selected. |
+| Master volume and tone | 500 kΩ audio-taper pots. The tone capacitor is 22 nF.                                                                                                                                                                 |
+| Reactive treble bleed  | A permanently connected 150 kΩ resistor and 1 nF capacitor in series, from the volume wiper to the tone pot’s clockwise terminal.                                                                                     |
+| Output                 | Mono output jack.                                                                                                                                                                                                     |

@@ -61,7 +61,7 @@ function ControlDrawing({ hardware }: { hardware: ControlHardware }) {
     );
 }
 
-export function GuitarControlDrawing({ illustration }: { illustration: ControlIllustration }) {
+export function GuitarControlDrawing({ illustration, numbered = false }: { illustration: ControlIllustration; numbered?: boolean }) {
     const body = guitarBodies[illustration.body];
     const bridgeY = body.bridgeY;
     return (
@@ -99,6 +99,15 @@ export function GuitarControlDrawing({ illustration }: { illustration: ControlIl
                     <circle cx={placement.x} cy={placement.y} r="2.3" className="fill-sky-700 dark:fill-sky-300" />
                 </g>
             ))}
+            {numbered &&
+                illustration.controls.map(({ slot, number, marker }) => (
+                    <g key={slot} transform={`translate(${marker.x} ${marker.y})`}>
+                        <circle r="12" fill="white" stroke="#075985" strokeWidth="2.5" />
+                        <text y="5.5" textAnchor="middle" fontSize="16" fontWeight="700" fill="#0c4a6e">
+                            {number}
+                        </text>
+                    </g>
+                ))}
         </svg>
     );
 }
