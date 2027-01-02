@@ -23,3 +23,5 @@ The owner approved the revised placement. The Relay layout is implemented on the
 2027-01-01 · Implemented. The owner rotated the Golden Mini ProBucker Coupeville’s bridge pickup 180°. Apply that rotation to the bridge pickup in this serial record’s illustration.
 
 This decision adds illustration guidance to the [serialized instrument design](../superpowers/specs/2026-06-19-instrument-records-design.md#web-record-experience). The [approved feature spec](../superpowers/specs/2026-12-31-illustrated-serial-record-controls-design.md) defines numbering, interaction, template coverage, and print scope.
+
+2027-01-01 · Approved for case cards. Reuse each record’s verified control illustration and marker numbering in a static diagram with a printed legend. Keep the compact voice and control map and one-page Letter and A4 layout. This supersedes the first release’s web-only scope. Records awaiting a verified illustration continue to use their existing case-card content.

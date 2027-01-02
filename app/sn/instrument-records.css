@@ -96,6 +96,23 @@
     display: none !important;
 }
 
+.print-illustrated-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85in) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.08in;
+}
+
+@media screen and (max-width: 38rem) {
+    .print-illustrated-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    [data-print-control-illustration] {
+        width: min(100%, 2in);
+    }
+}
+
 @media print {
     html,
     body {
@@ -150,7 +167,6 @@
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
-
 }
 
 @media screen and (max-width: 50rem) {
