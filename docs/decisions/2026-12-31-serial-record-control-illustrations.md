@@ -20,4 +20,6 @@ The owner approved the revised placement. The Relay layout is implemented on the
 
 2027-01-01 · Implemented. The [Golden Mini ProBucker Coupeville](../../content/instruments/CVL26002.mdx) uses the Coupeville A mounting positions. The owner specified an upper-left pickup selector and, down the right side, volume, tone, and a three-position Gold Foil mini-toggle in the lowest slot. The [PRS SE Custom 24](../../content/instruments/PRS26001.mdx) has its own outline and template based on the [front reference photo](../../public/images/instruments/PRS26001/front.jpg). From top to bottom, the right side has volume, an outboard blade selector, and push-pull tone. The existing record supplies the functions and switch states for each drawing.
 
+2027-01-01 · Implemented. The owner rotated the Golden Mini ProBucker Coupeville’s bridge pickup 180°. Apply that rotation to the bridge pickup in this serial record’s illustration.
+
 This decision adds illustration guidance to the [serialized instrument design](../superpowers/specs/2026-06-19-instrument-records-design.md#web-record-experience). The [approved feature spec](../superpowers/specs/2026-12-31-illustrated-serial-record-controls-design.md) defines numbering, interaction, template coverage, and print scope.

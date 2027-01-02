@@ -63,6 +63,7 @@ describe('serial record control illustrations', () => {
             ['middle', 'gold-foil'],
             ['bridge', 'mini-humbucker'],
         ]);
+        expect(gold?.pickups.map(({ placement }) => placement.rotation)).toEqual([0, 0, 180]);
         expect(gold?.controls.map(({ slot, label, hardware }) => [slot, label, hardware])).toEqual([
             ['upper-toggle', 'Pickup selector', 'toggle'],
             ['upper-knob', 'Master volume', 'knob'],
